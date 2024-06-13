@@ -1,0 +1,16 @@
+{
+  "name": "El Camino",
+  "short_name": "El Camino",
+  "description": "Un encuentro sin ingual",
+  "icons": [
+    {
+      "src": "/icons/icon-A.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#213244",
+  "theme_color": "#f5c632"
+}
