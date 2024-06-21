@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 
 const ErrorPage = () => {
 	const navigate = useNavigate();
-	const TEXTO = "Animazing es tu página para adquisición de productos originales de Japón. Descubre una amplia selección de figuras auténticas y coleccionables de tus series favoritas.";
+	const TEXTO = "El camino wesite, es tu página para estar al pendiente de tus eventos favoritos";
 
 	return (
 		<Box sx={{ mt: 0, backgroundColor: "#FFF" }}>

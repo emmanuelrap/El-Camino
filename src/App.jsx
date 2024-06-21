@@ -12,13 +12,13 @@ function App() {
 	const { isLoadingApp, appSettings, windowWidth, showFloatingButtons } = useAppContext();
 	const [isFullscreen, setIsFullscreen] = useState(false);
 
-	useEffect(() => {
-		if (windowWidth < 800) {
-			document.documentElement.style.zoom = "1";
-		} else {
-			document.documentElement.style.zoom = "0.9";
-		}
-	}, [windowWidth]);
+	// useEffect(() => {
+	// 	if (windowWidth < 800) {
+	// 		document.documentElement.style.zoom = "1";
+	// 	} else {
+	// 		document.documentElement.style.zoom = "0.9";
+	// 	}
+	// }, [windowWidth]);
 
 	const enterFullscreen = () => {
 		const elem = document.documentElement;
@@ -89,7 +89,7 @@ function App() {
 		},
 		palette: {
 			primary: {
-				main: appSettings?.colors?.primary || "#81b0e0 ",
+				main: appSettings?.colors?.primary || "#81b0e0  ",
 			},
 			secondary: {
 				main: "#F4EFE9",
@@ -101,7 +101,7 @@ function App() {
 				main: appSettings?.colors?.success || "#008000",
 			},
 			background: {
-				default: appSettings?.colors?.background || "#213244",
+				default: "#FFF",
 			},
 		},
 	});
@@ -120,7 +120,7 @@ function App() {
 			<CssBaseline />
 			<Box
 				sx={{
-					backgroundColor: main_theme.palette.background.default,
+					backgroundColor: "#EEE",
 					backgroundSize: "cover",
 					backgroundPosition: "center",
 					transition: "background-color 0.5s ease",

@@ -1,11 +1,14 @@
 import React, { useState } from "react";
 import { HashRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
+import Home from "./pages/Home/Home";
 
 import NavigationBar from "./components/bars/NavigationBar";
 import { Box } from "@mui/material";
 
 import AllModalsComponent from "./components/modals/AllModalsComponent";
+import Eventos from "./pages/Eventos/Eventos";
+import Nosotros from "./pages/Nosotros/Nosotros";
+import Dar from "./pages/Dar/Dar";
 
 function AppRoutes({ windowWidth, isFullscreen, enterFullscreen, exitFullscreen }) {
 	const [showNavigationBar, setShowNavigationBar] = useState(true);
@@ -13,12 +16,15 @@ function AppRoutes({ windowWidth, isFullscreen, enterFullscreen, exitFullscreen 
 	return (
 		<>
 			{showNavigationBar && <NavigationBar setShowNavigationBar={setShowNavigationBar} />}
-			<Box sx={{ margin: "auto", mb: -2, pt: 10, minHeight: "92.1vh", backgroundColor: "#213244 " }}>
+			<Box sx={{ margin: "auto" }}>
 				<AllModalsComponent />
 
 				<Routes>
 					{/* <Route path="/provocarError" element={<ComponentWithError />} /> */}
 					<Route path='/' element={<Home isFullscreen={isFullscreen} exitFullscreen={exitFullscreen} enterFullscreen={enterFullscreen} />} />
+					<Route path='/eventos' element={<Eventos />} />
+					<Route path='/nosotros' element={<Nosotros />} />
+					<Route path='/dar' element={<Dar />} />
 					{/* {windowWidth < 800 ? <Route path='/buscar/*' element={<TiendaBuscarMob />} /> : <Route path='/buscar/*' element={<TiendaBuscar />} />} */}
 				</Routes>
 			</Box>

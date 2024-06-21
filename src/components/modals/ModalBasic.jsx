@@ -11,7 +11,7 @@ const xxxxxxxx = ({ handleClose, open }) => {
 			<DialogTitle
 				style={{
 					height: 55,
-					backgroundColor: "#E2b753 ", // Color de Fondo
+					backgroundColor: "#81b0e0  ", // Color de Fondo
 					color: "white", // Color del Texto
 				}}
 			>

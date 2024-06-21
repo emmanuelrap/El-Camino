@@ -20,14 +20,14 @@ const scrollbarStyles = `
 
   /* Estilo del thumb (la parte que puedes arrastrar) */
   ::-webkit-scrollbar-thumb {
-    background-color: #E2b753 ; /* Color del thumb */
+    background-color: #fff  ; /* Color del thumb */
     border-radius: 8px; /* Radio de borde del thumb */
 
   }
 
   /* Cambio de color del thumb cuando se le pasa el mouse */
   ::-webkit-scrollbar-thumb:hover {
-    background-color: #E2b753;
+    background-color: #fff ;
   }
 `;
 

@@ -14,7 +14,7 @@ const NextSliderButton = ({ onClick, size }) => {
 				transform: "translateY(0%)",
 				zIndex: 1,
 				color: "#213244",
-				backgroundColor: "#E2b753",
+				backgroundColor: "#fff",
 				"&:hover": {
 					backgroundColor: "#fff",
 				},

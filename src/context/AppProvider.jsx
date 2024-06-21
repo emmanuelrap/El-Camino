@@ -14,7 +14,7 @@ const AppProvider = ({ children }) => {
 	const [lists, setLists] = useState([]);
 	const [categories, setCategories] = useState([]);
 	const [currentOffers, setCurrentOffers] = useState([]);
-	const [flagTransparent, setFlagTransparent] = useState(false);
+	const [flagTransparent, setFlagTransparent] = useState(true);
 	const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 	const [isAutenticated, setIsAutenticated] = useState(false);
 	const [indexTabSelected, setIndexTabSelected] = useState(0);
