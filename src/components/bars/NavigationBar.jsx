@@ -25,14 +25,14 @@ const PAGES_CLIENTE = [
 	{ title: "Inicio", url: "/" },
 	{ title: "Eventos", url: "/eventos" },
 	{
-		title: "Ministerios",
+		title: "INVOLÚCRATE",
 		subpages: [
-			{ title: "Niños", url: "/ministerios/ninos" },
-			{ title: "Adolescentes", url: "/ministerios/adolescentes" },
-			{ title: "Jóvenes +15", url: "/ministerios/jovenes" },
-			{ title: "Grupos en casa", url: "/ministerios/grupos-casa" },
-			{ title: "Matrimonios", url: "/ministerios/matromonios" },
-			{ title: "Mujeres", url: "/ministerios/mujeres" },
+			{ title: "Niños", url: "/involucrate/ninos" },
+
+			{ title: "Jóvenes ", url: "/involucrate/jovenes" },
+			{ title: "Grupos en casa", url: "/involucrate/grupos-casa" },
+			{ title: "Matrimonios", url: "/involucrate/matrimonios" },
+			{ title: "Mujeres", url: "/involucrate/mujeres" },
 		],
 	},
 	{ title: "Mensajes", url: "/mensajes" },
@@ -102,24 +102,20 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 		<AppBar
 			position='fixed'
 			sx={{
-				boxShadow: scrollY === 0 ? "none" : "0 4px 20px rgba(0, 0, 0, 0.2)", // Sombra sutil cuando no está en la parte superior
-				backgroundColor: scrollY === 0 && flagTransparent ? "rgba(255, 255, 255, 0)" : "#81b0e0", // Fondo transparente cuando está en la parte superior
-				backdropFilter: "blur(0px)", // Desenfoque de fondo cuando está en la parte superior
-				// borderRadius: "0 0 20px 20px",
-				transition: "background-color 0.5s ease, transform 0.5s ease-in-out, box-shadow 0.5s ease, border-radius 0.5s ease", // Transiciones suaves
-
-				// borderRadius: "0 0 20px 20px",
-				padding: "0px 0px", // Padding adicional para un aspecto más robusto
+				boxShadow: "none", // Sombra sutil cuando no está en la parte superior
+				backgroundColor: "rgba(255, 255, 255, 0)",
+				transform: scrollY === 0 ? "translateY(0)" : "translateY(-100%)",
+				transition: "transform 0.5s ease-in-out",
 			}}
 		>
 			<Container>
 				<Toolbar disableGutters>
 					{windowWidth >= 768 && (
 						<Avatar
-							src={"/icons/icono2.png"}
+							src={"/icons/el-camino-logo2.png"}
 							onClick={() => handleClickPage("/")}
 							style={{ cursor: "pointer" }} // Cambio de cursor a una manita
-							sx={{ width: 100, height: 50, m: "auto", my: -1, mr: 2, borderRadius: 0 }}
+							sx={{ width: 150, height: 40, m: "auto", my: -1, mr: 2, borderRadius: 0 }}
 						/>
 					)}
 

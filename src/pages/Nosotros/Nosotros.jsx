@@ -40,17 +40,17 @@ const Nosotros = () => {
 	return (
 		<>
 			<Encabezado />
-			<Box sx={{ maxWidth: 1200, m: "auto", mt: 5 }}>
+			<Box sx={{ maxWidth: 1100, m: "auto", mt: 5 }}>
 				<Stack spacing={10}>
 					{/* Seccion 1 */}
 					<Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ alignItems: "center" }}>
 						<Box flex={7}>
 							<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants}>
 								<Typography variant='h4' sx={{ fontWeight: "bold", mb: 3, textAlign: "center" }}>
-									Iglesia - El Camino
+									Ministerios - El Camino
 								</Typography>
 								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderLeft: 5, px: 3 }}>
-									La Iglesia El Camino es una comunidad dedicada a ofrecer un espacio de fe, esperanza y amor. Nos esforzamos por guiar a nuestros miembros en su camino espiritual, proporcionando
+									Los ministerios El Camino es una comunidad dedicada a ofrecer un espacio de fe, esperanza y amor. Nos esforzamos por guiar a nuestros miembros en su camino espiritual, proporcionando
 									apoyo y enseñanza basada en los valores cristianos. Únete a nosotros para experimentar una relación más profunda con Dios y una comunidad acogedora que está aquí para caminar
 									contigo.
 								</Typography>
@@ -120,8 +120,8 @@ const Nosotros = () => {
 									Valores de Nuestra Comunidad
 								</Typography>
 								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderRight: 5, px: 3 }}>
-									En la Iglesia El Camino, valoramos la fe, la comunidad y el servicio. Creemos en vivir una vida de integridad y amor, reflejando los principios de Cristo en todas nuestras acciones.
-									Nos comprometemos a servir a nuestra comunidad local y global, promoviendo la paz y la justicia.
+									En El Camino, valoramos la fe, la comunidad y el servicio. Creemos en vivir una vida de integridad y amor, reflejando los principios de Cristo en todas nuestras acciones. Nos
+									comprometemos a servir a nuestra comunidad local y global, promoviendo la paz y la justicia.
 								</Typography>
 							</motion.div>
 						</Box>
@@ -132,12 +132,11 @@ const Nosotros = () => {
 						<Box flex={7}>
 							<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={textVariants}>
 								<Typography variant='h4' sx={{ fontWeight: "bold", mb: 3, textAlign: "center" }}>
-									Iglesia - El Camino
+									Ministerios - El Camino
 								</Typography>
 								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderLeft: 5, px: 3 }}>
-									La Iglesia El Camino es una comunidad dedicada a ofrecer un espacio de fe, esperanza y amor. Nos esforzamos por guiar a nuestros miembros en su camino espiritual, proporcionando
-									apoyo y enseñanza basada en los valores cristianos. Únete a nosotros para experimentar una relación más profunda con Dios y una comunidad acogedora que está aquí para caminar
-									contigo.
+									El Camino es una comunidad dedicada a ofrecer un espacio de fe, esperanza y amor. Nos esforzamos por guiar a nuestros miembros en su camino espiritual, proporcionando apoyo y
+									enseñanza basada en los valores cristianos. Únete a nosotros para experimentar una relación más profunda con Dios y una comunidad acogedora que está aquí para caminar contigo.
 								</Typography>
 							</motion.div>
 						</Box>
@@ -205,8 +204,8 @@ const Nosotros = () => {
 									Valores de Nuestra Comunidad
 								</Typography>
 								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderRight: 5, px: 3 }}>
-									En la Iglesia El Camino, valoramos la fe, la comunidad y el servicio. Creemos en vivir una vida de integridad y amor, reflejando los principios de Cristo en todas nuestras acciones.
-									Nos comprometemos a servir a nuestra comunidad local y global, promoviendo la paz y la justicia.
+									En El Camino, valoramos la fe, la comunidad y el servicio. Creemos en vivir una vida de integridad y amor, reflejando los principios de Cristo en todas nuestras acciones. Nos
+									comprometemos a servir a nuestra comunidad local y global, promoviendo la paz y la justicia.
 								</Typography>
 							</motion.div>
 						</Box>

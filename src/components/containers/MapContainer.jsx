@@ -16,28 +16,30 @@ function MapContainer({ lat, lng }) {
 	return isLoaded ? (
 		<div style={{ position: "relative", width: "100%", height: "100%" }}>
 			<GoogleMap mapContainerStyle={containerStyle} center={center} zoom={18}>
-				<Marker position={center} title='Iglesia - El Camino' />
+				<Marker position={center} title='Ministerios - El Camino' />
 			</GoogleMap>
 			<div
 				style={{
 					position: "absolute",
 					top: "10px",
 					left: "10px",
-					width: "350px",
+					width: "300px",
 					backgroundColor: "rgba(255, 255, 255, 0.9)",
 					padding: "15px",
-					borderRadius: "10px",
+					borderRadius: "4px",
 					boxShadow: "0 4px 8px rgba(0,0,0,0.3)",
 					zIndex: 1,
+					display: "flex",
+					flexDirection: "column",
 				}}
 			>
-				<h2 style={{ margin: "0 0 10px", fontSize: "18px", color: "#333" }}>Iglesia - El Camino</h2>
+				<h2 style={{ margin: "0 0 10px", fontSize: "18px", color: "#333" }}>Ministerios - El Camino</h2>
 				<p style={{ margin: "0 0 10px", fontSize: "14px", color: "#555" }}>
-					La Ciudad de México, también conocida como CDMX, es la capital de México y una de las ciudades más grandes y pobladas del mundo. Es un importante centro cultural, financiero y político del
-					país.
+					El camino es una comidad donde nos reunimos para escuchar la palabra de dios, realizamos diversas actividades para aprender y divertirnos.
 				</p>
-				<p style={{ margin: "0 0 10px", fontSize: "12px", color: "#888" }}>Calle Insurgentes #555,Col Andadores, CDMX</p>
-				<img src='/images/app/iglesia.png' alt='Iglesia - El Camino' style={{ width: "100%", borderRadius: "5px" }} />
+				<p style={{ margin: "0 0 0px", fontSize: "12px", color: "#888" }}>Campaña del Ebano 1817 Col. UH Vicente Guerrero Del. Iztapalapa, Iztapalapa, Mexico</p>
+				<p style={{ margin: "0 0 10px", fontSize: "12px", color: "#888" }}>55 2608 2749</p>
+				<img src='/images/mapaelcamino.png' alt='Ministerios - El Camino' style={{ height: "200px", borderRadius: "5px", alignSelf: "center" }} />
 			</div>
 		</div>
 	) : null;

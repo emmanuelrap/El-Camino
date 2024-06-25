@@ -46,7 +46,7 @@ const SliderEventosProximos = () => {
 	function CustomPrevArrow(props) {
 		const { onClick } = props;
 		return (
-			<IconButton sx={{ position: "absolute", left: -15, top: "50%", transform: "translateY(-50%)", zIndex: 1, backgroundColor: "#81b0e0 " }} onClick={onClick}>
+			<IconButton sx={{ position: "absolute", left: -20, top: "50%", transform: "translateY(-50%)", zIndex: 1, backgroundColor: "#81b0e0 " }} onClick={onClick}>
 				<NavigateBeforeIcon />
 			</IconButton>
 		);
@@ -55,7 +55,7 @@ const SliderEventosProximos = () => {
 	function CustomNextArrow(props) {
 		const { onClick } = props;
 		return (
-			<IconButton sx={{ position: "absolute", right: -15, top: "50%", transform: "translateY(-50%)", zIndex: 1, backgroundColor: "#81b0e0 " }} onClick={onClick}>
+			<IconButton sx={{ position: "absolute", right: -20, top: "50%", transform: "translateY(-50%)", zIndex: 1, backgroundColor: "#81b0e0 " }} onClick={onClick}>
 				<NavigateNextIcon />
 			</IconButton>
 		);

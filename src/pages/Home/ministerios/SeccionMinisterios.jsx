@@ -23,8 +23,8 @@ const SeccionMinisterios = () => {
 						Título
 					</Typography>
 					<Typography variant='body1' component='p' sx={{ mb: 4 }}>
-						En la Iglesia El Camino, nuestros ministerios son la piedra angular de nuestra comunidad. Cada ministerio está diseñado para servir a diferentes necesidades y grupos dentro de nuestra
-						iglesia y comunidad en general. Desde el ministerio de jóvenes hasta el ministerio de alcance comunitario, hay un lugar para ti.
+						En El Camino, nuestros ministerios son la piedra angular de nuestra comunidad. Cada ministerio está diseñado para servir a diferentes necesidades y grupos dentro de nuestra iglesia y
+						comunidad en general. Desde el ministerio de jóvenes hasta el ministerio de alcance comunitario, hay un lugar para ti.
 					</Typography>
 					<Typography variant='body1' component='p' sx={{ mb: 4 }}>
 						Te invitamos a explorar nuestros ministerios y unirte a nosotros en nuestro viaje de fe, servicio y comunidad. Cada ministerio ofrece oportunidades únicas para crecer espiritualmente y

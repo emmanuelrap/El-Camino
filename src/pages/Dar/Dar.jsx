@@ -2,7 +2,7 @@ import { Box, Paper, Stack, Typography } from "@mui/material";
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import Encabezado from "./components/Encabezado";
+import { Typewriter } from "react-simple-typewriter";
 
 const Dar = () => {
 	const [ref1, inView1] = useInView({
@@ -20,7 +20,7 @@ const Dar = () => {
 
 	const imageVariantsEntradaDerecha = {
 		hidden: { opacity: 0, x: 100 },
-		visible: { opacity: 1, x: 0, transition: { duration: 1.5 } },
+		visible: { opacity: 1, x: 0, transition: { duration: 1 } },
 	};
 	useEffect(() => {
 		return () => {};
@@ -32,10 +32,11 @@ const Dar = () => {
 				<Box flex={5}>
 					<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants}>
 						<Typography variant='h1' sx={{ fontWeight: "bold", mb: -1, color: "#81b0e0 " }}>
-							# DAR
+							#
+							<Typewriter words={["DAR"]} loop={Infinity} cursor cursorStyle='_' typeSpeed={400} deleteSpeed={200} delaySpeed={3000} />
 						</Typography>
 						<Typography variant='h6' sx={{ fontSize: 18, textAlign: "justify", borderColor: "#1976d2", color: "#999", mb: 4 }}>
-							Tú generosidad no se detiene .
+							Tu generosidad no se detiene.
 						</Typography>
 					</motion.div>
 

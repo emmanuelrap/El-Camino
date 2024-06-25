@@ -3,8 +3,8 @@ import React from "react";
 
 const Encabezado = () => {
 	return (
-		<Box position='relative' width='100%'>
-			<img src='/images/nosotros/nosotros.jpg' style={{ width: "100%" }} alt='Nosotros' />
+		<Box position='relative'>
+			<img src='/images/nosotros/nosotros.jpg' style={{ height: "100vh" }} alt='Nosotros' />
 			<Box
 				position='absolute'
 				top='0'
@@ -19,13 +19,13 @@ const Encabezado = () => {
 			<Box
 				position='absolute'
 				top='70%'
-				left='50%'
+				left='40%'
 				transform='translate(-50%, -50%)'
 				textAlign='center'
 				sx={{
 					color: "white",
 					backgroundColor: "rgba(0, 0, 0, 0.6)",
-					padding: 2,
+					padding: 1,
 					borderRadius: 1,
 					zIndex: 2,
 				}}
@@ -34,7 +34,7 @@ const Encabezado = () => {
 					CONOCE LA HISTORIA
 				</Typography>
 				<Typography sx={{ letterSpacing: 5 }} variant='h5'>
-					Iglesia - El Camino
+					Ministerios - El Camino
 				</Typography>
 			</Box>
 		</Box>

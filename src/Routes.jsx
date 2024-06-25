@@ -9,6 +9,12 @@ import AllModalsComponent from "./components/modals/AllModalsComponent";
 import Eventos from "./pages/Eventos/Eventos";
 import Nosotros from "./pages/Nosotros/Nosotros";
 import Dar from "./pages/Dar/Dar";
+import Mensajes from "./pages/Mensajes/Mensajes";
+import Ninos from "./pages/Involucrate/Ninos";
+import Jovenes from "./pages/Involucrate/Jovenes";
+import GruposCasa from "./pages/Involucrate/GruposCasa";
+import Matrimonios from "./pages/Involucrate/Matrimonios";
+import Mujeres from "./pages/Involucrate/Mujeres";
 
 function AppRoutes({ windowWidth, isFullscreen, enterFullscreen, exitFullscreen }) {
 	const [showNavigationBar, setShowNavigationBar] = useState(true);
@@ -25,6 +31,12 @@ function AppRoutes({ windowWidth, isFullscreen, enterFullscreen, exitFullscreen 
 					<Route path='/eventos' element={<Eventos />} />
 					<Route path='/nosotros' element={<Nosotros />} />
 					<Route path='/dar' element={<Dar />} />
+					<Route path='/mensajes' element={<Mensajes />} />
+					<Route path='/involucrate/ninos' element={<Ninos />} />
+					<Route path='/involucrate/jovenes' element={<Jovenes />} />
+					<Route path='/involucrate/grupos-casa' element={<GruposCasa />} />
+					<Route path='/involucrate/matrimonios' element={<Matrimonios />} />
+					<Route path='/involucrate/mujeres' element={<Mujeres />} />
 					{/* {windowWidth < 800 ? <Route path='/buscar/*' element={<TiendaBuscarMob />} /> : <Route path='/buscar/*' element={<TiendaBuscar />} />} */}
 				</Routes>
 			</Box>

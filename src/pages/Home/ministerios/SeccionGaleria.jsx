@@ -86,8 +86,8 @@ const SeccionGaleria = () => {
 
 	return (
 		<Grid container spacing={1} sx={{ minHeight: "100vh" }}>
-			<Grid item xs={12} sx={{ mt: 3 }}>
-				<Grid container spacing={3}>
+			<Grid item xs={12} sx={{ mt: 2 }}>
+				<Grid container spacing={2.5}>
 					{albums.slice(0, 10).map((persona, index) => (
 						<Grid item key={index} sx={{ transition: "transform 0.3s ease-in-out", "&:hover": { transform: "scale(1.05)" } }}>
 							<Card sx={{ position: "relative", width: 220, borderRadius: 3 }}>

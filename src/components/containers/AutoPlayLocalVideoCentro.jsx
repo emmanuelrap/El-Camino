@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import IconButton from "@mui/material/IconButton";
 import VolumeOffIcon from "@mui/icons-material/VolumeOff";
 import VolumeUpIcon from "@mui/icons-material/VolumeUp";
+import { Box, Typography } from "@mui/material";
 
 const AutoPlayLocalVideoCenter = ({ videoSrc }) => {
 	const [isMuted, setIsMuted] = useState(true);
@@ -35,7 +36,7 @@ const AutoPlayLocalVideoCenter = ({ videoSrc }) => {
 				sx={{
 					position: "absolute",
 					bottom: 20,
-					left: 20,
+					right: 20,
 					backgroundColor: "rgba(0, 0, 0, 0.5)",
 					color: "#fff",
 					"&:hover": {

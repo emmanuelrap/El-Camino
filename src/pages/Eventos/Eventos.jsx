@@ -1,11 +1,23 @@
-import { Box } from "@mui/material";
 import React from "react";
 import SliderEventosProximos from "./components/sliders/SliderEventosProximos";
 import GaleriaTodosLosEventos from "./components/galeria/GaleriaTodosLosEventos";
+import { Box, Typography, Grid, Paper, Button, styled } from "@mui/material";
+import { keyframes } from "@mui/system";
+import EventList from "./components/EventList";
+
+const growAnimation = keyframes`
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+`;
 
 const Eventos = () => {
 	return (
 		<Box>
+			{/* BANNER */}
 			<img src='/images/eventos/eventoGrande.png' style={{ width: "100%" }} />
 			<Box
 				position='absolute'
@@ -18,20 +30,8 @@ const Eventos = () => {
 					zIndex: 1,
 				}}
 			/>
-			<Box sx={{ maxWidth: 1200, m: "auto" }}>
-				<h2>Los eventos mas Cercanos</h2>
-				<SliderEventosProximos />
-				<br />
-				<h2>Eventos para Niños</h2>
-				<SliderEventosProximos />
-				<br />
-				<h2>Eventos para Mujeres</h2>
-				<SliderEventosProximos />
-				<br />
-				<h2>Todos los Eventos</h2>
-				<GaleriaTodosLosEventos />
-				<br />
-			</Box>
+
+			<EventList />
 		</Box>
 	);
 };
