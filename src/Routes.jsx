@@ -15,6 +15,8 @@ import Jovenes from "./pages/Involucrate/Jovenes";
 import GruposCasa from "./pages/Involucrate/GruposCasa";
 import Matrimonios from "./pages/Involucrate/Matrimonios";
 import Mujeres from "./pages/Involucrate/Mujeres";
+import Contacto from "./pages/Contacto/Contacto";
+import Footer from "./components/molecules/Footer";
 
 function AppRoutes({ windowWidth, isFullscreen, enterFullscreen, exitFullscreen }) {
 	const [showNavigationBar, setShowNavigationBar] = useState(true);
@@ -31,14 +33,28 @@ function AppRoutes({ windowWidth, isFullscreen, enterFullscreen, exitFullscreen 
 					<Route path='/eventos' element={<Eventos />} />
 					<Route path='/nosotros' element={<Nosotros />} />
 					<Route path='/dar' element={<Dar />} />
-					<Route path='/mensajes' element={<Mensajes />} />
+					{/* <Route path='/mensajes' element={<Mensajes />} /> */}
 					<Route path='/involucrate/ninos' element={<Ninos />} />
 					<Route path='/involucrate/jovenes' element={<Jovenes />} />
 					<Route path='/involucrate/grupos-casa' element={<GruposCasa />} />
 					<Route path='/involucrate/matrimonios' element={<Matrimonios />} />
 					<Route path='/involucrate/mujeres' element={<Mujeres />} />
+					<Route path='/contacto' element={<Contacto />} />
 					{/* {windowWidth < 800 ? <Route path='/buscar/*' element={<TiendaBuscarMob />} /> : <Route path='/buscar/*' element={<TiendaBuscar />} />} */}
 				</Routes>
+				<Box sx={{ height: 550 }}></Box>
+				{/* Footer */}
+				<Box
+					sx={{
+						position: "fixed",
+						bottom: 0,
+						left: 0,
+						zIndex: 0,
+						width: "100%",
+					}}
+				>
+					<Footer />
+				</Box>
 			</Box>
 		</>
 	);

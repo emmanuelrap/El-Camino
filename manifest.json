@@ -1,10 +1,10 @@
 {
   "name": "El Camino",
   "short_name": "El Camino",
-  "description": "Un encuentro sin ingual",
+  "description": "Un encuentro sin igual",
   "icons": [
     {
-      "src": "/icons/icon-A.png",
+      "src": "/icons/logologo.png",
       "sizes": "192x192",
       "type": "image/png"
     }

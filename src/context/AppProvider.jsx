@@ -30,8 +30,10 @@ const AppProvider = ({ children }) => {
 		social_media: [],
 		main_slider: [],
 		colors: {
-			primary: "",
-			secondary: "",
+			white: "#fff",
+			black: "#000",
+			primary: "#e0c070",
+			secondary: "#002e82",
 			error: "",
 			success: "",
 			background: "",

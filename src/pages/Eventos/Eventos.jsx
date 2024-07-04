@@ -18,15 +18,27 @@ const Eventos = () => {
 	return (
 		<Box>
 			{/* BANNER */}
-			<img src='/images/eventos/eventoGrande.png' style={{ width: "100%" }} />
+			<Box
+				sx={{
+					height: "100vh",
+					overflow: "hidden",
+					position: "relative",
+					zIndex: 1,
+				}}
+			>
+				<img
+					src='https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Feventos%2FEventos.jpg?alt=media&token=f6463750-267c-4b8d-851b-619c8be21cba'
+					style={{ width: "100%" }}
+				/>
+			</Box>
 			<Box
 				position='absolute'
 				top='0'
 				left='0'
 				width='100%'
-				height='100%'
+				height='20%'
 				sx={{
-					background: "linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0))",
+					background: "linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0))",
 					zIndex: 1,
 				}}
 			/>

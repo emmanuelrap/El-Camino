@@ -12,14 +12,6 @@ function App() {
 	const { isLoadingApp, appSettings, windowWidth, showFloatingButtons } = useAppContext();
 	const [isFullscreen, setIsFullscreen] = useState(false);
 
-	// useEffect(() => {
-	// 	if (windowWidth < 800) {
-	// 		document.documentElement.style.zoom = "1";
-	// 	} else {
-	// 		document.documentElement.style.zoom = "0.9";
-	// 	}
-	// }, [windowWidth]);
-
 	const enterFullscreen = () => {
 		const elem = document.documentElement;
 		if (elem.requestFullscreen) {
@@ -68,37 +60,37 @@ function App() {
 
 	const main_theme = createTheme({
 		typography: {
-			fontFamily: appSettings?.typographys?.descriptions || "Oswald",
+			fontFamily: "Questrial",
 			h1: {
-				fontFamily: appSettings?.typographys?.titles || "Oswald",
+				fontFamily: "Questrial",
 			},
 			h2: {
-				fontFamily: appSettings?.typographys?.heads || "Anton",
+				fontFamily: "Questrial",
 			},
 			body1: {
-				fontFamily: appSettings?.typographys?.descriptions || "Open Sans",
+				fontFamily: "Questrial",
 			},
 			body2: {
-				fontFamily: appSettings?.typographys?.prices || "Montserrat",
+				fontFamily: "Questrial",
 			},
 			button: {
-				fontFamily: "Montserrat",
+				fontFamily: "Questrial",
 				fontWeight: 400,
 				textTransform: "uppercase",
 			},
 		},
 		palette: {
 			primary: {
-				main: appSettings?.colors?.primary || "#81b0e0  ",
+				main: "#002e82",
 			},
 			secondary: {
-				main: "#F4EFE9",
+				main: "#e0c070",
 			},
 			error: {
-				main: appSettings?.colors?.error || "#FF0000",
+				main: "#FF0000",
 			},
 			success: {
-				main: appSettings?.colors?.success || "#008000",
+				main: "#008000",
 			},
 			background: {
 				default: "#FFF",
@@ -109,7 +101,7 @@ function App() {
 	const handleClickFloatingButton = () => {
 		console.log("clic en whstasapp");
 		const phoneNumber = "523113913306";
-		const message = "¡Hola Animazing! Estoy interesado en una figura";
+		const message = "¡Hola Iglesia el Camino! Estoy interesado en ";
 
 		const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 		// Abre una nueva ventana o pestaña para iniciar la conversación de WhatsApp
@@ -124,6 +116,7 @@ function App() {
 					backgroundSize: "cover",
 					backgroundPosition: "center",
 					transition: "background-color 0.5s ease",
+					overflowX: "hidden",
 				}}
 			>
 				<HashRouter>

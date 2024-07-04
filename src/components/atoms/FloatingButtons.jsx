@@ -15,7 +15,6 @@ const StyledFab = styled(Fab)({
 });
 
 export default function FloatingButton({ handleClickFloatingButton }) {
-	const { appSettings } = useAppContext();
 	const [showScrollButton, setShowScrollButton] = useState(false);
 
 	const handleScroll = () => {
@@ -24,10 +23,6 @@ export default function FloatingButton({ handleClickFloatingButton }) {
 		} else {
 			setShowScrollButton(false);
 		}
-	};
-
-	const scrollToTop = () => {
-		window.scrollTo({ top: 0, behavior: "smooth" });
 	};
 
 	useEffect(() => {
@@ -45,14 +40,9 @@ export default function FloatingButton({ handleClickFloatingButton }) {
 		<Box sx={{ position: "fixed", bottom: "15px", right: "15px" }}>
 			<Stack direction={"column"}>
 				{showScrollButton && (
-					<>
-						<StyledFab aria-label='scroll-to-top' onClick={scrollToTop} sx={{ mb: 1, width: 50, height: 50 }}>
-							<ArrowUpwardIcon color='primary' />
-						</StyledFab>
-						<StyledFab aria-label='whatsapp' onClick={handleClickWhats} sx={{ width: 50, height: 50 }}>
-							<WhatsAppIcon color='primary' />
-						</StyledFab>
-					</>
+					<StyledFab aria-label='whatsapp' onClick={handleClickWhats} sx={{ width: 50, height: 50 }}>
+						<WhatsAppIcon color='#000' />
+					</StyledFab>
 				)}
 			</Stack>
 		</Box>

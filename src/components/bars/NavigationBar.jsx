@@ -12,7 +12,7 @@ import Button from "@mui/material/Button";
 import Tooltip from "@mui/material/Tooltip";
 import MenuItem from "@mui/material/MenuItem";
 import { Link, useNavigate } from "react-router-dom";
-import { Divider, Stack } from "@mui/material";
+import { Divider, List, ListItem, ListItemText, Popover, Stack } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useAppContext } from "../../context/AppProvider";
 import { cerrarSesionUsuario } from "../../api/FirebaseService";
@@ -50,8 +50,9 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 	const [pages, setPages] = useState(PAGES_CLIENTE);
 	const backgroundColor = scrollY === 0 ? "rgba(0, 0, 0, 0)" : "#333"; // Cambia el color dependiendo de la posición del scroll
 	const [isNavBarVisible, setIsNavBarVisible] = useState(true);
-	const [anchorElMinisterios, setAnchorElMinisterios] = useState(null);
-
+	const [openMinisterios, setOpenMinisterios] = useState(null);
+	const [anchorEl, setAnchorEl] = useState(null);
+	const open = Boolean(anchorEl);
 	useEffect(() => {
 		setPages(PAGES_CLIENTE);
 	}, []);
@@ -72,9 +73,14 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 	}, [scrollY]);
 
 	const handleClickPage = (url) => {
-		scrollToTop();
-		handleCloseNavMenu();
-		navigate(url);
+		console.log("url", url);
+		if (url == "/mensajes") {
+			window.location.href = "https://www.youtube.com/@iglesiaelcamino4167/streams";
+		} else {
+			scrollToTop();
+			handleCloseNavMenu();
+			navigate(url);
+		}
 	};
 
 	const handleOpenNavMenu = (event) => {
@@ -92,11 +98,12 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 	};
 
 	const handleOpenMinisteriosMenu = (event) => {
-		setAnchorElMinisterios(event.currentTarget);
+		setOpenMinisterios(true);
 	};
 
 	const handleCloseMinisteriosMenu = () => {
-		setAnchorElMinisterios(null);
+		console.log("SE CERRO");
+		setOpenMinisterios(false);
 	};
 	return (
 		<AppBar
@@ -108,25 +115,31 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 				transition: "transform 0.5s ease-in-out",
 			}}
 		>
-			<Container>
-				<Toolbar disableGutters>
-					{windowWidth >= 768 && (
-						<Avatar
-							src={"/icons/el-camino-logo2.png"}
-							onClick={() => handleClickPage("/")}
-							style={{ cursor: "pointer" }} // Cambio de cursor a una manita
-							sx={{ width: 150, height: 40, m: "auto", my: -1, mr: 2, borderRadius: 0 }}
-						/>
-					)}
-
-					<Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
+			<Container sx={{ position: "relative" }}>
+				<Toolbar disableGutters sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
+					<Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" }, alignItems: "flex-start" }}>
 						<IconButton size='large' aria-label='account of current user' aria-controls='menu-appbar' aria-haspopup='true' onClick={handleOpenNavMenu} color='inherit' sx={{ ml: -2 }}>
 							<MenuIcon sx={{ color: "white", width: 30, height: 30 }} />
 						</IconButton>
 
-						{windowWidth <= 768 && <Avatar src={"/icons/logo1.png"} onClick={() => handleClickPage("/")} style={{ cursor: "pointer" }} sx={{ width: 60, height: 60, m: "auto", mr: 1 }} />}
+						{windowWidth <= 768 && (
+							<Avatar
+								src={"/icons/logologo.png"}
+								onClick={() => handleClickPage("/")}
+								style={{ cursor: "pointer" }}
+								sx={{
+									width: 60,
+									height: 60,
+									position: "absolute",
+									top: 0,
+									left: 0,
+									borderRadius: 0,
+									zIndex: 2,
+								}}
+							/>
+						)}
 
-						<Menu
+						{/* <Menu
 							id='menu-appbar'
 							anchorEl={anchorElNav}
 							anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
@@ -142,103 +155,128 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 										textAlign='center'
 										sx={{
 											cursor: "pointer",
-											"&:hover": { color: scrollY === 0 ? "#81b0e0 " : "#000" },
-											textShadow: "2px 2px 4px rgba(0, 0, 0, 0.3)", // Añade una sombra de texto
+											transition: "transform 0.2s ease-in-out",
+											"&:hover": { transform: "scale(1.1)" },
 										}}
 									>
 										{page.title}
 									</Typography>
 								</MenuItem>
 							))}
-						</Menu>
+						</Menu> */}
 					</Box>
-					<Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" }, ml: { sx: 0, sm: 2 } }}>
+
+					<Box
+						sx={{
+							flexGrow: 1,
+							display: { xs: "none", md: "flex" },
+							m: "auto",
+							alignItems: "flex-start",
+							justifyContent: "center",
+							width: "100%",
+							ml: -2,
+						}}
+					>
+						{windowWidth >= 768 && (
+							<Avatar
+								src={"/icons/logologo.png"}
+								onClick={() => handleClickPage("/")}
+								style={{ cursor: "pointer" }}
+								sx={{
+									width: 80,
+									height: 35,
+									mt: 2,
+									mr: 2,
+									borderRadius: 0,
+									zIndex: 2, // Asegura que el logo esté encima de otros elementos si es necesario
+								}}
+							/>
+						)}
 						{pages.map((page) =>
 							page.subpages ? (
-								<Box key={page.title} onMouseEnter={handleOpenMinisteriosMenu} onMouseLeave={handleCloseMinisteriosMenu} sx={{ position: "relative" }}>
-									<Button
-										sx={{
-											my: 2,
-											ml: 1.5,
-											color: "white",
-											display: "flex",
-											alignItems: "center",
-											"&:hover": { color: scrollY === 0 ? "#81b0e0 " : "#000" },
-											textShadow: "2px 2px 4px rgba(0, 0, 0, 0.3)", // Añade una sombra de texto
-										}}
-									>
-										<Typography
+								<Box key={page.title} sx={{ position: "relative" }}>
+									<Box onMouseEnter={handleOpenMinisteriosMenu} onMouseLeave={handleCloseMinisteriosMenu}>
+										<Button
+											onClick={() => handleClickPage(page.url)}
 											sx={{
-												fontSize: "1rem",
-												fontFamily: "montserrat",
-												textTransform: "uppercase",
+												my: 2,
+												ml: 2,
+												color: "white",
+												display: "flex",
+												alignItems: "center",
+												transition: "transform 0.2s ease-in-out",
+												"&:hover": { transform: "scale(1.2)" },
 											}}
 										>
-											{page.title}
-										</Typography>
-										{page.subpages && (
+											<Typography
+												sx={{
+													fontSize: "1rem",
+													textTransform: "uppercase",
+												}}
+											>
+												{page.title}
+											</Typography>
 											<ArrowDropDownIcon
 												sx={{
 													fontSize: 25,
 													marginLeft: 0,
 												}}
 											/>
+										</Button>
+										{page.subpages && openMinisterios && (
+											<List sx={{ background: "rgba(0, 0, 0, 0.5)", mt: -2, borderRadius: 1 }}>
+												{page.subpages.map((subpage) => (
+													<ListItem
+														onClick={() => handleClickPage(subpage.url)}
+														button
+														key={subpage.title}
+														sx={{
+															my: 0.1,
+															ml: 1.3,
+															color: "white",
+															display: "flex",
+															alignItems: "center",
+															transition: "transform 0.2s ease-in-out",
+															width: 150,
+															borderRadius: 1,
+															"&:hover": { background: "rgba(226, 183, 83, 0.9)" },
+														}}
+													>
+														<ListItemText primary={subpage.title} />
+													</ListItem>
+												))}
+											</List>
 										)}
-										<Menu
-											sx={{ backgroundColor: "rgba(0, 0, 0, 0.3)" }}
-											anchorEl={anchorElMinisterios}
-											open={Boolean(anchorElMinisterios)}
-											onClose={handleCloseMinisteriosMenu}
-											anchorOrigin={{
-												vertical: "bottom",
-												horizontal: "left",
-											}}
-											transformOrigin={{
-												vertical: "top",
-												horizontal: "left",
-											}}
-											PaperProps={{
-												sx: {
-													width: "auto",
-													maxWidth: 200,
-												},
-											}}
-										>
-											{page.subpages.map((subpage) => (
-												<MenuItem key={subpage.title} onClick={() => handleClickPage(subpage.url)}>
-													<Typography sx={{ fontSize: 18 }}>{subpage.title}</Typography>
-												</MenuItem>
-											))}
-										</Menu>
-									</Button>
+									</Box>
 								</Box>
 							) : (
-								<Button
-									key={page.title}
-									onClick={() => handleClickPage(page.url)}
-									sx={{
-										my: 2,
-										ml: 1.5,
-										color: "white",
-										display: "block",
-										"&:hover": { color: scrollY === 0 ? "#81b0e0 " : "#000" },
-										textShadow: "2px 2px 4px rgba(0, 0, 0, 0.3)", // Añade una sombra de texto
-									}}
-								>
-									<Typography
+								<Box key={page.title}>
+									<Button
+										onClick={() => handleClickPage(page.url)}
 										sx={{
-											fontSize: "1rem",
-											fontFamily: "montserrat",
-											textTransform: "uppercase",
+											my: 2,
+											ml: 1.5,
+											color: "white",
+											display: "block",
+											transition: "transform 0.2s ease-in-out",
+											"&:hover": { transform: "scale(1.2)" },
 										}}
 									>
-										{page.title}
-									</Typography>
-								</Button>
+										<Typography
+											sx={{
+												fontSize: "1rem",
+												textTransform: "uppercase",
+											}}
+										>
+											{page.title}
+										</Typography>
+									</Button>
+								</Box>
 							)
 						)}
 					</Box>
-					<SearchBar windowWidth={windowWidth} />
+
+					{/* <SearchBar windowWidth={windowWidth} /> */}
 				</Toolbar>
 			</Container>
 		</AppBar>

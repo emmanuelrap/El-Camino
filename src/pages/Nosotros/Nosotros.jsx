@@ -1,8 +1,9 @@
 import { Box, Stack, Typography, Paper } from "@mui/material";
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import Encabezado from "./components/Encabezado";
+import { scrollToTop } from "../../utils/screen";
 
 const Nosotros = () => {
 	const [ref1, inView1] = useInView({
@@ -28,17 +29,28 @@ const Nosotros = () => {
 	};
 
 	const imageVariantsEntradaIzquierda = {
-		hidden: { opacity: 0, x: -100 },
+		hidden: { opacity: 0, x: -50 },
 		visible: { opacity: 1, x: 0, transition: { duration: 1.5 } },
 	};
 
 	const imageVariantsEntradaDerecha = {
-		hidden: { opacity: 0, x: 100 },
+		hidden: { opacity: 0, x: 50 },
 		visible: { opacity: 1, x: 0, transition: { duration: 1.5 } },
 	};
 
+	useEffect(() => {
+		scrollToTop();
+	}, []);
+
 	return (
-		<>
+		<Box
+			sx={{
+				overflow: "hidden",
+				position: "relative",
+				background: "white",
+				zIndex: 1,
+			}}
+		>
 			<Encabezado />
 			<Box sx={{ maxWidth: 1100, m: "auto", mt: 5 }}>
 				<Stack spacing={10}>
@@ -212,7 +224,7 @@ const Nosotros = () => {
 					</Stack>
 				</Stack>
 			</Box>
-		</>
+		</Box>
 	);
 };
 

@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { Box, Grid, Typography, Button } from "@mui/material";
 import ChurchIcon from "@mui/icons-material/Church"; // Ajusta la ruta de tu ícono de iglesia según corresponda
-import image1 from "/images/nosotros/nosotros1.png";
-import image2 from "/images/nosotros/nosotros2.png";
 
 const Seccion4 = () => {
-	const [imagenFondo, setImagenFondo] = useState(image1);
+	const [imagenFondo, setImagenFondo] = useState(
+		"https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fcedes%2Fsede_los_reyes.jpg?alt=media&token=06fb11d5-2059-4fc4-830f-84827a4397bd "
+	);
 	const [hoveredItem, setHoveredItem] = useState(null);
 
 	const styles = {
@@ -29,7 +29,7 @@ const Seccion4 = () => {
 			left: 0,
 			width: "100%",
 			height: "100%",
-			backgroundColor: "rgba(0, 0, 0, 0.5)",
+			backgroundColor: "rgba(0, 0, 0, 0.0)",
 			zIndex: 1,
 			pointerEvents: "none",
 		},
@@ -48,7 +48,7 @@ const Seccion4 = () => {
 			color: "white",
 			fontSize: "18px",
 			position: "absolute",
-			bottom: "50px",
+			bottom: "-10px",
 			width: "100%",
 			textAlign: "center",
 			opacity: 0,
@@ -61,6 +61,13 @@ const Seccion4 = () => {
 			opacity: 0,
 			transition: "all 0.3s ease",
 			zIndex: 2,
+			border: "1px solid #fff", // color del borde
+			borderRadius: 3,
+			fontWeight: "bold",
+			color: "#fff", // Color del texto blanco
+			"&:hover": {
+				backgroundColor: "rgba(0, 0, 0, 0.8)", // Color de fondo al pasar el mouse
+			},
 		},
 		gridItem: {
 			position: "relative",
@@ -70,13 +77,6 @@ const Seccion4 = () => {
 			borderLeft: 1,
 			borderColor: "#CCC",
 			height: "100%",
-		},
-		churchIcon: {
-			position: "absolute",
-			top: "-40px", // Ajusta la posición vertical del icono
-			left: "50%", // Centra horizontalmente
-			transform: "translateX(-50%)", // Centra horizontalmente
-			transition: "transform 0.3s ease",
 		},
 	};
 
@@ -93,28 +93,37 @@ const Seccion4 = () => {
 		<div style={styles.container}>
 			<Box sx={styles.overlayImage} />
 			{[
-				{ text: "IZTAPALATA, CDMX", image: image1 },
-				{ text: "LOS REYES, ESTADO DE MÉXICO", image: image2 },
+				{
+					text: "IZTAPALAPA, CDMX",
+					image: "https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fcedes%2Fsede_iztapalapa.jpg?alt=media&token=122ed40a-5946-47ed-9f75-8580c7218230",
+					direccion: "  Campaña del Ébano 1817, U.H. Vicente Guerrero, Iztapalapa, 09200 Ciudad de México, CDMX",
+				},
+				{
+					text: "LOS REYES, ESTADO DE MÉXICO",
+					image: "https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fcedes%2Fsede_los_reyes.jpg?alt=media&token=06fb11d5-2059-4fc4-830f-84827a4397bd",
+					direccion: "Avenida Puebla 32,Cp 56400 Los Reyes Acaquilpan, Estado de México, Mexico, 56400",
+				},
 			].map((item, index) => (
 				<Grid item xs={3} sx={styles.gridItem} key={index} onMouseEnter={() => handleMouseEnter(index, item.image)} onMouseLeave={handleMouseLeave}>
 					<Typography
 						sx={{
 							...styles.text,
-							transform: hoveredItem === index ? "translateY(-150px)" : "translateY(0)",
+							transform: hoveredItem === index ? "translateY(-100px)" : "translateY(0)",
 						}}
 					>
-						<ChurchIcon sx={{ height: 50, width: 50 }} />
-						<br />
-						{item.text}
-					</Typography>
+						<ChurchIcon sx={{ height: 40, width: 40 }} />
+						{/* <br />
+						{item.text} */}
+					</Typography>{" "}
 					<Typography
 						sx={{
 							...styles.newText,
 							opacity: hoveredItem === index ? 1 : 0,
 							transform: hoveredItem === index ? "translateY(-70px)" : "translateY(0)",
+							maxWidth: "80%",
 						}}
 					>
-						Insurgentes #122, Paseo de Reforma, CDMX
+						{item.direccion}
 					</Typography>
 					<Button
 						variant='outlined'
