@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useEffect } from "react";
 import SliderEventosProximos from "./components/sliders/SliderEventosProximos";
 import GaleriaTodosLosEventos from "./components/galeria/GaleriaTodosLosEventos";
 import { Box, Typography, Grid, Paper, Button, styled } from "@mui/material";
 import { keyframes } from "@mui/system";
 import EventList from "./components/EventList";
+import { scrollToTop } from "../../utils/screen";
 
 const growAnimation = keyframes`
   0% {
@@ -15,6 +16,10 @@ const growAnimation = keyframes`
 `;
 
 const Eventos = () => {
+	useEffect(() => {
+		scrollToTop();
+	}, []);
+
 	return (
 		<Box>
 			{/* BANNER */}

@@ -186,7 +186,9 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 									width: 80,
 									height: 35,
 									mt: 2,
-									mr: 2,
+
+									ml: -10,
+									mr: 10,
 									borderRadius: 0,
 									zIndex: 2, // Asegura que el logo esté encima de otros elementos si es necesario
 								}}
@@ -231,8 +233,7 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 														button
 														key={subpage.title}
 														sx={{
-															my: 0.1,
-															ml: 1.3,
+															ml: 1.1,
 															color: "white",
 															display: "flex",
 															alignItems: "center",

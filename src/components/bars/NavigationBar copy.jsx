@@ -119,7 +119,7 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 				<Toolbar disableGutters sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
 					{windowWidth >= 768 && (
 						<Avatar
-							src={"/icons/logologo.png"}
+							src={"/icons/icono-cuadrado.png"}
 							onClick={() => handleClickPage("/")}
 							style={{ cursor: "pointer" }}
 							sx={{
@@ -141,7 +141,7 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 
 						{windowWidth <= 768 && (
 							<Avatar
-								src={"/icons/logologo.png"}
+								src={"/icons/icono-cuadrado.png"}
 								onClick={() => handleClickPage("/")}
 								style={{ cursor: "pointer" }}
 								sx={{

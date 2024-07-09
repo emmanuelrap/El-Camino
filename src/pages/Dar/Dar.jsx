@@ -111,10 +111,11 @@ const Dar = () => {
 			</Box>
 			{/* GRACIAS x TU generosidad */}
 			<Stack direction={"row"} sx={{ color: "white", alignItems: "center", justifyContent: "center", height: "80vh", backgroundColor: "#fff" }}>
-				<Typography variant='h2' sx={{ maxWidth: 500, textAlign: "center", color: "#000" }}>
+				<Typography variant='h2' sx={{ maxWidth: 500, textAlign: "center", color: "#888" }}>
 					<strong>
-						<span style={{ color: "#000" }}>Gracias</span> por tu generosidad
-					</strong>
+						<span style={{ color: "#555" }}>Gracias</span>
+					</strong>{" "}
+					por tu generosidad
 				</Typography>
 				<Avatar src='/images/gracias/gracias-mano.png' sx={{ width: 200, height: "AUTO", borderRadius: 0, ml: 5 }} />
 			</Stack>

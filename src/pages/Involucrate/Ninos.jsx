@@ -1,10 +1,15 @@
 import { Avatar, Box, Grid, Typography } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import ContenedorVideo from "../../components/containers/ContenedorVideo";
+import { scrollToTop } from "../../utils/screen";
 
 const Ninos = () => {
+	useEffect(() => {
+		scrollToTop();
+	}, []);
+
 	const [isMuted, setIsMuted] = useState(true);
 	const [ref1, inView1] = useInView({
 		triggerOnce: false,
@@ -24,23 +29,33 @@ const Ninos = () => {
 		threshold: 0.3, // que gorcentaje del elemento debe estar en pantalla para aplicar su vizualización
 	});
 
+	const [ref5, inView5] = useInView({
+		triggerOnce: false,
+		threshold: 0.3, // que gorcentaje del elemento debe estar en pantalla para aplicar su vizualización
+	});
+
+	const [ref6, inView6] = useInView({
+		triggerOnce: false,
+		threshold: 0.3, // que gorcentaje del elemento debe estar en pantalla para aplicar su vizualización
+	});
+
 	const textVariants = {
-		hidden: { opacity: 0, y: 40 },
+		hidden: { opacity: 0, y: 20 },
 		visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 	};
 
 	const textVariants2 = {
-		hidden: { opacity: 0, y: 60 },
+		hidden: { opacity: 0, y: 40 },
 		visible: { opacity: 1, y: 0, transition: { duration: 1.5 } },
 	};
 
 	const imageVariantsEntradaIzquierda = {
-		hidden: { opacity: 0, x: -50 },
+		hidden: { opacity: 0, x: -20 },
 		visible: { opacity: 1, x: 0, transition: { duration: 1 } },
 	};
 
 	const imageVariantsEntradaDerecha = {
-		hidden: { opacity: 0, x: 50 },
+		hidden: { opacity: 0, x: 20 },
 		visible: { opacity: 1, x: 0, transition: { duration: 0.5 } },
 	};
 	return (
@@ -57,6 +72,7 @@ const Ninos = () => {
 				style={{
 					width: "100%",
 					height: "105vh",
+					zIndex: 99,
 					// objectFit: "cover",
 					// objectPosition: "center",
 				}}
@@ -78,88 +94,309 @@ const Ninos = () => {
 			<Box
 				position='absolute'
 				transform='translate(-50%, -50%)' // Ajuste para centrar verticalmente y hacia la izquierda
-				top='78vh'
-				left='3%'
+				top='73vh'
+				left='0%'
 				textAlign='center'
 				sx={{
 					color: "white",
 					//	backgroundColor: "rgba(0, 0, 0, 0.6)",
 
 					borderRadius: 1,
-					zIndex: 2,
+					zIndex: 3,
 				}}
 			>
 				<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants}>
-					<Typography sx={{ color: "white", textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)", fontSize: "2rem", textAlign: "left", mb: -2, ml: 0.3 }}>BIENVENIDO A </Typography>
+					{/* <Typography sx={{ color: "white", textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)", fontSize: "2rem", textAlign: "left", mb: -2, ml: 0.3 }}>BIENVENIDO A </Typography>
 				</motion.div>{" "}
 				<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants2}>
 					<Typography variant='h2' sx={{ color: "white", fontWeight: "bold", textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)", fontSize: "5rem" }}>
 						KINGDOM
-					</Typography>
+					</Typography> */}
+					<img src='/icons/ninos/kingdom_icon_23.png' style={{ width: "150px", height: "auto" }} />
 				</motion.div>
 			</Box>
 
-			{/* -------- LOGO y TEXTO ----------*/}
-			<Grid container spacing={2} alignItems='center' sx={{ py: 15, backgroundColor: "#5555a5", color: "#FFF" }}>
-				<Grid item xs={1}></Grid>
-				<Grid item xs={4}>
+			{/* -------- primeras 2 columnas----------*/}
+			<Grid container spacing={2} alignItems='center' sx={{ pt: 15, backgroundColor: "#fff", color: "#333", position: "relative" }}>
+				<Grid item xs={2}></Grid>
+				<Grid item xs={3.5}>
 					<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={imageVariantsEntradaIzquierda}>
-						<motion.img src='/icons/icono2.png' height={200} width={"auto"} style={{ display: "block", marginLeft: "auto", marginRight: "auto" }} />
+						<motion.img src='/icons/ninos/kingdom_icon_23.png' height={180} width={"auto"} style={{ display: "block", marginLeft: "auto", marginRight: "auto" }} />
+						<Typography variant='h4' sx={{ fontWeight: "bold", mt: 3 }}>
+							BABY LAND
+						</Typography>
+						<Typography variant='h5' sx={{ fontWeight: "bold", mb: 3, ml: 1 }}>
+							(Meses a 2 años)
+						</Typography>
+						<Typography sx={{ textAlign: "left", fontSize: "1.4rem", lineHeight: 1.2 }}>
+							Contamos con área ideal para cuidado de bebés de etapa maternal hasta primera infancia, nuestras maestras son las encargadas de brindar los cuidados necesarios que necesitan los
+							pequeños, así como enseñanza de conceptos básicos acerca de Dios.
+						</Typography>
 					</motion.div>
 				</Grid>
 				<Grid item xs={1}></Grid>
-				<Grid item xs={5}>
+				<Grid item xs={3.5}>
 					<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={textVariants}>
-						<Typography variant='body1' align='center' textAlign={"justify"}>
-							¡Hola niños! En la iglesia cristiana aprendemos muchas cosas increíbles sobre Jesús y su amor por nosotros. Es como un lugar mágico donde podemos cantar, jugar y aprender historias
-							maravillosas de la Biblia. Ven y diviértete con nosotros en la iglesia.
+						<motion.img src='/icons/ninos/kingdom_icon_23.png' height={180} width={"auto"} style={{ display: "block", marginLeft: "auto", marginRight: "auto" }} />
+						<Typography variant='h4' sx={{ fontWeight: "bold", mt: 3 }}>
+							FANTASY LAND
 						</Typography>
-						<br />
-						<br />
-						<Typography variant='h4' align='center' textAlign={"center"}>
-							¡Te esperamos!
+						<Typography variant='h5' sx={{ fontWeight: "bold", mb: 3, ml: 1 }}>
+							(3 a 5 años)
+						</Typography>
+						<Typography sx={{ textAlign: "left", fontSize: "1.4rem", lineHeight: 1.2 }}>
+							Grupo de etapa preescolar donde los niños juegan y aprenden mientras se divierten con sus compañeros, además de descubrir quien es Dios para sus vidas y como comunicarse con él.
+						</Typography>
+					</motion.div>
+				</Grid>
+				{/* ============ I C O N O S ================ */}
+				<Box
+					// FIGURA VERDE ARR-DER
+					component='img'
+					src='/icons/ninos/kingdom_icon(4).png'
+					sx={{
+						position: "absolute",
+						top: "-10vh",
+						right: "-68vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "150vh",
+						rotate: "20deg",
+						zIndex: 1,
+					}}
+				/>
+				<Box
+					// LISTON ARR-DER
+					component='img'
+					src='/icons/ninos/kingdom_icon(25).png'
+					sx={{
+						position: "absolute",
+						top: "-10vh",
+						right: "-60vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "120vh",
+						rotate: "-20deg",
+						zIndex: 2,
+					}}
+				/>
+				<Box
+					// cara ARR-DER
+					component='img'
+					src='/icons/ninos/kingdom_icon(9).png'
+					sx={{
+						position: "absolute",
+						top: "10vh",
+						right: "-10vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "60vh",
+						rotate: "0deg",
+						zIndex: 2,
+					}}
+				/>
+
+				<Box
+					// Curva negra MED-DER
+					component='img'
+					src='/icons/ninos/kingdom_icon(13).png'
+					sx={{
+						position: "absolute",
+						top: "105vh",
+						right: "-20vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "40vh",
+						rotate: "-20deg",
+						zIndex: 2,
+					}}
+				/>
+
+				<Box
+					// resorte naranja MED-DER
+					component='img'
+					src='/icons/ninos/kingdom_icon(21).png'
+					sx={{
+						position: "absolute",
+						top: "130vh",
+						right: "-20vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "50vh",
+						rotate: "0deg",
+						zIndex: 2,
+					}}
+				/>
+
+				<Box
+					// cosa verde INF-DER
+					component='img'
+					src='/icons/ninos/kingdom_icon(27).png'
+					sx={{
+						position: "absolute",
+						top: "153.5vh",
+						right: "-5vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "100vh",
+						rotate: "23.5deg",
+						zIndex: 2,
+					}}
+				/>
+				<Box
+					// corona INF-IZQ
+					component='img'
+					src='/icons/ninos/kingdom_icon(15).png'
+					sx={{
+						position: "absolute",
+						top: "160vh",
+						left: "5vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "30vh",
+						rotate: "10deg",
+						zIndex: 2,
+					}}
+				/>
+				<Box
+					// cosa naranja INF-IZQ
+					component='img'
+					src='/icons/ninos/kingdom_icon(6).png'
+					sx={{
+						position: "absolute",
+						top: "154.6vh",
+						left: "-40vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "80vh",
+						rotate: "80deg",
+						zIndex: 2,
+					}}
+				/>
+
+				<Box
+					// crayola INF-IZQ
+					component='img'
+					src='/icons/ninos/kingdom_icon(10).png'
+					sx={{
+						position: "absolute",
+						top: "190vh",
+						left: "50vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "35vh",
+						rotate: "0deg",
+						zIndex: 2,
+					}}
+				/>
+
+				<Box
+					// liston MED-IZQ
+					component='img'
+					src='/icons/ninos/kingdom_icon(26).png'
+					sx={{
+						position: "absolute",
+						top: "60vh",
+						left: "-100vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "140vh",
+						rotate: "0deg",
+						zIndex: 2,
+					}}
+				/>
+
+				<Box
+					// curva MED-IZQ
+					component='img'
+					src='/icons/ninos/kingdom_icon(20).png'
+					sx={{
+						position: "absolute",
+						top: "100vh",
+						left: "0vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "35vh",
+						rotate: "0deg",
+						zIndex: 2,
+					}}
+				/>
+
+				<Box
+					// mancha amarilla  ARR-IZQ
+					component='img'
+					src='/icons/ninos/kingdom_icon(7).png'
+					sx={{
+						position: "absolute",
+						top: "-5vh",
+						left: "-50vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "90vh",
+						rotate: "0deg",
+						zIndex: 2,
+					}}
+				/>
+
+				<Box
+					// flecha curvada   ARR-IZQ
+					component='img'
+					src='/icons/ninos/kingdom_icon(8).png'
+					sx={{
+						position: "absolute",
+						top: "-10vh",
+						left: "5vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "50vh",
+						rotate: "130deg",
+						zIndex: 2,
+					}}
+				/>
+
+				<Box
+					// flecha curvada   ARR-IZQ
+					component='img'
+					src='/icons/ninos/kingdom_icon(5).png'
+					sx={{
+						position: "absolute",
+						top: "-9vh",
+						left: "80vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "50vh",
+						rotate: "0deg",
+						zIndex: 2,
+					}}
+				/>
+			</Grid>
+			{/* -------- segundas 2 columnas----------*/}
+			<Grid container spacing={2} alignItems='center' sx={{ pt: 5, pb: 15, backgroundColor: "#fff", color: "#333" }}>
+				<Grid item xs={2}></Grid>
+				<Grid item xs={3.5}>
+					<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={imageVariantsEntradaIzquierda}>
+						<motion.img src='/icons/ninos/kingdom_icon_23.png' height={180} width={"auto"} style={{ display: "block", marginLeft: "auto", marginRight: "auto" }} />
+						<Typography variant='h4' sx={{ fontWeight: "bold", mt: 3 }}>
+							BABY LAND
+						</Typography>
+						<Typography variant='h5' sx={{ fontWeight: "bold", mb: 3, ml: 1 }}>
+							(Meses a 2 años)
+						</Typography>
+						<Typography sx={{ textAlign: "left", fontSize: "1.4rem", lineHeight: 1.2 }}>
+							Contamos con área ideal para cuidado de bebés de etapa maternal hasta primera infancia, nuestras maestras son las encargadas de brindar los cuidados necesarios que necesitan los
+							pequeños, así como enseñanza de conceptos básicos acerca de Dios.
+						</Typography>
+					</motion.div>
+				</Grid>
+				<Grid item xs={1}></Grid>
+				<Grid item xs={3.5}>
+					<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={textVariants}>
+						<motion.img src='/icons/ninos/kingdom_icon_23.png' height={180} width={"auto"} style={{ display: "block", marginLeft: "auto", marginRight: "auto" }} />
+						<Typography variant='h4' sx={{ fontWeight: "bold", mt: 3 }}>
+							FANTASY LAND
+						</Typography>
+						<Typography variant='h5' sx={{ fontWeight: "bold", mb: 3, ml: 1 }}>
+							(3 a 5 años)
+						</Typography>
+						<Typography sx={{ textAlign: "left", fontSize: "1.4rem", lineHeight: 1.2 }}>
+							Grupo de etapa preescolar donde los niños juegan y aprenden mientras se divierten con sus compañeros, además de descubrir quien es Dios para sus vidas y como comunicarse con él.
 						</Typography>
 					</motion.div>
 				</Grid>
 			</Grid>
 
-			{/*-------- 2 Columnas --------*/}
-			<Grid container spacing={2} alignItems='center' sx={{ py: 15, background: "#000", color: "white" }}>
-				<Grid item xs={1} />
-				<Grid item xs={4}>
-					<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={textVariants}>
-						<Typography variant='h4' align='center' textAlign={"center"}>
-							<strong>Texto</strong>
-						</Typography>
-						<br />
-						<Typography variant='body1' align='center' textAlign={"justify"}>
-							¡Hola niños! En la iglesia cristiana aprendemos muchas cosas increíbles sobre Jesús y su amor por nosotros. Es como un lugar mágico donde podemos cantar, jugar y aprender historias
-							maravillosas de la Biblia. Ven y diviértete con nosotros en la iglesia.
-						</Typography>{" "}
-					</motion.div>
-				</Grid>
-				<Grid item xs={1} sx={{ borderRight: 2, borderColor: "#333", height: 220 }} />
-				<Grid item xs={1} />
-				<Grid item xs={4}>
-					<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={textVariants}>
-						{" "}
-						<Typography variant='h4' align='center' textAlign={"center"}>
-							<strong>Texto</strong>
-						</Typography>{" "}
-						<br />
-						<Typography variant='body1' align='center' textAlign={"justify"}>
-							¡Hola niños! En la iglesia cristiana aprendemos muchas cosas increíbles sobre Jesús y su amor por nosotros. Es como un lugar mágico donde podemos cantar, jugar y aprender historias
-							maravillosas de la Biblia. Ven y diviértete con nosotros en la iglesia.
-						</Typography>
-					</motion.div>
-				</Grid>
-			</Grid>
-
+			<Box sx={{ height: "80px", width: "100%", background: "#fff" }}></Box>
 			{/* ------ Devocional ------- */}
 			<Grid container spacing={2} alignItems='center' sx={{ pt: 8, pb: 10, backgroundColor: "#5555a5", color: "#FFF" }}>
 				<Grid item xs={0.5} />
 				<Grid item xs={3}>
-					<motion.div ref={ref4} initial='hidden' animate={inView4 ? "visible" : "hidden"} variants={textVariants}>
+					<motion.div ref={ref6} initial='hidden' animate={inView6 ? "visible" : "hidden"} variants={textVariants}>
 						<Typography variant='h4' align='center' textAlign={"center"}>
 							<strong>Devocional</strong>
 						</Typography>
@@ -173,7 +410,7 @@ const Ninos = () => {
 
 				<Grid item xs={0.5} />
 				<Grid item xs={7.5}>
-					<motion.div ref={ref4} initial='hidden' animate={inView4 ? "visible" : "hidden"} variants={imageVariantsEntradaDerecha}>
+					<motion.div ref={ref6} initial='hidden' animate={inView6 ? "visible" : "hidden"} variants={imageVariantsEntradaDerecha}>
 						<ContenedorVideo src={"/videos/devocional_kingdom.mp4"} borde={3} />
 					</motion.div>
 				</Grid>

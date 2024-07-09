@@ -50,6 +50,7 @@ const Home = () => {
 					</motion.div>
 				</Box>
 			</Box> */}
+
 			<Box
 				sx={{
 					height: "100vh",
@@ -89,11 +90,8 @@ const Home = () => {
 								variant='h3'
 								sx={{
 									color: "white",
-									ml: -20,
-									mb: -5,
 									textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)",
 									textAlign: "center",
-									letterSpacing: -1,
 								}}
 							>
 								Una casa para todos
@@ -107,8 +105,6 @@ const Home = () => {
 									textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)",
 									fontSize: "10rem",
 									textAlign: "center",
-									letterSpacing: 3,
-									mt: -5,
 								}}
 							>
 								Bienvenidos
@@ -119,7 +115,7 @@ const Home = () => {
 					<ContenedorGiratorio
 						imageUrl='https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fapp%2Fcirculo_vector_2.png?alt=media&token=c54e6cef-7631-490d-8f41-84d982715bb5'
 						top='30%'
-						left='-15%'
+						left='-180px'
 						width={350}
 						height={350}
 					/>
@@ -147,7 +143,7 @@ const Home = () => {
 							</Typography>
 						</motion.div>
 						<motion.div ref={ref5} initial='hidden' animate={inView5 ? "visible" : "hidden"} variants={textVariants3}>
-							<Typography sx={{ fontFamily: "Great Vibes", fontSize: "1.6rem", fontWeight: "bold", color: "#333" }}>Ps. Luis y Daris Izquierdo</Typography>
+							<Typography sx={{ fontFamily: "Distant Stroke", fontSize: "3rem", fontWeight: "bold", color: "#333" }}>Ps. Luis y Daris Izquierdo</Typography>
 						</motion.div>
 					</Stack>
 				</Box>

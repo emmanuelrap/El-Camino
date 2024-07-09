@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import ErrorPage from "./pages/ErrorPage";
 import FloatingButton from "./components/atoms/FloatingButtons"; // Importa tu componente de botón flotante
+import "./assets/fonts/fonts.css";
 
 function App() {
 	const { isLoadingApp, appSettings, windowWidth, showFloatingButtons } = useAppContext();
@@ -60,7 +61,7 @@ function App() {
 
 	const main_theme = createTheme({
 		typography: {
-			fontFamily: "Questrial",
+			fontFamily: "Century Gothic",
 			h1: {
 				fontFamily: "Questrial",
 			},

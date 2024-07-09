@@ -16,27 +16,34 @@ const ContactInfo = () => (
 			IGLESIA
 		</Typography>
 		<Stack direction={"column"}>
-			<a href='/#/nosotros'>
+			<a href='/#/nosotros' style={{ textDecoration: "none" }}>
 				<Typography onClick={() => scrollToTop()} variant='body1' sx={{ color: "#ffffff", lineHeight: 2.5 }}>
 					Nosotros
 				</Typography>
 			</a>
-			<a href='/#/involucrate/ninos'>
-				<Typography onClick={() => scrollToTop()} variant='body1' sx={{ color: "#ffffff", lineHeight: 2.5 }}>
+			<a href='/#/involucrate/ninos' style={{ textDecoration: "none" }}>
+				<Typography
+					onClick={() => scrollToTop()}
+					variant='body1'
+					sx={{
+						color: "#ffffff",
+						lineHeight: 2.5,
+					}}
+				>
 					Niños
 				</Typography>
 			</a>{" "}
-			<a href='/#/involucrate/jovenes'>
+			<a href='/#/involucrate/jovenes' style={{ textDecoration: "none" }}>
 				<Typography onClick={() => scrollToTop()} variant='body1' sx={{ color: "#ffffff", lineHeight: 2.5 }}>
 					Jóvenes
 				</Typography>
 			</a>
-			<a href='/#/involucrate/mujeres'>
+			<a href='/#/involucrate/mujeres' style={{ textDecoration: "none" }}>
 				<Typography onClick={() => scrollToTop()} variant='body1' sx={{ color: "#ffffff", lineHeight: 2.5 }}>
 					Mujeres
 				</Typography>
 			</a>
-			<a href='/#/involucrate/matrimonios'>
+			<a href='/#/involucrate/matrimonios' style={{ textDecoration: "none" }}>
 				<Typography onClick={() => scrollToTop()} variant='body1' sx={{ color: "#ffffff", lineHeight: 2.5 }}>
 					Matrimonios
 				</Typography>
@@ -63,7 +70,7 @@ const Contacto = () => (
 				<LocationOnIcon sx={{ color: "#e2b753", height: 18, mb: -1 }} />
 			</Grid>
 			<Grid item>
-				<a href=' https://g.co/kgs/nnyvjdt' underline='none'>
+				<a href=' https://g.co/kgs/nnyvjdt' style={{ textDecoration: "none" }}>
 					<Typography variant='body1' sx={{ color: "#ffffff", lineHeight: 2.5 }}>
 						Campaña del Ébano #1817
 					</Typography>
@@ -77,7 +84,7 @@ const Contacto = () => (
 			<Grid item>
 				<a
 					href='https://wa.me/56946871854'
-					underline='none'
+					style={{ textDecoration: "none" }}
 					sx={{
 						"&:hover": {
 							color: "#d1a63b",
@@ -97,7 +104,7 @@ const Contacto = () => (
 			<Grid item>
 				<a
 					href='mailto:ielcamino.oficial@gmail.com'
-					underline='none'
+					style={{ textDecoration: "none" }}
 					sx={{
 						"&:hover": {
 							color: "#d1a63b",
@@ -135,7 +142,7 @@ const Ayuda = () => (
 		<Stack direction={"column"} sx={{ mx: "auto" }}>
 			<a
 				href='/horarios'
-				underline='none'
+				style={{ textDecoration: "none" }}
 				sx={{
 					"&:hover": {
 						color: "primary", // Un poco más oscuro que #e2b753
@@ -149,8 +156,8 @@ const Ayuda = () => (
 				</Typography>
 			</a>
 			<a
-				href='/ubicaciones'
-				underline='none'
+				href='https://www.google.com/maps/d/embed?mid=1LuIppjjcTyJJyeX1YT0qC3zgrjzSyBuU'
+				style={{ textDecoration: "none" }}
 				sx={{
 					"&:hover": {
 						color: "#d1a63b",
@@ -162,7 +169,7 @@ const Ayuda = () => (
 					Ubicaciones
 				</Typography>
 			</a>
-			<a href='/#/dar'>
+			<a href='/#/dar' style={{ textDecoration: "none" }}>
 				<Typography onClick={() => scrollToTop()} variant='body1' sx={{ color: "#ffffff", lineHeight: 2.5 }}>
 					Donativos
 				</Typography>

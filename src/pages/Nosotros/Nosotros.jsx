@@ -49,6 +49,7 @@ const Nosotros = () => {
 				position: "relative",
 				background: "white",
 				zIndex: 1,
+				color: "#555",
 			}}
 		>
 			<Encabezado />
@@ -59,7 +60,7 @@ const Nosotros = () => {
 						<Box flex={7}>
 							<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants}>
 								<Typography variant='h4' sx={{ fontWeight: "bold", mb: 3, textAlign: "center" }}>
-									Ministerios - El Camino
+									Historia de la iglesia
 								</Typography>
 								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderLeft: 5, px: 3 }}>
 									Los ministerios El Camino es una comunidad dedicada a ofrecer un espacio de fe, esperanza y amor. Nos esforzamos por guiar a nuestros miembros en su camino espiritual, proporcionando
@@ -90,6 +91,7 @@ const Nosotros = () => {
 											width: "100%",
 											borderRadius: "6px",
 											boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+											height: 280,
 										}}
 									/>
 								</Paper>
@@ -115,12 +117,13 @@ const Nosotros = () => {
 									}}
 								>
 									<motion.img
-										src='/images/nosotros/nosotros2.png'
+										src='/images/nosotros/fundadores.jpg'
 										alt='Retrato'
 										style={{
 											width: "100%",
 											borderRadius: "8px",
 											boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+											height: 280,
 										}}
 									/>
 								</Paper>
@@ -129,7 +132,7 @@ const Nosotros = () => {
 						<Box flex={7}>
 							<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={textVariants}>
 								<Typography variant='h4' sx={{ fontWeight: "bold", mb: 3, textAlign: "center" }}>
-									Valores de Nuestra Comunidad
+									Fundadores
 								</Typography>
 								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderRight: 5, px: 3 }}>
 									En El Camino, valoramos la fe, la comunidad y el servicio. Creemos en vivir una vida de integridad y amor, reflejando los principios de Cristo en todas nuestras acciones. Nos
@@ -140,11 +143,11 @@ const Nosotros = () => {
 					</Stack>
 
 					{/* Seccion 3 */}
-					<Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ alignItems: "center" }}>
+					<Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ alignItems: "center", pb: 5 }}>
 						<Box flex={7}>
 							<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={textVariants}>
 								<Typography variant='h4' sx={{ fontWeight: "bold", mb: 3, textAlign: "center" }}>
-									Ministerios - El Camino
+									Pastores principales
 								</Typography>
 								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderLeft: 5, px: 3 }}>
 									El Camino es una comunidad dedicada a ofrecer un espacio de fe, esperanza y amor. Nos esforzamos por guiar a nuestros miembros en su camino espiritual, proporcionando apoyo y
@@ -168,57 +171,16 @@ const Nosotros = () => {
 									}}
 								>
 									<motion.img
-										src='/images/nosotros/nosotros1.png'
+										src='/images/nosotros/pastores_principales.jpg'
 										alt='Retrato'
 										style={{
 											width: "100%",
+											height: 280,
 											borderRadius: "6px",
 											boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
 										}}
 									/>
 								</Paper>
-							</motion.div>
-						</Box>
-					</Stack>
-
-					{/* Seccion 4 */}
-					<Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ alignItems: "center" }}>
-						<Box flex={5}>
-							<motion.div ref={ref4} initial='hidden' animate={inView4 ? "visible" : "hidden"} variants={imageVariantsEntradaIzquierda}>
-								<Paper
-									elevation={3}
-									sx={{
-										p: 2,
-										textAlign: "center",
-										pb: 5,
-										overflow: "hidden",
-										position: "relative",
-										cursor: "pointer",
-										transition: "transform 0.3s ease-in-out",
-										"&:hover": { transform: "scale(1.05)" },
-									}}
-								>
-									<motion.img
-										src='/images/nosotros/nosotros2.png'
-										alt='Retrato'
-										style={{
-											width: "100%",
-											borderRadius: "8px",
-											boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
-										}}
-									/>
-								</Paper>
-							</motion.div>
-						</Box>
-						<Box flex={7}>
-							<motion.div ref={ref4} initial='hidden' animate={inView4 ? "visible" : "hidden"} variants={textVariants}>
-								<Typography variant='h4' sx={{ fontWeight: "bold", mb: 3, textAlign: "center" }}>
-									Valores de Nuestra Comunidad
-								</Typography>
-								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderRight: 5, px: 3 }}>
-									En El Camino, valoramos la fe, la comunidad y el servicio. Creemos en vivir una vida de integridad y amor, reflejando los principios de Cristo en todas nuestras acciones. Nos
-									comprometemos a servir a nuestra comunidad local y global, promoviendo la paz y la justicia.
-								</Typography>
 							</motion.div>
 						</Box>
 					</Stack>

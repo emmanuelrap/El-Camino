@@ -54,21 +54,27 @@ const Contacto = () => {
 					<Grid item xs={1} />
 					<Grid container item xs={10} alignItems='center' justifyContent='center' sx={{ py: 10 }}>
 						<Box sx={{ width: "100%" }}>
-							<Typography variant='h3' sx={{ textAlign: "center", color: "#000", fontWeight: "bold" }}>
+							<Typography variant='h3' sx={{ textAlign: "center", color: "#333", fontWeight: "bold" }}>
 								CONTÁCTANOS
 							</Typography>
 							<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={textVariants}>
-								<Stack direction={"row"} sx={{ mt: 5, backgroundColor: "#7777c7", p: 5, borderRadius: 2 }}>
-									<Stack direction={"column"} sx={{ width: "40%", mr: "5%", my: "auto" }}>
+								<Stack direction={"row"} sx={{ mt: 5, backgroundColor: "#fff", p: 5, borderRadius: 2 }}>
+									<Stack direction={"column"} sx={{ width: "50%", my: "auto", p: 3, border: 1, borderColor: "#CCC", borderRadius: 2 }}>
 										<TextField fullWidth label='Nombre' variant='outlined' sx={{ mb: 3, backgroundColor: "white", borderRadius: 1 }} />
 										<TextField fullWidth label='Correo Electrónico' variant='outlined' sx={{ mb: 3, backgroundColor: "white", borderRadius: 1 }} />
 										<TextField fullWidth label='Mensaje' variant='outlined' multiline rows={4} sx={{ mb: 3, backgroundColor: "white", borderRadius: 1 }} />
-										<Button variant='contained' color='primary' fullWidth sx={{ fontWeight: "bold", py: 2 }}>
+										<Button variant='contained' fullWidth sx={{ fontWeight: "bold", py: 2, background: "#002e82" }}>
 											Enviar
 										</Button>
 									</Stack>
-									<Stack direction={"column"} sx={{ width: "50%", m: "auto" }}>
-										<img src='/images/contactanos/soporte.png' style={{ borderRadius: "16px" }} />
+									<Stack direction={"column"} sx={{ width: "50%", m: "auto", pl: 2.5, color: "#333" }}>
+										<Typography variant='h2' sx={{ textAlign: "center", mb: 2 }}>
+											Titulo
+										</Typography>
+										<Typography variant='h5' sx={{ maxWidth: "70%", m: "auto", textAlign: "left" }}>
+											{" "}
+											La Iglesia transmite a cada creyente la fe común y la articula en cada uno de ellos a modo personal y comunitario.
+										</Typography>
 									</Stack>
 								</Stack>
 							</motion.div>
