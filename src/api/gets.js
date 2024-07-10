@@ -68,13 +68,13 @@ export function searchProducts(text) {
 }
 
 
-export function getLists() {
+export function getEvents() {
   return new Promise((resolve, reject) => {
-    axios.get(import.meta.env.VITE_LISTS_URL)
+    axios.get(import.meta.env.VITE_EVENTS_URL)
       .then((response) => {
         const data = response.data;
         if (!data.success) {
-          console.error("No se pudo realizar correctamente la petición getLists():", data.error);
+          console.error("No se pudo realizar correctamente la petición getEvent():", data.error);
           reject(data); // Rechaza la promesa con la respuesta si no fue exitosa
         } else if (data.length === 0) {
           console.info("🛈 No se encontraron elementos para getLists():");
@@ -84,7 +84,77 @@ export function getLists() {
         }
       })
       .catch((error) => {
-        console.error("Error en getLists():", error);
+        console.error("Error en getEvent():", error);
+        reject(error); // Rechaza la promesa en caso de error
+      });
+  });
+}
+
+
+
+export function addEvent() {
+  return new Promise((resolve, reject) => {
+    axios.get(import.meta.env.VITE_EVENTS_URL)
+      .then((response) => {
+        const data = response.data;
+        if (!data.success) {
+          console.error("No se pudo realizar correctamente la petición getEvent():", data.error);
+          reject(data); // Rechaza la promesa con la respuesta si no fue exitosa
+        } else if (data.length === 0) {
+          console.info("🛈 No se encontraron elementos para getLists():");
+          resolve([]); 
+        } else if (data) {
+          resolve(JSON.parse(JSON.stringify(data.data))); // Resuelve la promesa y hace una copia profunda
+        }
+      })
+      .catch((error) => {
+        console.error("Error en getEvent():", error);
+        reject(error); // Rechaza la promesa en caso de error
+      });
+  });
+}
+
+
+export function updateEvent() {
+  return new Promise((resolve, reject) => {
+    axios.get(import.meta.env.VITE_EVENTS_URL)
+      .then((response) => {
+        const data = response.data;
+        if (!data.success) {
+          console.error("No se pudo realizar correctamente la petición getEvent():", data.error);
+          reject(data); // Rechaza la promesa con la respuesta si no fue exitosa
+        } else if (data.length === 0) {
+          console.info("🛈 No se encontraron elementos para getLists():");
+          resolve([]); 
+        } else if (data) {
+          resolve(JSON.parse(JSON.stringify(data.data))); // Resuelve la promesa y hace una copia profunda
+        }
+      })
+      .catch((error) => {
+        console.error("Error en getEvent():", error);
+        reject(error); // Rechaza la promesa en caso de error
+      });
+  });
+}
+
+
+export function getLists() {
+  return new Promise((resolve, reject) => {
+    axios.get(import.meta.env.VITE_EVENTS_URL)
+      .then((response) => {
+        const data = response.data;
+        if (!data.success) {
+          console.error("No se pudo realizar correctamente la petición getEvent():", data.error);
+          reject(data); // Rechaza la promesa con la respuesta si no fue exitosa
+        } else if (data.length === 0) {
+          console.info("🛈 No se encontraron elementos para getLists():");
+          resolve([]); 
+        } else if (data) {
+          resolve(JSON.parse(JSON.stringify(data.data))); // Resuelve la promesa y hace una copia profunda
+        }
+      })
+      .catch((error) => {
+        console.error("Error en getEvent():", error);
         reject(error); // Rechaza la promesa en caso de error
       });
   });

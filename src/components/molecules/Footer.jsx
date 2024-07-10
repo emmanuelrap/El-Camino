@@ -174,6 +174,12 @@ const Ayuda = () => (
 					Donativos
 				</Typography>
 			</a>
+
+			<a href='/#/administracion' style={{ textDecoration: "none" }}>
+				<Typography onClick={() => scrollToTop()} variant='body1' sx={{ color: "#ffffff", lineHeight: 2.5 }}>
+					¿Eres administrador? ingresar{" "}
+				</Typography>
+			</a>
 		</Stack>
 	</Box>
 );

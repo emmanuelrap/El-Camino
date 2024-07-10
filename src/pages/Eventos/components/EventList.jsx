@@ -5,37 +5,7 @@ import ImageGallery from "react-image-gallery";
 import "react-image-gallery/styles/css/image-gallery.css";
 import { Modal, Box, Typography, Button } from "@mui/material";
 
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-
-const itemData = [
-	{
-		img: "https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Feventos%2FCAMINO_CON_AMIGOS.png?alt=media&token=868c0695-e31d-454f-9d44-4368f5d6c6b4",
-		title: "Breakfast",
-		rows: 3,
-		cols: 2,
-	},
-	{
-		img: "https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Feventos%2FDEVOCIONAL_KINGDOM.png?alt=media&token=c0b6376c-3939-495b-95d6-25277f0d1567",
-		title: "Burger",
-		rows: 2,
-		cols: 1,
-	},
-	{
-		img: "https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Feventos%2Fencerron.jpg?alt=media&token=971b8f83-535f-4a83-81e2-c34c615ba34f",
-		title: "Camera",
-		rows: 5,
-		cols: 1,
-	},
-	{
-		img: "https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Feventos%2FTEENS_DAY_GOTCHA.jpg?alt=media&token=9ca51bde-4b08-415a-a31e-1bee17aa05fa",
-		title: "Hats",
-		rows: 4,
-		cols: 2,
-	},
-];
-
-const EventList = () => {
+const EventList = ({ events }) => {
 	const [showGallery, setShowGallery] = React.useState(false);
 	const [selectedImageIndex, setSelectedImageIndex] = React.useState(0);
 	const [hoveredItem, setHoveredItem] = React.useState(null);
@@ -111,10 +81,11 @@ const EventList = () => {
 		setShowGallery(false);
 	};
 
-	const images = itemData.map((item) => ({
-		original: item.img,
-		thumbnail: item.img,
-		description: item.title,
+	const images = events.map((item) => ({
+		original: item.image,
+		thumbnail: item.image,
+		title: item.title,
+		description: item.description,
 	}));
 
 	return (
@@ -127,9 +98,9 @@ const EventList = () => {
 			}}
 		>
 			<ImageList variant='quilted' cols={3} rowHeight={120} sx={{ mx: 2, py: 2 }}>
-				{itemData.map((item, index) => (
+				{events.map((item, index) => (
 					<ImageListItem
-						key={item.img}
+						key={item._id}
 						cols={item.cols || 1}
 						rows={item.rows || 1}
 						onMouseEnter={() => handleMouseEnter(index)}
@@ -141,15 +112,14 @@ const EventList = () => {
 							"&:hover": {
 								borderRadius: 4,
 								border: 5,
-								borderColor: "#314055 ",
+								borderColor: "#314055",
 								transition: "transform 0.3s ease-in-out",
-
 								transform: "scale(1.05)",
 							},
 						}}
 					>
 						<img
-							src={item.img}
+							src={item.image}
 							alt={item.title}
 							loading='lazy'
 							style={{
@@ -167,7 +137,7 @@ const EventList = () => {
 								transform: hoveredItem === index ? "translateY(-70px)" : "translateY(0)",
 							}}
 						>
-							Texto del Evento
+							{item.title}
 						</Typography>
 						<Button
 							variant='outlined'

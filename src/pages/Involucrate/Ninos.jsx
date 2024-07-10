@@ -6,11 +6,29 @@ import ContenedorVideo from "../../components/containers/ContenedorVideo";
 import { scrollToTop } from "../../utils/screen";
 
 const Ninos = () => {
+	const [isMuted, setIsMuted] = useState(true);
+	const [rotation, setRotation] = useState(0);
+	const [rotation2, setRotation2] = useState(0);
+
+	useEffect(() => {
+		const interval = setInterval(() => {
+			setRotation((prevRotation) => (prevRotation === 0 ? 30 : 0));
+		}, 1000);
+
+		return () => clearInterval(interval); // Limpia el intervalo al desmontar el componente
+	}, []);
+
+	useEffect(() => {
+		const interval = setInterval(() => {
+			setRotation2((prevRotation) => (prevRotation === 0 ? 60 : 0));
+		}, 1000);
+
+		return () => clearInterval(interval); // Limpia el intervalo al desmontar el componente
+	}, []);
 	useEffect(() => {
 		scrollToTop();
 	}, []);
 
-	const [isMuted, setIsMuted] = useState(true);
 	const [ref1, inView1] = useInView({
 		triggerOnce: false,
 		threshold: 0.2, // que gorcentaje del elemento debe estar en pantalla para aplicar su vizualización
@@ -50,7 +68,7 @@ const Ninos = () => {
 	};
 
 	const imageVariantsEntradaIzquierda = {
-		hidden: { opacity: 0, x: -20 },
+		hidden: { opacity: 1, x: -50 },
 		visible: { opacity: 1, x: 0, transition: { duration: 1 } },
 	};
 
@@ -77,7 +95,7 @@ const Ninos = () => {
 					// objectPosition: "center",
 				}}
 			/>
-
+			<img src='/icons/ninos/kingdom_icon_23.png' style={{ width: "200px", height: "auto", position: "absolute", top: "5vh", right: "5vh" }} />
 			<Box
 				position='absolute'
 				top='0'
@@ -87,6 +105,7 @@ const Ninos = () => {
 				sx={{
 					background: "rgba(0, 0, 0, 0.1)",
 					zIndex: 1,
+					fontFamily: "Abyssinica SI",
 				}}
 			/>
 
@@ -94,8 +113,8 @@ const Ninos = () => {
 			<Box
 				position='absolute'
 				transform='translate(-50%, -50%)' // Ajuste para centrar verticalmente y hacia la izquierda
-				top='73vh'
-				left='0%'
+				top='80vh'
+				left='1%'
 				textAlign='center'
 				sx={{
 					color: "white",
@@ -105,14 +124,13 @@ const Ninos = () => {
 					zIndex: 3,
 				}}
 			>
-				<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants}>
-					{/* <Typography sx={{ color: "white", textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)", fontSize: "2rem", textAlign: "left", mb: -2, ml: 0.3 }}>BIENVENIDO A </Typography>
+				<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={imageVariantsEntradaIzquierda}>
+					<Typography sx={{ color: "white", textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)", fontSize: "2rem", textAlign: "left", mb: -2, ml: 0.3 }}>BIENVENIDO A </Typography>
 				</motion.div>{" "}
 				<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants2}>
 					<Typography variant='h2' sx={{ color: "white", fontWeight: "bold", textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)", fontSize: "5rem" }}>
 						KINGDOM
-					</Typography> */}
-					<img src='/icons/ninos/kingdom_icon_23.png' style={{ width: "150px", height: "auto" }} />
+					</Typography>
 				</motion.div>
 			</Box>
 
@@ -188,7 +206,7 @@ const Ninos = () => {
 						right: "-10vh",
 						width: "auto", // ajusta el tamaño según sea necesario
 						height: "60vh",
-						rotate: "0deg",
+						rotate: `${rotation2 - 0}deg`,
 						zIndex: 2,
 					}}
 				/>
@@ -218,19 +236,19 @@ const Ninos = () => {
 						right: "-20vh",
 						width: "auto", // ajusta el tamaño según sea necesario
 						height: "50vh",
-						rotate: "0deg",
+						rotate: `${rotation2}deg`,
 						zIndex: 2,
 					}}
 				/>
 
 				<Box
-					// cosa verde INF-DER
+					// cosa amarailla INF-DER 2
 					component='img'
 					src='/icons/ninos/kingdom_icon(27).png'
 					sx={{
 						position: "absolute",
-						top: "153.5vh",
-						right: "-5vh",
+						top: "235vh",
+						right: "-20vh",
 						width: "auto", // ajusta el tamaño según sea necesario
 						height: "100vh",
 						rotate: "23.5deg",
@@ -243,21 +261,21 @@ const Ninos = () => {
 					src='/icons/ninos/kingdom_icon(15).png'
 					sx={{
 						position: "absolute",
-						top: "160vh",
-						left: "5vh",
+						top: "170vh",
+						left: "3vh",
 						width: "auto", // ajusta el tamaño según sea necesario
 						height: "30vh",
-						rotate: "10deg",
+						rotate: `${rotation2 - 20}deg`,
 						zIndex: 2,
 					}}
 				/>
 				<Box
-					// cosa naranja INF-IZQ
+					// cosa naranja INF-IZQ 1
 					component='img'
 					src='/icons/ninos/kingdom_icon(6).png'
 					sx={{
 						position: "absolute",
-						top: "154.6vh",
+						top: "235vh",
 						left: "-40vh",
 						width: "auto", // ajusta el tamaño según sea necesario
 						height: "80vh",
@@ -272,11 +290,26 @@ const Ninos = () => {
 					src='/icons/ninos/kingdom_icon(10).png'
 					sx={{
 						position: "absolute",
-						top: "190vh",
+						top: "274vh",
 						left: "50vh",
 						width: "auto", // ajusta el tamaño según sea necesario
 						height: "35vh",
-						rotate: "0deg",
+						rotate: "20deg",
+						zIndex: 2,
+					}}
+				/>
+
+				<Box
+					// exclamacion INF-IZQ
+					component='img'
+					src='/icons/ninos/kingdom_icon(2).png'
+					sx={{
+						position: "absolute",
+						top: "265vh",
+						left: "73vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "18vh",
+						rotate: `${rotation}deg`,
 						zIndex: 2,
 					}}
 				/>
@@ -306,7 +339,7 @@ const Ninos = () => {
 						left: "0vh",
 						width: "auto", // ajusta el tamaño según sea necesario
 						height: "35vh",
-						rotate: "0deg",
+						rotate: `${rotation - 20}deg`,
 						zIndex: 2,
 					}}
 				/>
@@ -326,8 +359,8 @@ const Ninos = () => {
 					}}
 				/>
 
+				{/* //flecha bnegra */}
 				<Box
-					// flecha curvada   ARR-IZQ
 					component='img'
 					src='/icons/ninos/kingdom_icon(8).png'
 					sx={{
@@ -336,13 +369,13 @@ const Ninos = () => {
 						left: "5vh",
 						width: "auto", // ajusta el tamaño según sea necesario
 						height: "50vh",
-						rotate: "130deg",
+						rotate: `${rotation + 120}deg`,
 						zIndex: 2,
 					}}
 				/>
 
 				<Box
-					// flecha curvada   ARR-IZQ
+					// cosa zaul   ARR-IZQ
 					component='img'
 					src='/icons/ninos/kingdom_icon(5).png'
 					sx={{
@@ -357,7 +390,7 @@ const Ninos = () => {
 				/>
 			</Grid>
 			{/* -------- segundas 2 columnas----------*/}
-			<Grid container spacing={2} alignItems='center' sx={{ pt: 5, pb: 15, backgroundColor: "#fff", color: "#333" }}>
+			<Grid container spacing={2} alignItems='center' sx={{ pt: 5, backgroundColor: "#fff", color: "#333" }}>
 				<Grid item xs={2}></Grid>
 				<Grid item xs={3.5}>
 					<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={imageVariantsEntradaIzquierda}>
@@ -393,15 +426,15 @@ const Ninos = () => {
 
 			<Box sx={{ height: "80px", width: "100%", background: "#fff" }}></Box>
 			{/* ------ Devocional ------- */}
-			<Grid container spacing={2} alignItems='center' sx={{ pt: 8, pb: 10, backgroundColor: "#5555a5", color: "#FFF" }}>
-				<Grid item xs={0.5} />
-				<Grid item xs={3}>
+			<Grid container spacing={2} alignItems='center' sx={{ pt: 5, pb: 20, backgroundColor: "#fff", color: "#111" }}>
+				<Grid item xs={2} />
+				<Grid item xs={4}>
 					<motion.div ref={ref6} initial='hidden' animate={inView6 ? "visible" : "hidden"} variants={textVariants}>
-						<Typography variant='h4' align='center' textAlign={"center"}>
-							<strong>Devocional</strong>
+						<Typography variant='h4' textAlign={"left"}>
+							<strong>DEVOCIONAL</strong>
 						</Typography>
 						<br />
-						<Typography variant='body1' align='center' textAlign={"justify"}>
+						<Typography variant='h4' align='center' textAlign={"left"} sx={{ fontSize: "1.2rem" }}>
 							¡Hola niños! En la iglesia cristiana aprendemos muchas cosas increíbles sobre Jesús y su amor por nosotros. Es como un lugar mágico donde podemos cantar, jugar y aprender historias
 							maravillosas de la Biblia. Ven y diviértete con nosotros en la iglesia.
 						</Typography>
@@ -409,7 +442,7 @@ const Ninos = () => {
 				</Grid>
 
 				<Grid item xs={0.5} />
-				<Grid item xs={7.5}>
+				<Grid item xs={5}>
 					<motion.div ref={ref6} initial='hidden' animate={inView6 ? "visible" : "hidden"} variants={imageVariantsEntradaDerecha}>
 						<ContenedorVideo src={"/videos/devocional_kingdom.mp4"} borde={3} />
 					</motion.div>

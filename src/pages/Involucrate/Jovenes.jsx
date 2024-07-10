@@ -55,7 +55,7 @@ const Jovenes = () => {
 			sx={{
 				overflow: "hidden",
 				position: "relative",
-				background: "white",
+				background: "#000",
 				zIndex: 1,
 			}}
 		>
@@ -99,7 +99,7 @@ const Jovenes = () => {
 					sx={{
 						width: "100%",
 						height: "100vh",
-						mt: 8,
+						mt: 6,
 						backgroundImage: `url(${seccionTeens})`,
 						backgroundColor: "#346524",
 						backgroundSize: "cover",
@@ -115,7 +115,7 @@ const Jovenes = () => {
 					<Grid container>
 						<Grid item xs={7}></Grid>
 						<Grid item xs={4}>
-							<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants}>
+							{/* <motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants}>
 								<Typography
 									variant='h3'
 									sx={{
@@ -128,21 +128,19 @@ const Jovenes = () => {
 								>
 									TEEN
 								</Typography>
-							</motion.div>
+							</motion.div> */}
 							<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={textVariants2}>
 								<Typography
 									variant='h5'
 									sx={{
-										mt: 3,
-										color: "white",
+										color: "#222",
 										fontWeight: "bold",
-										textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)",
+										textShadow: "2px 2px 4px rgba(0, 0, 0, 0.2)",
 										textAlign: "center",
 										fontFamily: "Abyssinica SI",
 									}}
 								>
-									Los jóvenes son los hijos de aquellos que fueron adolescentes entre 1960 y 1970 y que en su tiempo habían hecho la elección de no transmitir siempre aquello que ellos mismos habían
-									recibido en su educación.
+									Te damos la bienvenida al grupo más cool donde tu adolescencia será guiada por la palabra de Dios.
 								</Typography>
 							</motion.div>
 						</Grid>
@@ -150,7 +148,7 @@ const Jovenes = () => {
 				</Box>
 				<Box
 					sx={{
-						mt: -6,
+						mt: -9,
 
 						width: "100%",
 						height: "100vh",
@@ -167,40 +165,24 @@ const Jovenes = () => {
 					<Grid container>
 						<Grid item xs={1}></Grid>
 						<Grid item xs={4}>
-							<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={textVariants}>
-								<Typography
-									variant='h3'
-									sx={{
-										textAlign: "center",
-										color: "white",
-										fontWeight: "bold",
-										textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)",
-										fontFamily: "Abyssinica SI",
-									}}
-								>
-									GPS +15
-								</Typography>
-							</motion.div>
 							<motion.div ref={ref4} initial='hidden' animate={inView4 ? "visible" : "hidden"} variants={textVariants2}>
 								<Typography
 									variant='h5'
 									sx={{
 										mt: 3,
-										color: "white",
+										color: "#222",
 										fontWeight: "bold",
-										textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)",
+										textShadow: "2px 2px 4px rgba(0, 0, 0, 0.2)",
 										textAlign: "center",
 										fontFamily: "Abyssinica SI",
 									}}
 								>
-									Los jóvenes son los hijos de aquellos que fueron adolescentes entre 1960 y 1970 y que en su tiempo habían hecho la elección de no transmitir siempre aquello que ellos mismos habían
-									recibido en su educación.
+									Pásale al grupo mas divertido y lleno de ambiente, donde encontrarás la guianza y amor del Espíritu Santo.
 								</Typography>
 							</motion.div>{" "}
 						</Grid>
 					</Grid>
 				</Box>
-				<br />
 				<br />
 				<br />
 			</Box>

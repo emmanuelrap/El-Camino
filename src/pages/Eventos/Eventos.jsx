@@ -1,10 +1,11 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import SliderEventosProximos from "./components/sliders/SliderEventosProximos";
 import GaleriaTodosLosEventos from "./components/galeria/GaleriaTodosLosEventos";
 import { Box, Typography, Grid, Paper, Button, styled } from "@mui/material";
 import { keyframes } from "@mui/system";
 import EventList from "./components/EventList";
 import { scrollToTop } from "../../utils/screen";
+import { getEvents } from "../../api/gets";
 
 const growAnimation = keyframes`
   0% {
@@ -16,6 +17,19 @@ const growAnimation = keyframes`
 `;
 
 const Eventos = () => {
+	const [events, setEvents] = useState([]);
+
+	useEffect(() => {
+		async function fetchData() {
+			setEvents(await getEvents());
+		}
+		fetchData();
+	}, []);
+
+	useEffect(() => {
+		console.log("events", events);
+	}, [events]);
+
 	useEffect(() => {
 		scrollToTop();
 	}, []);
@@ -48,7 +62,7 @@ const Eventos = () => {
 				}}
 			/>
 
-			<EventList />
+			<EventList events={events} />
 		</Box>
 	);
 };

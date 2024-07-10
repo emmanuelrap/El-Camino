@@ -233,7 +233,7 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 														button
 														key={subpage.title}
 														sx={{
-															ml: 1.1,
+															ml: 0.9,
 															color: "white",
 															display: "flex",
 															alignItems: "center",
