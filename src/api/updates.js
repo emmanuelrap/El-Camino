@@ -21,6 +21,27 @@ export function updateUser( values,idUser) {
   });
 }
 
+export function updateEvent( id,values) {
+  return new Promise((resolve, reject) => {
+    axios.patch(
+      `${import.meta.env.VITE_EVENTS_URL}/${id}`,
+      values
+    )
+      .then((response) => {
+        if (!response.data.success) {
+          console.error("No se pudo realizar correctamente la petición updateEvent():", response.data);
+          reject(response);
+        } else {
+          resolve(response);
+        }
+      })
+      .catch((error) => {
+        console.error("Error en updateEvent():", error);
+        reject(error);
+      });
+  });
+}
+
 export function updateProduct(values, idProduct) {
   return new Promise((resolve, reject) => {
     axios.patch(

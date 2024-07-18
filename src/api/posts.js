@@ -1,5 +1,46 @@
 import axios from 'axios';
 
+export function postEvent(data) {
+  console.log("[ejecución] postEvent()", data)
+  return new Promise((resolve, reject) => {
+    axios.post(import.meta.env.VITE_EVENTS_URL, data)
+      .then((response) => {
+        resolve(response); 
+      })
+      .catch((error) => {
+        console.error("Error en postEvent():", error);
+        reject(error); 
+      });
+  });
+}
+
+export function postPurchase(data) {
+  console.log("[ejecución] postPurchase()", data)
+  return new Promise((resolve, reject) => {
+    axios.post(import.meta.env.VITE_PURCHASES_URL, data)
+      .then((response) => {
+        resolve(response); 
+      })
+      .catch((error) => {
+        console.error("Error en postPurchase():", error);
+        reject(error); 
+      });
+  });
+}
+
+export function postSessionStripe(data) {
+  console.log("[ejecución] postSessionStripe()", data)
+  return new Promise((resolve, reject) => {
+    axios.post(import.meta.env.VITE_SESSION_STRIPE_URL, data)
+      .then((response) => {
+        resolve(response); 
+      })
+      .catch((error) => {
+        console.error("Error en postSessionStripe():", error);
+        reject(error); 
+      });
+  });
+}
 
 export function postUser(data) {
   console.log("[ejecución] postUser()", data)
@@ -73,6 +114,8 @@ export function postOrder(data) {
       });
   });
 }
+
+
 
 export function postCategory(data) {
   console.log("[ejecución] postCategory()", data)

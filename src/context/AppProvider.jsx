@@ -52,7 +52,7 @@ const AppProvider = ({ children }) => {
 			setAppSettings(lists.find((list) => list.idList == "app_config").data[0]);
 			[];
 		}
-		fetchData();
+		//fetchData();
 	}, [reload]);
 
 	useEffect(() => {

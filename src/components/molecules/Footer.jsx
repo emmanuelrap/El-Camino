@@ -177,7 +177,7 @@ const Ayuda = () => (
 
 			<a href='/#/administracion' style={{ textDecoration: "none" }}>
 				<Typography onClick={() => scrollToTop()} variant='body1' sx={{ color: "#ffffff", lineHeight: 2.5 }}>
-					¿Eres administrador? ingresar{" "}
+					Acceso Admin
 				</Typography>
 			</a>
 		</Stack>

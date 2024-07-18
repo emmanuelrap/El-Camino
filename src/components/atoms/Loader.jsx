@@ -3,7 +3,13 @@ import CircularProgress from "@mui/material/CircularProgress";
 
 export default function Loader({ showBackdrop }) {
 	return (
-		<Backdrop sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.drawer + 2 }} open={showBackdrop}>
+		<Backdrop
+			sx={{
+				color: "#fff",
+				zIndex: 99999, // Asegura que esté encima de los modales también
+			}}
+			open={showBackdrop}
+		>
 			<CircularProgress color='inherit' size={80} />
 		</Backdrop>
 	);

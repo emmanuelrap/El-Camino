@@ -12,7 +12,7 @@ const Ninos = () => {
 
 	useEffect(() => {
 		const interval = setInterval(() => {
-			setRotation((prevRotation) => (prevRotation === 0 ? 30 : 0));
+			setRotation((prevRotation) => (prevRotation === 0 ? 20 : 0));
 		}, 1000);
 
 		return () => clearInterval(interval); // Limpia el intervalo al desmontar el componente
@@ -20,7 +20,7 @@ const Ninos = () => {
 
 	useEffect(() => {
 		const interval = setInterval(() => {
-			setRotation2((prevRotation) => (prevRotation === 0 ? 60 : 0));
+			setRotation2((prevRotation) => (prevRotation === 0 ? 40 : 0));
 		}, 1000);
 
 		return () => clearInterval(interval); // Limpia el intervalo al desmontar el componente
@@ -105,7 +105,6 @@ const Ninos = () => {
 				sx={{
 					background: "rgba(0, 0, 0, 0.1)",
 					zIndex: 1,
-					fontFamily: "Abyssinica SI",
 				}}
 			/>
 
@@ -135,7 +134,7 @@ const Ninos = () => {
 			</Box>
 
 			{/* -------- primeras 2 columnas----------*/}
-			<Grid container spacing={2} alignItems='center' sx={{ pt: 15, backgroundColor: "#fff", color: "#333", position: "relative" }}>
+			<Grid container spacing={2} alignItems='flex-start' sx={{ pt: 15, backgroundColor: "#fff", color: "#333", position: "relative" }}>
 				<Grid item xs={2}></Grid>
 				<Grid item xs={3.5}>
 					<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={imageVariantsEntradaIzquierda}>
@@ -196,6 +195,35 @@ const Ninos = () => {
 						zIndex: 2,
 					}}
 				/>
+
+				<Box
+					// LISTON INF-IZ
+					component='img'
+					src='/icons/ninos/kingdom_icon(25).png'
+					sx={{
+						position: "absolute",
+						top: "210vh",
+						left: "-50vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "100vh",
+						zIndex: 2,
+					}}
+				/>
+				<Box
+					// resorte naranja MED-izq
+					component='img'
+					src='/icons/ninos/kingdom_icon(12).png'
+					sx={{
+						position: "absolute",
+						top: "225vh",
+						left: "-0vh",
+						width: "auto",
+						height: "30vh",
+						rotate: `${rotation2}deg`,
+						zIndex: 2,
+					}}
+				/>
+
 				<Box
 					// cara ARR-DER
 					component='img'
@@ -225,7 +253,20 @@ const Ninos = () => {
 						zIndex: 2,
 					}}
 				/>
-
+				<Box
+					// cosa azul   MED-DER
+					component='img'
+					src='/icons/ninos/kingdom_icon(11).png'
+					sx={{
+						position: "absolute",
+						top: "175vh",
+						right: "-5vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "30vh",
+						rotate: "0deg",
+						zIndex: 2,
+					}}
+				/>
 				<Box
 					// resorte naranja MED-DER
 					component='img'
@@ -237,6 +278,21 @@ const Ninos = () => {
 						width: "auto", // ajusta el tamaño según sea necesario
 						height: "50vh",
 						rotate: `${rotation2}deg`,
+						zIndex: 2,
+					}}
+				/>
+
+				{/* //flecha bnegra */}
+				<Box
+					component='img'
+					src='/icons/ninos/kingdom_icon(17).png'
+					sx={{
+						position: "absolute",
+						top: "260vh",
+						right: "10vh",
+						width: "auto", // ajusta el tamaño según sea necesario
+						height: "25vh",
+						rotate: `${rotation + 180}deg`,
 						zIndex: 2,
 					}}
 				/>
@@ -290,7 +346,7 @@ const Ninos = () => {
 					src='/icons/ninos/kingdom_icon(10).png'
 					sx={{
 						position: "absolute",
-						top: "274vh",
+						top: "270vh",
 						left: "50vh",
 						width: "auto", // ajusta el tamaño según sea necesario
 						height: "35vh",
@@ -305,7 +361,7 @@ const Ninos = () => {
 					src='/icons/ninos/kingdom_icon(2).png'
 					sx={{
 						position: "absolute",
-						top: "265vh",
+						top: "260vh",
 						left: "73vh",
 						width: "auto", // ajusta el tamaño según sea necesario
 						height: "18vh",
@@ -375,35 +431,34 @@ const Ninos = () => {
 				/>
 
 				<Box
-					// cosa zaul   ARR-IZQ
+					// cosa azul   ARR-IZQ
 					component='img'
 					src='/icons/ninos/kingdom_icon(5).png'
 					sx={{
 						position: "absolute",
-						top: "-9vh",
+						top: "-7vh",
 						left: "80vh",
 						width: "auto", // ajusta el tamaño según sea necesario
-						height: "50vh",
+						height: "40vh",
 						rotate: "0deg",
 						zIndex: 2,
 					}}
 				/>
 			</Grid>
 			{/* -------- segundas 2 columnas----------*/}
-			<Grid container spacing={2} alignItems='center' sx={{ pt: 5, backgroundColor: "#fff", color: "#333" }}>
+			<Grid container spacing={2} alignItems='flex-start' sx={{ pt: 5, backgroundColor: "#fff", color: "#333" }}>
 				<Grid item xs={2}></Grid>
 				<Grid item xs={3.5}>
 					<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={imageVariantsEntradaIzquierda}>
 						<motion.img src='/icons/ninos/kingdom_icon_23.png' height={180} width={"auto"} style={{ display: "block", marginLeft: "auto", marginRight: "auto" }} />
 						<Typography variant='h4' sx={{ fontWeight: "bold", mt: 3 }}>
-							BABY LAND
+							ADVENTURE LAND
 						</Typography>
 						<Typography variant='h5' sx={{ fontWeight: "bold", mb: 3, ml: 1 }}>
-							(Meses a 2 años)
+							(6 a 8 años)
 						</Typography>
 						<Typography sx={{ textAlign: "left", fontSize: "1.4rem", lineHeight: 1.2 }}>
-							Contamos con área ideal para cuidado de bebés de etapa maternal hasta primera infancia, nuestras maestras son las encargadas de brindar los cuidados necesarios que necesitan los
-							pequeños, así como enseñanza de conceptos básicos acerca de Dios.
+							Grupo de etapa primaria en la cual los niños pueden relacionar las enseñanzas de Bíblicas con su entorno para que de esta forma formen convicciones acerca de quien es Dios.
 						</Typography>
 					</motion.div>
 				</Grid>
@@ -412,13 +467,13 @@ const Ninos = () => {
 					<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={textVariants}>
 						<motion.img src='/icons/ninos/kingdom_icon_23.png' height={180} width={"auto"} style={{ display: "block", marginLeft: "auto", marginRight: "auto" }} />
 						<Typography variant='h4' sx={{ fontWeight: "bold", mt: 3 }}>
-							FANTASY LAND
+							TOMORROW LAND
 						</Typography>
 						<Typography variant='h5' sx={{ fontWeight: "bold", mb: 3, ml: 1 }}>
-							(3 a 5 años)
+							(9 a 11 años)
 						</Typography>
 						<Typography sx={{ textAlign: "left", fontSize: "1.4rem", lineHeight: 1.2 }}>
-							Grupo de etapa preescolar donde los niños juegan y aprenden mientras se divierten con sus compañeros, además de descubrir quien es Dios para sus vidas y como comunicarse con él.
+							Grupo de etapa pre-teens donde los adolescentes pueden explorar vivencias reales con Dios acerca de sus promesas.
 						</Typography>
 					</motion.div>
 				</Grid>
@@ -434,7 +489,7 @@ const Ninos = () => {
 							<strong>DEVOCIONAL</strong>
 						</Typography>
 						<br />
-						<Typography variant='h4' align='center' textAlign={"left"} sx={{ fontSize: "1.2rem" }}>
+						<Typography variant='h4' align='center' textAlign={"left"} sx={{ fontSize: "1.4rem", fontFamily: "Abyssinica SI" }}>
 							¡Hola niños! En la iglesia cristiana aprendemos muchas cosas increíbles sobre Jesús y su amor por nosotros. Es como un lugar mágico donde podemos cantar, jugar y aprender historias
 							maravillosas de la Biblia. Ven y diviértete con nosotros en la iglesia.
 						</Typography>

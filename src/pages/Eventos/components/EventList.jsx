@@ -1,13 +1,13 @@
 import * as React from "react";
 import ImageList from "@mui/material/ImageList";
 import ImageListItem from "@mui/material/ImageListItem";
-import ImageGallery from "react-image-gallery";
-import "react-image-gallery/styles/css/image-gallery.css";
-import { Modal, Box, Typography, Button } from "@mui/material";
+import { Box, Typography, Button, Dialog, DialogContent, DialogActions } from "@mui/material";
+import ModalEventoSeleccionado from "./modales/ModalEventoSeleccionado";
 
 const EventList = ({ events }) => {
-	const [showGallery, setShowGallery] = React.useState(false);
-	const [selectedImageIndex, setSelectedImageIndex] = React.useState(0);
+	const [imageModalOpen, setImageModalOpen] = React.useState(false);
+	const [selectedEvent, setSelectedEvent] = React.useState(null);
+
 	const [hoveredItem, setHoveredItem] = React.useState(null);
 
 	const styles = {
@@ -72,21 +72,10 @@ const EventList = ({ events }) => {
 		setHoveredItem(null);
 	};
 
-	const handleImageClick = (index) => {
-		setSelectedImageIndex(index);
-		setShowGallery(true);
+	const handleImageClick = (event) => {
+		setSelectedEvent(event);
+		setImageModalOpen(true);
 	};
-
-	const handleGalleryClose = () => {
-		setShowGallery(false);
-	};
-
-	const images = events.map((item) => ({
-		original: item.image,
-		thumbnail: item.image,
-		title: item.title,
-		description: item.description,
-	}));
 
 	return (
 		<Box
@@ -101,11 +90,11 @@ const EventList = ({ events }) => {
 				{events.map((item, index) => (
 					<ImageListItem
 						key={item._id}
-						cols={item.cols || 1}
-						rows={item.rows || 1}
+						cols={item.additionalInfo.columns || 1}
+						rows={item.additionalInfo.rows || 1}
 						onMouseEnter={() => handleMouseEnter(index)}
 						onMouseLeave={handleMouseLeave}
-						onClick={() => handleImageClick(index)}
+						onClick={() => handleImageClick(item)}
 						sx={{
 							m: 2,
 							position: "relative",
@@ -119,7 +108,7 @@ const EventList = ({ events }) => {
 						}}
 					>
 						<img
-							src={item.image}
+							src={item?.image?.url}
 							alt={item.title}
 							loading='lazy'
 							style={{
@@ -156,25 +145,7 @@ const EventList = ({ events }) => {
 				))}
 			</ImageList>
 
-			<Modal open={showGallery} onClose={handleGalleryClose}>
-				<Box
-					sx={{
-						position: "absolute",
-						top: "50%",
-						left: "50%",
-						transform: "translate(-50%, -50%)",
-						bgcolor: "background.paper",
-						boxShadow: 24,
-						p: 1,
-						width: "80%",
-						width: 700,
-						height: "95%",
-						overflowY: "auto",
-					}}
-				>
-					<ImageGallery items={images} startIndex={selectedImageIndex} showIndex showThumbnails showPlayButton={false} showFullscreenButton={false} showBullets onClose={handleGalleryClose} />
-				</Box>
-			</Modal>
+			<ModalEventoSeleccionado setImageModalOpen={setImageModalOpen} imageModalOpen={imageModalOpen} selectedEvent={selectedEvent} />
 		</Box>
 	);
 };

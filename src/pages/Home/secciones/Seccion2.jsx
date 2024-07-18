@@ -136,20 +136,20 @@ const Seccion2 = () => {
 					text: "En nuestra agenda tenemos eventos para toda la familia. Seguro hay alguno de tu interés. ¡No te quedes fuera!",
 					textButton: "Agenda 2024",
 					image: image2,
-					url: "/eventos",
+					url: "#/eventos",
 				},
 				{
 					title: "INVOLÚCRATE",
 					text: "Como iglesia creemos que hay espacio para todos, y por ello brindamos grupos específicos, para atender cada necesidad y a cada generación.",
 					textButton: "Más información",
 					image: image3,
-					url: "/involucrate/ninos",
+					url: "#/involucrate/ninos",
 				},
 				{
 					title: "CONTÁCTANOS",
 					text: "Queremos estar cerca de ti y acompañarte en tu caminar con Dios. ¡Escríbenos cómo podemos ayudarte!",
 					textButton: "Comienza aquí",
-					url: "/contacto",
+					url: "#/contacto",
 					image: "https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fcontacto%2Fprimera_vez.png?alt=media&token=48318ff5-0753-40ad-a502-1eb7d3e9eb73",
 				},
 			].map((item, index) => (

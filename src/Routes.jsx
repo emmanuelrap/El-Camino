@@ -18,6 +18,7 @@ import Mujeres from "./pages/Involucrate/Mujeres";
 import Contacto from "./pages/Contacto/Contacto";
 import Administracion from "./pages/Administracion/Administracion";
 import Footer from "./components/molecules/Footer";
+import Ticket from "./pdf/Ticket";
 
 function AppRoutes({ windowWidth, isFullscreen, enterFullscreen, exitFullscreen }) {
 	const [showNavigationBar, setShowNavigationBar] = useState(true);
@@ -42,6 +43,7 @@ function AppRoutes({ windowWidth, isFullscreen, enterFullscreen, exitFullscreen 
 					<Route path='/involucrate/matrimonios' element={<Matrimonios />} />
 					<Route path='/involucrate/mujeres' element={<Mujeres />} />
 					<Route path='/contacto' element={<Contacto />} />
+					<Route path='/Ticket' element={<Ticket />} />
 					<Route path='/administracion' element={<Administracion setShowFooter={setShowFooter} />} />
 					{/* {windowWidth < 800 ? <Route path='/buscar/*' element={<TiendaBuscarMob />} /> : <Route path='/buscar/*' element={<TiendaBuscar />} />} */}
 				</Routes>

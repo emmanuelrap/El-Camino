@@ -8,13 +8,18 @@ import { useAppContext } from "../../context/AppProvider";
 import PaidIcon from "@mui/icons-material/Paid";
 import { PlaylistAddCircleOutlined } from "@mui/icons-material";
 import Eventos from "./pages/Eventos/Eventos";
+import Compras from "./pages/Compras/Compras";
+import { useNavigate } from "react-router-dom";
+import HomeIcon from "@mui/icons-material/Home";
+import LoginModal from "./LoginModal"; // Importa el componente LoginModal
 
 const drawerWidth = 200;
 
 const AdminPanel = ({ setShowFooter }) => {
 	const { isLoadingApp, appSettings, windowWidth, showFloatingButtons, setShowFloatingButtons } = useAppContext();
-
-	const [selectedTab, setSelectedTab] = useState("dashboard");
+	const navigate = useNavigate();
+	const [selectedTab, setSelectedTab] = useState("eventos");
+	const [isAuthenticated, setIsAuthenticated] = useState(true); // Estado para controlar la autenticación
 
 	const menuItems = [
 		{ text: "Eventos", key: "eventos", icon: <DashboardIcon /> },
@@ -32,7 +37,7 @@ const AdminPanel = ({ setShowFooter }) => {
 			case "configuracion":
 				return <Typography variant='h6'>Settings Content</Typography>;
 			case "compras":
-				return <Typography variant='h6'>Compras Content</Typography>;
+				return <Compras />;
 			default:
 				return <Typography variant='h6'>Select an option from the menu</Typography>;
 		}
@@ -48,6 +53,14 @@ const AdminPanel = ({ setShowFooter }) => {
 		};
 	}, []);
 
+	const handleLoginSuccess = () => {
+		setIsAuthenticated(true);
+	};
+
+	if (!isAuthenticated) {
+		return <LoginModal open={!isAuthenticated} onLoginSuccess={handleLoginSuccess} />;
+	}
+
 	return (
 		<Box sx={{ display: "flex" }}>
 			<CssBaseline />
@@ -56,9 +69,12 @@ const AdminPanel = ({ setShowFooter }) => {
 					<IconButton edge='start' color='inherit' aria-label='menu' sx={{ mr: 2 }}>
 						<MenuIcon />
 					</IconButton>
-					<Typography variant='h6' noWrap>
+					<Typography variant='h6' noWrap sx={{ flexGrow: 1 }}>
 						Panel de Administración
 					</Typography>
+					<IconButton edge='end' color='inherit' aria-label='home' onClick={() => navigate("/")}>
+						<HomeIcon />
+					</IconButton>
 				</Toolbar>
 			</AppBar>
 			<Drawer

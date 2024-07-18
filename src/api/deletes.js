@@ -18,6 +18,26 @@ export const deleteUser = async (id) => {
     }
 };
 
+
+export const deleteEvent = async (id) => {
+    console.log("idid",id)
+    try {
+        const response = await axios.delete(`${import.meta.env.VITE_EVENTS_URL}/${id}`, {
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            data: {
+                id: id 
+            }
+        });
+    return response
+ 
+    } catch (error) {
+      console.log("Error en deletEvent()",error)
+       return false
+    }
+};
+
 export const deleteProduct= async (id) => {
     try {
          const response = await axios.delete(`${import.meta.env.VITE_PRODUCTS_URL}/${id}`, {

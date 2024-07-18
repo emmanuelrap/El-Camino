@@ -39,15 +39,17 @@ const Seccion3 = () => {
 								alignItems: "center",
 								justifyContent: "center",
 								textAlign: "center",
-								// background: "#e0c070",
+								background: "#fff",
 								border: 1,
-								borderColor: "#000",
+								borderColor: "#DDD",
 								borderRadius: 2,
 								py: 9.7,
 								mr: 6,
-								transition: "transform 0.3s ease-in-out",
+								boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+								transition: "transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out",
 								"&:hover": {
 									transform: "scale(1.05)",
+									boxShadow: "0 8px 16px rgba(0, 0, 0, 0.2)",
 								},
 							}}
 						>
