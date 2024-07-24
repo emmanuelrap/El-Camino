@@ -12,11 +12,12 @@ import Compras from "./pages/Compras/Compras";
 import { useNavigate } from "react-router-dom";
 import HomeIcon from "@mui/icons-material/Home";
 import LoginModal from "./LoginModal"; // Importa el componente LoginModal
+import { scrollToTop } from "../../utils/screen";
 
 const drawerWidth = 200;
 
 const AdminPanel = ({ setShowFooter }) => {
-	const { isLoadingApp, appSettings, windowWidth, showFloatingButtons, setShowFloatingButtons } = useAppContext();
+	const { windowWidth, showFloatingButtons, setShowFloatingButtons } = useAppContext();
 	const navigate = useNavigate();
 	const [selectedTab, setSelectedTab] = useState("eventos");
 	const [isAuthenticated, setIsAuthenticated] = useState(true); // Estado para controlar la autenticación
@@ -46,6 +47,7 @@ const AdminPanel = ({ setShowFooter }) => {
 	useEffect(() => {
 		setShowFooter(false);
 		setShowFloatingButtons(false);
+		scrollToTop();
 
 		return () => {
 			setShowFooter(true);
@@ -105,7 +107,7 @@ const AdminPanel = ({ setShowFooter }) => {
 					flexGrow: 1,
 					p: 1,
 					overflow: "auto",
-					height: "calc(100vh - 64px)", // Adjusting height considering AppBar height
+
 					boxSizing: "border-box",
 				}}
 			>

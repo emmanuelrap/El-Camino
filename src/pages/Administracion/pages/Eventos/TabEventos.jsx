@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { Avatar, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Stack, TextField, Tooltip, Typography } from "@mui/material";
+import { Avatar, Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, IconButton, Stack, TextField, Tooltip, Typography } from "@mui/material";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import RefreshIcon from "@mui/icons-material/Refresh";
-import { getEvents } from "../../../../api/gets";
+import { getEventPurchases, getEvents } from "../../../../api/gets";
 import { updateEvent } from "../../../../api/updates";
 import { postEvent } from "../../../../api/posts";
 import { MRT_EditActionButtons, MaterialReactTable, useMaterialReactTable } from "material-react-table";
@@ -12,11 +12,14 @@ import { ToastContainer, toast } from "react-toastify";
 import { deleteEvent } from "../../../../api/deletes";
 import Swal from "sweetalert2";
 import { CloudUpload } from "@mui/icons-material";
+import GroupsIcon from "@mui/icons-material/Groups";
+import CancelIcon from "@mui/icons-material/Cancel";
 
 import { v4 as genID } from "uuid";
 import appFirebase from "../../../../../credencialesFireStore";
 import { useAppContext } from "../../../../context/AppProvider";
 import { getStorage, ref, deleteObject, uploadBytes, getDownloadURL } from "firebase/storage";
+import TablaAsistentesEvento from "./TablaAsistentesEvento";
 
 const Example = ({ setProductSelected }) => {
 	const { setIsLoadingApp } = useAppContext();
@@ -25,16 +28,19 @@ const Example = ({ setProductSelected }) => {
 	const [isLoadingUsers, setIsLoadingUsers] = useState(true);
 	const [isUpdateData, setIsUpdateData] = useState(false);
 	const [eventos, setEventos] = useState([]);
+	const [eventoSel, setEventoSel] = useState(null);
 	const [reload, setReload] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [dataSelected, setDataSelected] = useState(null);
 	const [isUpdate, setIsUpdate] = useState(false);
 	const [imageModalOpen, setImageModalOpen] = useState(false);
+	const [asistentesModalOpen, setAsistentesModalOpen] = useState(false);
 	const [selectedImage, setSelectedImage] = useState(null);
+	const [comprasDelEvento, setComprasDelEvento] = useState([]);
+	const [eventoGratis, setEventoGratis] = useState(false);
 
 	const [formData, setFormData] = useState({
 		title: "",
-
 		description: "",
 		startDate: "",
 		location: {
@@ -43,19 +49,15 @@ const Example = ({ setProductSelected }) => {
 		},
 		image: null,
 		info_event: {
-			price: "",
+			price: 0,
 			availableTickets: "",
 			soldTickets: 0,
 		},
 		additionalInfo: {
-			rows: "",
-			columns: "",
+			rows: 4,
+			columns: 2,
 		},
 	});
-
-	useEffect(() => {
-		console.log("formData", formData);
-	}, [formData]);
 
 	useEffect(() => {
 		async function fetchData() {
@@ -66,6 +68,16 @@ const Example = ({ setProductSelected }) => {
 
 		fetchData();
 	}, [reload]);
+
+	const getCurrentDateTime = () => {
+		const now = new Date();
+		const year = now.getFullYear();
+		const month = String(now.getMonth() + 1).padStart(2, "0");
+		const day = String(now.getDate()).padStart(2, "0");
+		const hours = String(now.getHours()).padStart(2, "0");
+		const minutes = String(now.getMinutes()).padStart(2, "0");
+		return `${year}-${month}-${day}T${hours}:${minutes}`;
+	};
 
 	// ===== I M A G E N  ======
 	const handleSubirImagen = async (file) => {
@@ -197,31 +209,55 @@ const Example = ({ setProductSelected }) => {
 				header: "Vendidos",
 				size: 50,
 			},
+			{
+				accessorFn: (row) => row.info_event.price * row.info_event.soldTickets,
+				id: "totalRecaudado",
+				header: "Recaudación Total",
+				size: 50,
+				Cell: ({ cell }) => {
+					const totalRecaudado = cell.getValue();
+					return <Typography>${totalRecaudado.toFixed(2)}</Typography>;
+				},
+			},
 		],
 		[validationErrors]
 	);
 
-	const handleImageUpload = (e) => {
-		setIsLoadingApp(true);
-		//Eliminar imagen si se va a reemplazar...
-		if (formData.image) {
-			const pathImg = formData.image.path;
-			deleteImageFirestore(pathImg)
-				.then(() => {
-					toast.info("Imagen Anterior Eliminada 2.");
-				})
-				.catch((error) => {
-					toast.error("Error al Eliminar Imagen Anterior 2.");
-				});
+	const handleImageUpload = async (e) => {
+		try {
+			setIsLoadingApp(true); // Muestra un indicador de carga mientras se procesa
+
+			// Eliminar imagen si se va a reemplazar...
+			if (formData.image) {
+				const pathImg = formData.image.path;
+				try {
+					await deleteImageFirestore(pathImg);
+					toast.info("Imagen Anterior Eliminada.");
+				} catch (error) {
+					toast.error("Error al Eliminar Imagen Anterior.");
+					console.error("Error eliminando imagen anterior:", error);
+				}
+			}
+
+			// Subir imagen...
+			const archivo = e.target.files[0];
+			if (archivo && archivo.type.startsWith("image/")) {
+				try {
+					await handleSubirImagen(archivo);
+					toast.success("Imagen subida con éxito.");
+				} catch (error) {
+					toast.error("Error al subir la imagen.");
+					console.error("Error subiendo imagen:", error);
+				}
+			} else {
+				toast.warning("Por favor sube una imagen.");
+			}
+		} catch (generalError) {
+			toast.error("Ha ocurrido un error durante el proceso de carga de imagen.");
+			console.error("Error general en handleImageUpload:", generalError);
+		} finally {
+			setIsLoadingApp(false); // Oculta el indicador de carga
 		}
-		//Subir imagen...
-		const archivo = e.target.files[0];
-		if (archivo && archivo.type.startsWith("image/")) {
-			handleSubirImagen(archivo);
-		} else {
-			toast.warning("Por favor sube una imagen");
-		}
-		setIsLoadingApp(false);
 	};
 
 	const handleCloseModal = () => {
@@ -356,6 +392,17 @@ const Example = ({ setProductSelected }) => {
 		});
 	};
 
+	const handleOpenEventAttendees = async (row) => {
+		const eventSelected = row.original;
+		const idEvent = eventSelected._id;
+		const comprasDelEvento = await getEventPurchases(idEvent);
+		setEventoSel(eventSelected);
+		setComprasDelEvento(comprasDelEvento);
+		setAsistentesModalOpen(true);
+
+		//Abrir una modal con la tabla de los asistentes del evento
+	};
+
 	const handleClickRow = (dataSelected) => {
 		setDataSelected(dataSelected);
 		setProductSelected(dataSelected);
@@ -364,6 +411,12 @@ const Example = ({ setProductSelected }) => {
 	const handleReloadData = async () => {
 		setIsLoadingUsers(true);
 		setReload(!reload);
+	};
+
+	const handleCheckboxChange = (event) => {
+		setFormData({ ...formData, info_event: { ...formData.info_event, availableTickets: "" } });
+		setFormData({ ...formData, info_event: { ...formData.info_event, price: 0 } });
+		setEventoGratis(event.target.checked);
 	};
 
 	const table = useMaterialReactTable({
@@ -394,6 +447,7 @@ const Example = ({ setProductSelected }) => {
 			<Box sx={{ display: "flex", gap: "1rem" }}>
 				<Tooltip title='Edit'>
 					<IconButton
+						sx={{ width: 38, height: 38 }}
 						onClick={() => {
 							setModalOpen(true);
 							setDataSelected(row.original);
@@ -405,10 +459,18 @@ const Example = ({ setProductSelected }) => {
 					</IconButton>
 				</Tooltip>
 				<Tooltip title='Eliminar'>
-					<IconButton sx={{ ml: -3 }} color='error' onClick={() => handleDelete(row)}>
-						<DeleteIcon x={{ ml: -3 }} />
+					<IconButton sx={{ ml: -2.5, width: 38, height: 38 }} color='error' onClick={() => handleDelete(row)}>
+						<DeleteIcon sx={{}} />
 					</IconButton>
 				</Tooltip>
+				{/* VER ASISTENTES */}
+				{/* {row.original.info_event.price > 0 && (
+					<Tooltip title='Asistentes'>
+						<IconButton sx={{ ml: -2.5, width: 38, height: 38 }} onClick={() => handleOpenEventAttendees(row)}>
+							<GroupsIcon sx={{ width: 28, height: 28 }} />
+						</IconButton>
+					</Tooltip>
+				)} */}
 			</Box>
 		),
 		renderTopToolbarCustomActions: ({ table }) => (
@@ -455,7 +517,7 @@ const Example = ({ setProductSelected }) => {
 					<h3>{isUpdate ? "Actualizar Evento" : "Nuevo Evento"}</h3>
 				</DialogTitle>
 				<DialogContent>
-					<Stack spacing={1.5}>
+					<Stack spacing={1.5} sx={{ pt: 1 }}>
 						<TextField label='Título' value={formData.title} onChange={(e) => setFormData({ ...formData, title: e.target.value })} required />
 
 						<TextField label='Descripción' value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} multiline rows={2} />
@@ -466,6 +528,9 @@ const Example = ({ setProductSelected }) => {
 							onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
 							InputLabelProps={{
 								shrink: true,
+							}}
+							inputProps={{
+								min: getCurrentDateTime(),
 							}}
 							required
 						/>
@@ -478,23 +543,7 @@ const Example = ({ setProductSelected }) => {
 								onChange={(e) => setFormData({ ...formData, location: { ...formData.location, address: e.target.value } })}
 							/>
 						</Stack>
-						<Stack direction={"row"}>
-							<TextField
-								label='Precio'
-								type='number'
-								value={formData.info_event.price}
-								onChange={(e) => setFormData({ ...formData, info_event: { ...formData.info_event, price: e.target.value } })}
-								required
-								sx={{ mr: 0.5 }}
-							/>
-							<TextField
-								label='Boletos Disponibles'
-								type='number'
-								value={formData.info_event.availableTickets}
-								onChange={(e) => setFormData({ ...formData, info_event: { ...formData.info_event, availableTickets: e.target.value } })}
-								sx={{ ml: 0.5 }}
-							/>
-						</Stack>
+
 						<Stack direction={"row"}>
 							<TextField
 								label='Altura Banner'
@@ -510,6 +559,29 @@ const Example = ({ setProductSelected }) => {
 								onChange={(e) => setFormData({ ...formData, additionalInfo: { ...formData.additionalInfo, columns: e.target.value } })}
 								sx={{ ml: 0.5 }}
 							/>
+						</Stack>
+
+						<Stack direction={"column"}>
+							<FormControlLabel control={<Checkbox checked={formData.isFree} onChange={handleCheckboxChange} />} label='Evento Gratuito' />
+							{!eventoGratis && (
+								<Stack direction={"row"}>
+									<TextField
+										label='Precio'
+										type='number'
+										value={formData.info_event.price}
+										onChange={(e) => setFormData({ ...formData, info_event: { ...formData.info_event, price: e.target.value } })}
+										required
+										sx={{ mr: 0.5 }}
+									/>
+									<TextField
+										label='Boletos Disponibles'
+										type='number'
+										value={formData.info_event.availableTickets}
+										onChange={(e) => setFormData({ ...formData, info_event: { ...formData.info_event, availableTickets: e.target.value } })}
+										sx={{ ml: 0.5 }}
+									/>
+								</Stack>
+							)}
 						</Stack>
 
 						{/* Componente para subir imagen */}
@@ -528,7 +600,14 @@ const Example = ({ setProductSelected }) => {
 							/>
 							<Button variant='outlined' component='label' startIcon={<CloudUpload />} sx={{ width: "70%", py: 2, mt: 2 }}>
 								{formData.image ? "Reemplazar Imagen" : "Subir Imagen"}
-								<input type='file' hidden onChange={handleImageUpload} />
+								<input
+									type='file'
+									hidden
+									onChange={(e) => {
+										setIsLoadingApp(true);
+										handleImageUpload(e);
+									}}
+								/>
 							</Button>
 						</Stack>
 					</Stack>
@@ -540,6 +619,7 @@ const Example = ({ setProductSelected }) => {
 					</Button>
 				</DialogActions>
 			</Dialog>
+			{/*MODAL Imágenes del evento*/}
 			<Dialog
 				PaperProps={{
 					sx: {
@@ -558,23 +638,25 @@ const Example = ({ setProductSelected }) => {
 				</DialogActions>
 			</Dialog>
 
-			{/* <Dialog open={imageModalOpen} onClose={() => setImageModalOpen(false)}>
+			{/*MODAL tabla asistentes por evento*/}
+			<Dialog open={asistentesModalOpen} onClose={() => setAsistentesModalOpen(false)} maxWidth='lg' fullWidth>
 				<IconButton
 					aria-label='close'
-					onClick={() => setImageModalOpen(false)}
+					onClick={() => setAsistentesModalOpen(false)}
 					sx={{
 						position: "absolute",
-						right: 0,
-						top: 0,
+						right: -5,
+						top: -7,
 						color: (theme) => theme.palette.grey[500],
 					}}
 				>
-					<CancelIcon sx={{ width: 40, height: 40 }} />
+					<CancelIcon sx={{ width: 38, height: 38 }} />
 				</IconButton>
-				<DialogContent>
-					<img src={selectedImage} alt='Selected' style={{ width: "100%", height: "auto", paddingTop: "10px" }} />
+				<DialogContent sx={{ backgroundColor: "#EEE", mt: 5 }}>
+					<Avatar src={eventoSel?.image.url} />
+					<TablaAsistentesEvento data={comprasDelEvento} />
 				</DialogContent>
-			</Dialog> */}
+			</Dialog>
 		</>
 	);
 };

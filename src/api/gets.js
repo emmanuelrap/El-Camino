@@ -1,5 +1,6 @@
 
 import axios from "axios";
+import { toast } from "react-toastify";
 
 export function getProducts() {
   return new Promise((resolve, reject) => {
@@ -108,6 +109,56 @@ export function getPurchases() {
       })
       .catch((error) => {
         console.error("Error en getPurchases():", error);
+           
+        reject(error); // Rechaza la promesa en caso de error
+      });
+  });
+}
+
+export function getEventPurchases(idEvent) {
+  return new Promise((resolve, reject) => {
+    axios.get(import.meta.env.VITE_PURCHASES_URL+"/"+idEvent)
+      .then((response) => {
+        const data = response.data;
+        if (!data.success) {
+          console.error("No se pudo realizar correctamente la petición getEventPurchases():", data.error);
+          reject(data); // Rechaza la promesa con la respuesta si no fue exitosa
+        } else if (data.length === 0) {
+          console.info("🛈 No se encontraron elementos para getEventPurchases():");
+          resolve([]); 
+        } else if (data) {
+          resolve(JSON.parse(JSON.stringify(data.data))); // Resuelve la promesa y hace una copia profunda
+        }
+      })
+      .catch((error) => {
+        console.error("Error en getEventPurchases():",  error.response.data.error);
+        if(error.response?.data?.error == "Compras no encontradas")
+        toast.info("No se encontraron Ventas para este evento")
+      else
+          toast.error("No se pudieron recuperar los asistentes")
+        reject(error); // Rechaza la promesa en caso de error
+      });
+  });
+}
+
+export function getPurchase(id) {
+  console.log("getPurchase()")
+  return new Promise((resolve, reject) => {
+    axios.get(import.meta.env.VITE_PURCHASE_URL+"/"+id)
+      .then((response) => {
+        const data = response.data;
+        if (!data.success) {
+          console.error("No se pudo realizar correctamente la petición getPurchase():", data.error);
+          reject(data); // Rechaza la promesa con la respuesta si no fue exitosa
+        } else if (data.length === 0) {
+          console.info("🛈 No se encontraron elementos para getPurchase():");
+          resolve([]); 
+        } else if (data) {
+          resolve(JSON.parse(JSON.stringify(data.data))); // Resuelve la promesa y hace una copia profunda
+        }
+      })
+      .catch((error) => {
+        console.error("Error en getPurchase():", error);
         reject(error); // Rechaza la promesa en caso de error
       });
   });

@@ -123,7 +123,7 @@ const Ticket = () => {
 									<p>
 										<strong>Orden:</strong> ORD-00000001 | Carlos Zambrano Cortez
 									</p>
-									<p style={{ marginTop: "8px" }}>
+									<p>
 										<strong>Estatus:</strong> <Chip label={compra.status === "PENDIENTE" ? "Pendiente" : "Pagado"} color={compra.status === "PENDIENTE" ? "error" : "success"} variant='outlined' />
 									</p>
 								</div>
@@ -139,7 +139,7 @@ const Ticket = () => {
 								</div>
 								<br />
 								<div style={{ textAlign: "center" }}>
-									<img src='images/qr.png' alt='Código QR' style={{ width: "110px", height: "110px" }} />
+									<img src='images/qr.png' alt='Código QR' style={{ width: "100px", height: "100px" }} />
 									<Typography sx={{ mt: -1 }}>00000001-{index + 1}</Typography>
 								</div>
 

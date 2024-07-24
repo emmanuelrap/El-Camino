@@ -3,6 +3,7 @@ import ImageList from "@mui/material/ImageList";
 import ImageListItem from "@mui/material/ImageListItem";
 import { Box, Typography, Button, Dialog, DialogContent, DialogActions } from "@mui/material";
 import ModalEventoSeleccionado from "./modales/ModalEventoSeleccionado";
+import { useAppContext } from "../../../context/AppProvider";
 
 const EventList = ({ events }) => {
 	const [imageModalOpen, setImageModalOpen] = React.useState(false);

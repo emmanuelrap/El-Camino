@@ -29,6 +29,7 @@
     "lodash": "^4.17.21",
     "material-react-table": "^2.13.0",
     "npm": "^10.8.1",
+    "qrcode": "^1.5.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-error-boundary": "^4.0.13",
@@ -45,7 +46,8 @@
     "styled-components": "^6.1.11",
     "sweetalert2": "^11.12.2",
     "swiper": "^11.1.4",
-    "uuid": "^10.0.0"
+    "uuid": "^10.0.0",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@types/react": "^18.2.66",

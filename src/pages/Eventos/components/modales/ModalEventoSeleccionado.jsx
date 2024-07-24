@@ -25,166 +25,178 @@ import CreditCardIcon from "@mui/icons-material/CreditCard";
 import { toast } from "react-toastify";
 import { postPurchase, postSessionStripe } from "../../../../api/posts";
 import { useNavigate } from "react-router-dom";
+import Diversity3Icon from "@mui/icons-material/Diversity3";
+import PersonIcon from "@mui/icons-material/Person";
+import { useAppContext } from "../../../../context/AppProvider";
 
 const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEvent }) => {
+	const { setIsLoadingApp } = useAppContext();
 	const navigate = useNavigate();
 	const [cantidadBoletos, setCantidadBoletos] = useState(1);
 	const [otroCantidad, setOtroCantidad] = useState(false);
 	const [customCantidad, setCustomCantidad] = useState("");
 	const [tabIndex, setTabIndex] = useState(0);
 	const [metodoPago, setMetodoPago] = useState("");
+	const [mainCostumer, setMainCostumer] = useState("");
+	const [telephoneMainCostumer, setTelephoneMainCostumer] = useState("");
+	const [emailMainCostumer, setEmailMainCostumer] = useState("");
 
-	const [formData, setFormData] = useState({
-		nombre: "",
-		telefono: "",
-		correo: "",
-	});
+	const [formData, setFormData] = useState([{ nombre: "", telefono: "", correo: "" }]); // Siempre inicializa con un boleto
 
-	// Función para manejar cambios en los TextField
+	// Función para manejar cambios en los TextField del formulario de los asistentes
 	const handleInputChange = (index, event) => {
 		const { name, value } = event.target;
-		setFormData((prevState) => {
-			const newState = [...prevState];
-			newState[index] = { ...newState[index], [name]: value };
-			return newState;
-		});
+		let filteredValue;
+		console.log("name", name);
+		if (name == "nombre") filteredValue = value.replace(/[0-9]/g, "");
+		if (name == "telefono") filteredValue = value.replace(/[^0-9]/g, "");
+		if (name == "telefono" && value.length > 10) {
+			return;
+		}
+
+		const newFormData = [...formData];
+		newFormData[index] = { ...newFormData[index], [name]: filteredValue };
+		setFormData(newFormData);
 	};
 
-	const [formErrors, setFormErrors] = useState({
-		nombre: false,
-		telefono: false,
-		correo: false,
-	});
+	// Función para manejar el cambio en el select de cantidad de boletos
 	const handleSelectChange = (event) => {
 		const value = event.target.value;
-		if (value === "Otro") {
-			setOtroCantidad(true);
-			setCantidadBoletos("");
-		} else {
-			setOtroCantidad(false);
-			let newFormData = [];
-			for (let i = 0; i < value; i++) {
-				let data = { nombre: "", telefono: "", correo: "" };
-				newFormData.push(data);
-			}
 
-			setFormData(newFormData);
-			setCantidadBoletos(value);
-		}
+		const newFormData = Array.from({ length: value }, () => ({ nombre: "", telefono: "", correo: "" }));
+		setFormData(newFormData);
+		setCantidadBoletos(value);
 	};
 
+	// Función para manejar la compra con tarjeta
 	const handleComprarConTarjeta = async () => {
-		//1. CREAR LA COMPRA
+		const { nombre, telefono, correo } = formData[0]; // Tomar los datos del primer boleto para la compra
+
+		// Validar que se haya ingresado un nombre para cada boleto
 		let errors = false;
 		formData.forEach((ticket, index) => {
-			const { nombre, telefono } = ticket;
-			// 	const telefonoValido = /^[0-9]{10}$/.test(telefono);
-			// 	if (!nombre || !telefono || !telefonoValido) {
-
-			// 			errors = true;
-			// 			setFormErrors((prevErrors) => ({
-			// 				...prevErrors,
-			// 				[index]: {
-			// 					nombre: !nombre,
-			// 					telefono: !telefono || !telefonoValido,
-			// 				},
-			// 			}));
-			// 		}
-			// });
-
-			if (!nombre) {
+			if (!ticket.nombre) {
 				errors = true;
 			}
 		});
 
 		if (errors) {
-			toast.error("Debes ingresar un nombre por boleto.");
+			toast.error("Debes ingresar los nombres de los Asistentes");
 			return;
 		}
 
+		if (mainCostumer == "") {
+			toast.error("Debes agregar el nombre del Comprador");
+			return;
+		}
+		if (telephoneMainCostumer == "") {
+			toast.error("Debes agregar un número Celular del Comprador");
+			return;
+		}
+
+		if (telephoneMainCostumer.length != 10) {
+			toast.error("El número celular es a 10 dígitos");
+			return;
+		}
+
+		// Construir objeto para enviar la compra
 		let values = {
 			methodPurchase: "Tarjeta",
 			event: selectedEvent,
 			info_ticket: {
+				mainCustomer: mainCostumer,
+				telephoneMainCustomer: telephoneMainCostumer,
+				emailMainCustomer: emailMainCostumer,
 				quantity: cantidadBoletos,
 				price: selectedEvent?.info_event.price,
 			},
 			totalPrice: selectedEvent?.info_event.price * cantidadBoletos,
-			info_customers: formData.map((ticket) => ({
-				telephone: ticket.telefono,
-				email: ticket.correo,
-				name: ticket.nombre,
+			info_customers: formData.map((customer) => ({
+				telephone: customer.telefono,
+				email: customer.correo,
+				name: customer.nombre,
 			})),
 		};
 
-		const resp = await postPurchase(values);
-		const compra = resp.data.data;
-		if (resp.data.success) {
-			//2.HACER EL PROCESO DE PAGO
-			const idBody = { id: compra._id };
-			const session = await postSessionStripe(idBody);
-			console.log("session", session);
-			if (session.data.url) {
-				window.location.href = session.data.url;
+		try {
+			const resp = await postPurchase(values);
+			const compra = resp.data.data;
+			if (resp.data.success) {
+				const idBody = { id: compra._id };
+				const session = await postSessionStripe(idBody);
+				if (session.data.url) {
+					window.location.href = session.data.url;
+				}
+				setIsLoadingApp(false);
+			} else {
+				toast.error("Hay un problema con el proceso de compra, intente más tarde");
+				setIsLoadingApp(false);
 			}
-		} else {
-			toast.error("Hay un problema con el proceso de compra, intente más tarde");
-			console.log("resp", resp);
+		} catch (error) {
+			console.error("Error al crear la compra:", error);
+			toast.error("Error al crear la compra, intente más tarde");
+			setIsLoadingApp(false);
 		}
 	};
 
+	// Función para manejar la compra con PayPal
 	const handleComprarConPaypal = async () => {
-		//1. CREAR LA COMPRA
-		const { nombre, telefono } = formData;
-		const telefonoValido = /^[0-9]{10}$/.test(telefono);
-		let errors = { nombre: false, telefono: false };
-		if (!nombre) {
-			errors.nombre = true;
-		}
-		if (!telefono || !telefonoValido) {
-			errors.telefono = true;
-		}
+		const { nombre, telefono, correo } = formData[0]; // Tomar los datos del primer boleto para la compra
 
-		if (errors.nombre || errors.telefono) {
-			setFormErrors(errors);
+		// Validar que se haya ingresado un nombre, teléfono válido y correo para el primer boleto
+		const telefonoValido = /^[0-9]{10}$/.test(telefono);
+		let errors = { nombre: !nombre, telefono: !telefono || !telefonoValido, correo: !correo };
+
+		if (errors.nombre || errors.telefono || errors.correo) {
 			toast.error("Por favor, corrige los errores en el formulario.");
 			return;
 		}
 
+		// Construir objeto para enviar la compra
 		let values = {
 			methodPurchase: "PayPal",
 			event: selectedEvent,
 			info_ticket: {
+				mainCustomer: mainCostumer,
+				telephoneMainCustomer: telephoneMainCostumer,
+				emailMainCustomer: emailMainCostumer,
 				quantity: cantidadBoletos,
 				price: selectedEvent?.info_event.price,
 			},
 			totalPrice: selectedEvent?.info_event.price * cantidadBoletos,
-			info_customers: {
-				telephone: formData.telefono,
-				email: formData.correo,
-				name: formData.nombre,
-			},
+			info_customers: formData.map((customer) => ({
+				telephone: customer.telefono,
+				email: customer.correo,
+				name: customer.nombre,
+			})),
 		};
 
-		const resp = await postPurchase(values);
-		const compra = resp.data.data;
-		if (resp.data.success) {
-			//2.HACER EL PROCESO DE PAGO
-		} else {
-			toast.error("Hay un problema con el proceso de compra, intente mas tarde");
-			console.log("resp", resp);
+		try {
+			const resp = await postPurchase(values);
+			const compra = resp.data.data;
+			if (resp.data.success) {
+				// Continuar con el proceso de pago con PayPal si es necesario
+			} else {
+				toast.error("Hay un problema con el proceso de compra, intente más tarde");
+			}
+		} catch (error) {
+			console.error("Error al crear la compra:", error);
+			toast.error("Error al crear la compra, intente más tarde");
 		}
 	};
 
+	// Función para continuar al paso de pago
 	const handleContinuar = () => {
 		setTabIndex(1); // Cambiar a la pestaña de pago
 	};
 
+	// Función para cambiar el método de pago seleccionado
 	const handleMetodoPagoChange = (metodo) => {
 		setMetodoPago(metodo);
 	};
 
-	const totalBoletos = otroCantidad ? customCantidad : cantidadBoletos;
+	// Calcular el total de boletos y el total a pagar
+	const totalBoletos = cantidadBoletos;
 	const totalAPagar = totalBoletos * selectedEvent?.info_event?.price;
 
 	return (
@@ -266,7 +278,7 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 									<strong>Lugar:</strong> {selectedEvent?.location.venue}, {selectedEvent?.location.address}
 								</Typography>
 								<Tooltip title='Costo por boleto.'>
-									{selectedEvent?.info_event.price == 0 ? (
+									{selectedEvent?.info_event.price === 0 ? (
 										<Typography variant='body2' color='textSecondary' gutterBottom>
 											<strong>Cooperación:</strong>{" "}
 											<span
@@ -281,7 +293,7 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 										</Typography>
 									) : (
 										<Typography variant='body2' color='textSecondary' gutterBottom>
-											<strong>Cooperación:</strong> ${selectedEvent?.info_event.price}
+											<strong>Costo por Boleto:</strong> ${selectedEvent?.info_event.price}
 										</Typography>
 									)}
 								</Tooltip>
@@ -289,28 +301,20 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 								{selectedEvent?.info_event.price !== 0 && (
 									<Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
 										<FormControl sx={{ width: 120 }}>
-											<InputLabel>Cantidad</InputLabel>
-											<Select value={cantidadBoletos} onChange={handleSelectChange} label='Cantidad de Boletos'>
-												{Array.from({ length: 5 }, (_, i) => i + 1).map((num) => (
-													<MenuItem key={num} value={num}>
-														{num}
-													</MenuItem>
-												))}
-												<MenuItem value='Otro'>Otro</MenuItem>
-											</Select>
-										</FormControl>
-										{otroCantidad && (
 											<TextField
-												sx={{ width: 120 }}
-												label='Especificar'
+												label='Cantidad'
 												type='number'
-												value={customCantidad}
-												onChange={(e) => setCustomCantidad(e.target.value)}
-												InputProps={{ inputProps: { min: 1 } }}
-												variant='outlined'
+												value={cantidadBoletos}
+												onChange={(e) => {
+													const value = parseInt(e.target.value, 10);
+													setCantidadBoletos(value > 0 ? value : 1);
+													setFormData(Array.from({ length: value > 0 ? value : 1 }, () => ({ nombre: "", telefono: "", correo: "" })));
+												}}
+												inputProps={{ min: 1 }}
 											/>
-										)}
-										<Button variant='contained' color='primary' sx={{ width: cantidadBoletos == "Otro" ? "50%" : "75%" }} onClick={handleContinuar}>
+										</FormControl>
+
+										<Button variant='contained' color='primary' sx={{ width: "75%" }} onClick={handleContinuar}>
 											Continuar
 										</Button>
 									</Box>
@@ -334,55 +338,76 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 						}}
 					>
 						<Divider sx={{ mb: 1 }}>
-							<Chip label='Datos Personales' />
+							<Chip label='Datos de la Compra' />
 						</Divider>
-						{/* ======  F O R M U L A R I O  ======== */}
-						{Array.from({ length: cantidadBoletos }, (_, index) => (
-							<>
-								{console.log("formData", formData)}
-								{console.log("index", index)}
-
-								<Box key={index} sx={{ flexGrow: 1, padding: 2 }}>
-									<Paper elevation={3} sx={{ padding: 2 }}>
-										<Typography gutterBottom sx={{ fontWeight: "bold" }}>
-											Boleto #{index + 1}
-										</Typography>
-										<TextField
-											size='small'
-											fullWidth
-											label='Nombre Completo'
-											name='nombre'
-											value={formData[index]?.nombre}
-											onChange={(e) => handleInputChange(index, e)}
-											variant='outlined'
-											sx={{ mb: 1 }}
-										/>
-										<Stack direction='row' spacing={1}>
-											<TextField size='small' fullWidth label='Teléfono' name='telefono' value={formData[index]?.telefono} onChange={(e) => handleInputChange(index, e)} variant='outlined' />
-											<TextField size='small' fullWidth label='Correo Electrónico' name='correo' value={formData[index]?.correo} onChange={(e) => handleInputChange(index, e)} variant='outlined' />
-										</Stack>
-									</Paper>
-								</Box>
-							</>
-						))}
-
+						<Paper elevation={2} sx={{ padding: 2 }}>
+							<TextField
+								size='small'
+								fullWidth
+								label='Nombre Completo'
+								name='nombre'
+								value={mainCostumer}
+								onChange={(e) => {
+									const filteredValue = e.target.value.replace(/[0-9]/g, "");
+									setMainCostumer(filteredValue);
+								}}
+								variant='outlined'
+								sx={{ mb: 1 }}
+							/>
+							<Stack direction='row' spacing={1}>
+								<TextField
+									size='small'
+									fullWidth
+									label='Teléfono (10 dígitos)'
+									name='telefono'
+									value={telephoneMainCostumer}
+									onChange={(e) => {
+										if (e.target.value.length <= 10) {
+											const filteredValue = e.target.value.replace(/[^0-9]/g, "");
+											setTelephoneMainCostumer(filteredValue);
+										}
+									}}
+									variant='outlined'
+								/>
+								<TextField size='small' fullWidth label='Correo Electrónico' name='correo' value={emailMainCostumer} onChange={(e) => setEmailMainCostumer(e.target.value)} variant='outlined' />
+							</Stack>
+						</Paper>
+						<br />
 						<Divider sx={{ mb: 1 }}>
+							<Chip label='Datos de los Asistentes' />
+						</Divider>
+						{/* Mapeo de los inputs para cada boleto */}
+						{formData.map((ticket, index) => (
+							<Box key={index} sx={{ flexGrow: 1, paddingX: 3, mb: 1 }}>
+								<Paper elevation={2} sx={{ padding: 2 }}>
+									<Typography gutterBottom sx={{ fontWeight: "bold" }}>
+										Boleto #{index + 1}
+									</Typography>
+									<TextField size='small' fullWidth label='Nombre Completo' name='nombre' value={ticket.nombre} onChange={(e) => handleInputChange(index, e)} variant='outlined' sx={{ mb: 1 }} />
+									<Stack direction='row' spacing={1}>
+										<TextField size='small' fullWidth label='Teléfono (10 dígitos)' name='telefono' value={ticket.telefono} onChange={(e) => handleInputChange(index, e)} variant='outlined' />
+										<TextField size='small' fullWidth label='Correo Electrónico' name='correo' value={ticket.correo} onChange={(e) => handleInputChange(index, e)} variant='outlined' />
+									</Stack>
+								</Paper>
+							</Box>
+						))}
+						<Divider sx={{ mb: 1, mt: 3 }}>
 							<Chip label='Detalles de la compra' />
 						</Divider>
-						<Typography variant='body2' gutterBottom>
-							<strong>Costo Unitario del Boleto:</strong> ${selectedEvent?.info_event.price}
+						<Typography variant='body1' gutterBottom>
+							Costo Unitario del Boleto:<strong> ${selectedEvent?.info_event.price}</strong>
 						</Typography>
-						<Typography variant='body2' gutterBottom>
-							<strong>Cantidad de Boletos:</strong> {totalBoletos}
+						<Typography variant='body1' gutterBottom sx={{ mt: -1 }}>
+							Cantidad de Boletos: <strong>{totalBoletos}</strong>
 						</Typography>
-						<Typography variant='body2' gutterBottom>
-							<strong>Total a Pagar:</strong> ${totalAPagar}
+						<Typography variant='body1' gutterBottom sx={{ mt: -1 }}>
+							Total a Pagar:<strong> ${totalAPagar}</strong>
 						</Typography>
 						<Divider sx={{ mb: 1 }}>
 							<Chip label='Método de pago' />
 						</Divider>
 						<Stack direction={"column"} gap={1}>
-							<Button
+							{/* <Button
 								variant={metodoPago === "paypal" ? "contained" : "outlined"}
 								sx={{ py: 1 }}
 								color='primary'
@@ -400,17 +425,18 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 										p: 0,
 									}}
 								/>
-							</Button>
+							</Button> */}
 							<Button
 								sx={{ py: 1 }}
 								variant={metodoPago === "tarjeta" ? "contained" : "outlined"}
 								color='primary'
 								onClick={() => {
+									setIsLoadingApp(true);
 									handleMetodoPagoChange("tarjeta");
 									handleComprarConTarjeta();
 								}}
 							>
-								<CreditCardIcon sx={{ mr: 1 }} />
+								<CreditCardIcon sx={{ mr: 1, mt: -0.3, width: 26, height: 26 }} />
 								Tarjeta
 							</Button>
 						</Stack>

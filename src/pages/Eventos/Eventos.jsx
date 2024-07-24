@@ -6,6 +6,8 @@ import { keyframes } from "@mui/system";
 import EventList from "./components/EventList";
 import { scrollToTop } from "../../utils/screen";
 import { getEvents } from "../../api/gets";
+import { useAppContext } from "../../context/AppProvider";
+import { toast } from "react-toastify";
 
 const growAnimation = keyframes`
   0% {
@@ -17,11 +19,21 @@ const growAnimation = keyframes`
 `;
 
 const Eventos = () => {
+	const { windowWidth, showFloatingButtons, setShowFloatingButtons, setIsLoadingApp } = useAppContext();
 	const [events, setEvents] = useState([]);
 
 	useEffect(() => {
+		setIsLoadingApp(true);
 		async function fetchData() {
-			setEvents(await getEvents());
+			try {
+				const eventsData = await getEvents();
+				setEvents(eventsData);
+			} catch (error) {
+				console.error("Error fetching events:", error);
+				toast.error("No se pudieron cargar los eventos");
+			} finally {
+				setIsLoadingApp(false);
+			}
 		}
 		fetchData();
 	}, []);
@@ -39,7 +51,7 @@ const Eventos = () => {
 			{/* BANNER */}
 			<Box
 				sx={{
-					height: "100vh",
+					height: "85vh",
 					overflow: "hidden",
 					position: "relative",
 					zIndex: 1,
