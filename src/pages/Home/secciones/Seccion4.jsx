@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { Box, Grid, Typography, Button } from "@mui/material";
-import ChurchIcon from "@mui/icons-material/Church"; // Ajusta la ruta de tu ícono de iglesia según corresponda
+import ChurchIcon from "@mui/icons-material/Church";
 import { Link } from "react-router-dom";
 
+// Lista de imágenes para precargar
 const imagesToPreload = [
 	"https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fcedes%2Fsede_iztapalapa.jpg?alt=media&token=122ed40a-5946-47ed-9f75-8580c7218230",
 	"https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fcedes%2Fsede_los_reyes.jpg?alt=media&token=06fb11d5-2059-4fc4-830f-84827a4397bd",
 ];
 
+// Función para precargar imágenes
 const preloadImages = (images) => {
 	return Promise.all(
 		images.map(
@@ -22,21 +24,24 @@ const preloadImages = (images) => {
 	);
 };
 
-const Seccion4 = () => {
-	const [imagenFondo, setImagenFondo] = useState(
-		"https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fcedes%2Fsede_iztapalapa.jpg?alt=media&token=122ed40a-5946-47ed-9f75-8580c7218230"
-	);
+const Seccion4 = ({ personalizacion }) => {
+	const [imagenFondo, setImagenFondo] = useState("");
 	const [hoveredItem, setHoveredItem] = useState(null);
+	const [imagesLoaded, setImagesLoaded] = useState(false);
 
 	useEffect(() => {
-		preloadImages(imagesToPreload).then(() => {
-			console.log("All images preloaded");
+		const images = [personalizacion?.imagen7, personalizacion?.imagen8].filter(Boolean); // Filtra las URLs de imágenes válidas
+
+		preloadImages(imagesToPreload.concat(images)).then(() => {
+			setImagesLoaded(true);
 		});
-	}, []);
+
+		setImagenFondo(personalizacion?.imagen7);
+	}, [personalizacion]);
 
 	const styles = {
 		container: {
-			backgroundImage: `url(${imagenFondo})`,
+			backgroundImage: imagesLoaded ? `url(${imagenFondo})` : `url(placeholder-image-url)`,
 			backgroundSize: "cover",
 			backgroundPosition: "center",
 			width: "100%",
@@ -55,7 +60,6 @@ const Seccion4 = () => {
 			left: 0,
 			width: "100%",
 			height: "100%",
-			backgroundColor: "rgba(0, 0, 0, 0.0)",
 			zIndex: 1,
 			pointerEvents: "none",
 		},
@@ -87,13 +91,13 @@ const Seccion4 = () => {
 			opacity: 0,
 			transition: "all 0.3s ease",
 			zIndex: 2,
-			border: "1px solid #fff", // color del borde
+			border: "1px solid #fff",
 			borderRadius: 3,
 			fontWeight: "bold",
-			color: "#fff", // Color del texto blanco
+			color: "#fff",
 			width: "200px",
 			"&:hover": {
-				backgroundColor: "rgba(0, 0, 0, 0.8)", // Color de fondo al pasar el mouse
+				backgroundColor: "rgba(0, 0, 0, 0.8)",
 			},
 		},
 		gridItem: {
@@ -122,13 +126,13 @@ const Seccion4 = () => {
 			{[
 				{
 					text: "IZTAPALAPA, CDMX",
-					image: "https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fcedes%2Fsede_iztapalapa.jpg?alt=media&token=122ed40a-5946-47ed-9f75-8580c7218230",
+					image: personalizacion?.imagen7,
 					direccion: "Campaña del Ébano 1817, U.H. Vicente Guerrero, Iztapalapa, 09200 Ciudad de México, CDMX",
 					ubicacion: "https://maps.google.com/?q=Campaña+del+Ébano+1817,+U.H.+Vicente+Guerrero,+Iztapalapa,+09200+Ciudad+de+México,+CDMX",
 				},
 				{
 					text: "LOS REYES, ESTADO DE MÉXICO",
-					image: "https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fcedes%2Fsede_los_reyes.jpg?alt=media&token=06fb11d5-2059-4fc4-830f-84827a4397bd",
+					image: personalizacion?.imagen8,
 					direccion: "Avenida Puebla 32, Cp 56400 Los Reyes Acaquilpan, Estado de México, Mexico, 56400",
 					ubicacion: "https://maps.google.com/?q=Avenida+Puebla+32,+Cp+56400+Los+Reyes+Acaquilpan,+Estado+de+México,+Mexico,+56400",
 				},
@@ -160,7 +164,7 @@ const Seccion4 = () => {
 							display: "flex",
 							justifyContent: "center",
 							alignItems: "center",
-							textDecoration: "none", // Opcional: quita la subrayado
+							textDecoration: "none",
 						}}
 					>
 						<Button

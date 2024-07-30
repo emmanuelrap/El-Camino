@@ -13,6 +13,9 @@ import { useNavigate } from "react-router-dom";
 import HomeIcon from "@mui/icons-material/Home";
 import LoginModal from "./LoginModal"; // Importa el componente LoginModal
 import { scrollToTop } from "../../utils/screen";
+import FilterIcon from "@mui/icons-material/Filter";
+import Personalizacion from "./pages/Personalizacion/Personalizacion";
+import Usuarios from "./pages/Usuarios/Usuarios";
 
 const drawerWidth = 200;
 
@@ -26,7 +29,7 @@ const AdminPanel = ({ setShowFooter }) => {
 		{ text: "Eventos", key: "eventos", icon: <DashboardIcon /> },
 		{ text: "Compras", key: "compras", icon: <PaidIcon /> },
 		{ text: "Usuarios", key: "usuarios", icon: <PeopleIcon /> },
-		{ text: "Configuración", key: "configuracion", icon: <SettingsIcon /> },
+		{ text: "Personalización", key: "personalizar", icon: <FilterIcon /> },
 	];
 
 	const renderContent = () => {
@@ -34,9 +37,9 @@ const AdminPanel = ({ setShowFooter }) => {
 			case "eventos":
 				return <Eventos />;
 			case "usuarios":
-				return <Typography variant='h6'>Users Content</Typography>;
-			case "configuracion":
-				return <Typography variant='h6'>Settings Content</Typography>;
+				return <Usuarios />;
+			case "personalizar":
+				return <Personalizacion />;
 			case "compras":
 				return <Compras />;
 			default:
@@ -107,7 +110,6 @@ const AdminPanel = ({ setShowFooter }) => {
 					flexGrow: 1,
 					p: 1,
 					overflow: "auto",
-
 					boxSizing: "border-box",
 				}}
 			>

@@ -1,10 +1,17 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Grid, Box, Typography, Paper } from "@mui/material";
-import image from "/images/eventos/eventos1.png"; // Asegúrate de ajustar la ruta a tu imagen
+
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
+import { useState } from "react";
 
-const Seccion3 = () => {
+const Seccion3 = ({ personalizacion }) => {
+	const [horarios, setHorarios] = useState([]);
+
+	useEffect(() => {
+		setHorarios(personalizacion?.horarios);
+	}, [personalizacion]);
+
 	const [ref1, inView1] = useInView({
 		triggerOnce: false,
 		threshold: 0.5,
@@ -20,16 +27,10 @@ const Seccion3 = () => {
 		visible: { opacity: 1, x: 0, transition: { duration: 1.5 } },
 	};
 
-	const horarios = [
-		{ dia: "Domingo", descripcion: "Reunión general", hora: "11:00 a.m." },
-		{ dia: "Domingo", descripcion: "Teens", hora: "10:00 a.m." },
-		{ dia: "Sábado", descripcion: "Jóvenes", hora: "5:00 p.m." },
-	];
-
 	return (
 		<Box sx={{ flexGrow: 1, p: 2, maxWidth: "100%", m: "auto", pb: 10, pt: 10 }}>
 			<Grid container justifyContent='center' alignItems='center'>
-				<Grid item xs={12} md={4}>
+				<Grid item xs={12} md={3}>
 					<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants}>
 						<Box
 							sx={{
@@ -56,7 +57,7 @@ const Seccion3 = () => {
 							<Typography sx={{ mb: 5, fontWeight: "bold", textTransform: "uppercase" }} variant='h4' component='div' gutterBottom>
 								Horarios
 							</Typography>
-							{horarios.map((horario, index) => (
+							{horarios?.map((horario, index) => (
 								<Box key={index} sx={{ mb: 2 }}>
 									<Typography variant='h6' component='div'>
 										{horario.dia}
@@ -69,10 +70,11 @@ const Seccion3 = () => {
 						</Box>
 					</motion.div>
 				</Grid>
-				<Grid item xs={12} md={7}>
+				<Grid item xs={12} md={0.5}></Grid>
+				<Grid item xs={12} md={6}>
 					<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={imageVariantsEntradaDerecha}>
 						<Paper
-							elevation={3}
+							elevation={0}
 							sx={{
 								textAlign: "center",
 
@@ -84,7 +86,7 @@ const Seccion3 = () => {
 							}}
 						>
 							<motion.img
-								src={image}
+								src={personalizacion?.imagen6}
 								alt='Retrato'
 								style={{
 									width: "100%",

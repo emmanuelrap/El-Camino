@@ -8,8 +8,13 @@ import Seccion3 from "./secciones/Seccion3";
 import Seccion4 from "./secciones/Seccion4";
 import Footer from "../../components/molecules/Footer";
 import ContenedorGiratorio from "../../components/containers/ContenedorGiratorio";
+import { useEffect } from "react";
+import { getPersonalizationByID } from "../../api/gets";
+import usePersonalization from "../../hooks/usePersonalization";
 
 const Home = () => {
+	const { personalizacion, reload, setReload } = usePersonalization("INICIO");
+	//ANIMACIONES
 	const [ref1, inView1] = useInView({ threshold: 0.3 });
 	const [ref2, inView2] = useInView({ threshold: 0.3 });
 	const [ref3, inView3] = useInView({ threshold: 0.3 });
@@ -64,8 +69,7 @@ const Home = () => {
 						alignItems: "center",
 						height: "100vh",
 						px: { xs: 2, md: 5 },
-						backgroundImage:
-							"url('https://static.vecteezy.com/system/resources/previews/017/396/220/non_2x/fashion-style-template-with-abstract-shapes-in-pastel-and-plant-colors-neutral-background-with-minimalistic-theme-vector.jpg')", // Reemplaza esta URL con la de tu imagen
+						backgroundImage: `url(${personalizacion?.imagen1})`, // Reemplaza esta URL con la de tu imagen
 						backgroundSize: "cover",
 						backgroundPosition: "center",
 						backgroundRepeat: "no-repeat",
@@ -94,7 +98,7 @@ const Home = () => {
 									textAlign: "center",
 								}}
 							>
-								Una casa para todos
+								{personalizacion?.texto1}
 							</Typography>
 						</motion.div>
 						<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={textVariants2}>
@@ -107,7 +111,7 @@ const Home = () => {
 									textAlign: "center",
 								}}
 							>
-								Bienvenidos
+								{personalizacion?.texto2}
 							</Typography>
 						</motion.div>
 					</Stack>
@@ -134,22 +138,22 @@ const Home = () => {
 				<Box sx={{ maxWidth: 1200, m: "auto", py: 8 }}>
 					<Stack direction={"column"} sx={{ mx: "auto", textAlign: "center", maxWidth: 800 }}>
 						<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={textVariants1}>
-							<Typography sx={{ pt: 5, pb: 5 }}>#PORSUESPÍRITU</Typography>
+							<Typography sx={{ pt: 5, pb: 5 }}>{personalizacion?.texto3}</Typography>
 						</motion.div>
 						<motion.div ref={ref4} initial='hidden' animate={inView4 ? "visible" : "hidden"} variants={textVariants2}>
-							<Typography sx={{ pb: 5 }}>
-								Dios quiere bendecirnos más de lo que nosotros queremos ser bendecidos por él. Quiere darnos vidas de auténtica abundancia, y esto se encuentra en una comunión viva, profunda y
-								creciente con él. Entonces, la vida cristiana se trata de hallar nuestro propósito, sentido y destino en la dependencia de Dios; no por fuerza o poder humanos
-							</Typography>
+							<Typography sx={{ pb: 5 }}>{personalizacion?.texto4}</Typography>
 						</motion.div>
 						<motion.div ref={ref5} initial='hidden' animate={inView5 ? "visible" : "hidden"} variants={textVariants3}>
-							<Typography sx={{ fontFamily: "Distant Stroke", fontSize: "3rem", fontWeight: "bold", color: "#333" }}>Ps. Luis y Daris Izquierdo</Typography>
+							<Typography sx={{ fontFamily: "Distant Stroke", fontSize: "3rem", fontWeight: "bold", color: "#333" }}>{personalizacion?.texto5}</Typography>
 						</motion.div>
 					</Stack>
 				</Box>
-				<Seccion2 />
-				<Seccion3 />
-				<Seccion4 />
+				{/* 4 Imagenes */}
+				<Seccion2 personalizacion={personalizacion} />
+				{/* HORARIOS */}
+				<Seccion3 personalizacion={personalizacion} />
+				{/* CEDEs */}
+				<Seccion4 personalizacion={personalizacion} />
 			</Box>
 		</Box>
 	);

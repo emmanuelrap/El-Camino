@@ -2,7 +2,7 @@ import axios from 'axios';
 
 export const deleteUser = async (id) => {
     try {
-        const response = await axios.delete(import.meta.env.VITE_USERS_URL, {
+        const response = await axios.delete(import.meta.env.VITE_USERS_URL+"/"+id, {
             headers: {
                 'Content-Type': 'application/json'
             },

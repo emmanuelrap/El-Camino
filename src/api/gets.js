@@ -46,28 +46,6 @@ export function getProductById(productId) {
   });
 }
 
-export function searchProducts(text) {
-  return new Promise((resolve, reject) => {
-    axios.get(`${import.meta.env.VITE_PRODUCTS_URL}/search/${text}`)
-      .then((response) => {
-        const data = response.data;
-        if (!data.success) {
-          console.error("No se pudo realizar correctamente la petición searchProducts():", data.error);
-          reject(data); // Rechaza la promesa con la respuesta si no fue exitosa
-        } else if (data.length === 0) {
-          console.info("🛈 No se encontraron elementos para searchProducts():");
-          resolve([]); 
-        } else if (data) {
-          resolve(JSON.parse(JSON.stringify(data.data))); // Resuelve la promesa y hace una copia profunda
-        }
-      })
-      .catch((error) => {
-        console.error("Error en searchProducts():", error);
-        reject(error); // Rechaza la promesa en caso de error
-      });
-  });
-}
-
 
 export function getEvents() {
   return new Promise((resolve, reject) => {
@@ -165,48 +143,46 @@ export function getPurchase(id) {
 }
 
 
-
-
-export function updateEvent() {
+export function getPersonalizations() {
+  console.log("[ejecucion] getPersonalizations()")
   return new Promise((resolve, reject) => {
-    axios.get(import.meta.env.VITE_EVENTS_URL)
+    axios.get(import.meta.env.VITE_PERSONALIZATIONS_URL)
       .then((response) => {
         const data = response.data;
         if (!data.success) {
-          console.error("No se pudo realizar correctamente la petición getEvent():", data.error);
+          console.error("No se pudo realizar correctamente la petición getPersonalizations():", data.error);
           reject(data); // Rechaza la promesa con la respuesta si no fue exitosa
         } else if (data.length === 0) {
-          console.info("🛈 No se encontraron elementos para getLists():");
+          console.info("🛈 No se encontraron elementos para getPersonalizations():");
           resolve([]); 
         } else if (data) {
           resolve(JSON.parse(JSON.stringify(data.data))); // Resuelve la promesa y hace una copia profunda
         }
       })
       .catch((error) => {
-        console.error("Error en getEvent():", error);
+        console.error("Error en getPersonalizations():", error);
         reject(error); // Rechaza la promesa en caso de error
       });
   });
 }
 
-
-export function getLists() {
+export function getPersonalizationByID(id) {
   return new Promise((resolve, reject) => {
-    axios.get(import.meta.env.VITE_EVENTS_URL)
+    axios.get(import.meta.env.VITE_PERSONALIZATION_URL+"/"+id)
       .then((response) => {
         const data = response.data;
         if (!data.success) {
-          console.error("No se pudo realizar correctamente la petición getEvent():", data.error);
+          console.error("No se pudo realizar correctamente la petición getPersonalizationByID():", data.error);
           reject(data); // Rechaza la promesa con la respuesta si no fue exitosa
         } else if (data.length === 0) {
-          console.info("🛈 No se encontraron elementos para getLists():");
+          console.info("🛈 No se encontraron elementos para getPersonalizationByID():");
           resolve([]); 
         } else if (data) {
           resolve(JSON.parse(JSON.stringify(data.data))); // Resuelve la promesa y hace una copia profunda
         }
       })
       .catch((error) => {
-        console.error("Error en getEvent():", error);
+        console.error("Error en getPersonalizationByID():", error);
         reject(error); // Rechaza la promesa en caso de error
       });
   });
@@ -235,6 +211,76 @@ export function getUsers() {
       });
   });
 }
+
+
+export function updateEvent() {
+  return new Promise((resolve, reject) => {
+    axios.get(import.meta.env.VITE_EVENTS_URL)
+      .then((response) => {
+        const data = response.data;
+        if (!data.success) {
+          console.error("No se pudo realizar correctamente la petición getEvent():", data.error);
+          reject(data); // Rechaza la promesa con la respuesta si no fue exitosa
+        } else if (data.length === 0) {
+          console.info("🛈 No se encontraron elementos para getLists():");
+          resolve([]); 
+        } else if (data) {
+          resolve(JSON.parse(JSON.stringify(data.data))); // Resuelve la promesa y hace una copia profunda
+        }
+      })
+      .catch((error) => {
+        console.error("Error en getEvent():", error);
+        reject(error); // Rechaza la promesa en caso de error
+      });
+  });
+}
+
+
+
+export function searchProducts(text) {
+  return new Promise((resolve, reject) => {
+    axios.get(`${import.meta.env.VITE_PRODUCTS_URL}/search/${text}`)
+      .then((response) => {
+        const data = response.data;
+        if (!data.success) {
+          console.error("No se pudo realizar correctamente la petición searchProducts():", data.error);
+          reject(data); // Rechaza la promesa con la respuesta si no fue exitosa
+        } else if (data.length === 0) {
+          console.info("🛈 No se encontraron elementos para searchProducts():");
+          resolve([]); 
+        } else if (data) {
+          resolve(JSON.parse(JSON.stringify(data.data))); // Resuelve la promesa y hace una copia profunda
+        }
+      })
+      .catch((error) => {
+        console.error("Error en searchProducts():", error);
+        reject(error); // Rechaza la promesa en caso de error
+      });
+  });
+}
+
+export function getLists() {
+  return new Promise((resolve, reject) => {
+    axios.get(import.meta.env.VITE_EVENTS_URL)
+      .then((response) => {
+        const data = response.data;
+        if (!data.success) {
+          console.error("No se pudo realizar correctamente la petición getEvent():", data.error);
+          reject(data); // Rechaza la promesa con la respuesta si no fue exitosa
+        } else if (data.length === 0) {
+          console.info("🛈 No se encontraron elementos para getLists():");
+          resolve([]); 
+        } else if (data) {
+          resolve(JSON.parse(JSON.stringify(data.data))); // Resuelve la promesa y hace una copia profunda
+        }
+      })
+      .catch((error) => {
+        console.error("Error en getEvent():", error);
+        reject(error); // Rechaza la promesa en caso de error
+      });
+  });
+}
+
 
 
 // Función para verificar si un usuario existe y obtener su rol
@@ -266,33 +312,7 @@ export const getExisteUser = async (email) => {
 
 
 
-export async function getAppSettings() {
-  // try {
-  //   const labels = await new Promise((resolve, reject) => {
-  //     axios.get(import.meta.env.VITE_LISTS_URL)
-  //       .then((response) => {
-  //         const data = response.data;
-  //         if (!data.success) {
-  //           console.error("No se pudo realizar correctamente la petición getAppSettings():", data);
-  //           reject(data); 
-  //         } else if (data.length === 0) {
-  //           console.info("🛈 No se encontraron elementos para getAppSettings():");
-  //           resolve([]); 
-  //         } else {
-  //           resolve(JSON.parse(JSON.stringify(data.data))); // Resuelve la promesa y hace una copia profunda
-  //         }
-  //       })
-  //       .catch((error) => {
-  //         console.error("Error en getAppSettings():", error);
-  //         reject(error); // Rechaza la promesa en caso de error
-  //       });
-  //   });
 
-  //   console.log("labelslabels", labels);
-  // } catch (error) {
-  //   console.error("Error al obtener la configuración de la aplicación:", error);
-  // }
-}
 
 export function getPosts() {
   return new Promise((resolve, reject) => {

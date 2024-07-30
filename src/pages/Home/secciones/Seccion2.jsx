@@ -1,35 +1,19 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Box, Grid, Typography, Button } from "@mui/material";
-import image1 from "/images/nosotros/nosotros1.png";
-import image2 from "/images/nosotros/nosotros2.png";
-import image3 from "/images/nosotros/nosotros3.png";
-import image4 from "/images/nosotros/nosotros.jpg";
 
-const imagesToPreload = [
-	image1,
-	image2,
-	image3,
-	image4,
-	"https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fgrupos%2Fgrupos_casa_3.png?alt=media&token=796bf928-1af1-45f7-990f-e2f263e00343",
-	"https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fcontacto%2Fprimera_vez.png?alt=media&token=48318ff5-0753-40ad-a502-1eb7d3e9eb73",
-];
-
-const preloadImages = (images) => {
-	images.forEach((image) => {
-		const img = new Image();
-		img.src = image;
-	});
-};
-
-const Seccion2 = () => {
-	const [imagenFondo, setImagenFondo] = useState(image1);
+const Seccion2 = ({ personalizacion }) => {
+	const [imagenFondo, setImagenFondo] = useState("");
 	const [hoveredItem, setHoveredItem] = useState(null);
 	const [textHeight, setTextHeight] = useState(0);
+	const [imagesLoaded, setImagesLoaded] = useState(false);
 	const textRef = useRef(null);
 
+	const imageUrls = [personalizacion?.imagen2, personalizacion?.imagen3, personalizacion?.imagen4, personalizacion?.imagen5];
+
 	useEffect(() => {
-		preloadImages(imagesToPreload);
-	}, []);
+		setImagenFondo(personalizacion?.imagen2);
+		preLoadImages(imageUrls);
+	}, [personalizacion]);
 
 	useEffect(() => {
 		if (hoveredItem !== null && textRef.current) {
@@ -37,9 +21,36 @@ const Seccion2 = () => {
 		}
 	}, [hoveredItem]);
 
+	const preLoadImages = (urls) => {
+		let loadedCount = 0;
+		urls.forEach((url) => {
+			if (url) {
+				const img = new Image();
+				img.src = url;
+				img.onload = () => {
+					loadedCount++;
+					if (loadedCount === urls.length) {
+						setImagesLoaded(true);
+					}
+				};
+				img.onerror = () => {
+					loadedCount++;
+					if (loadedCount === urls.length) {
+						setImagesLoaded(true);
+					}
+				};
+			} else {
+				loadedCount++;
+				if (loadedCount === urls.length) {
+					setImagesLoaded(true);
+				}
+			}
+		});
+	};
+
 	const styles = {
 		container: {
-			backgroundImage: `url(${imagenFondo})`,
+			backgroundImage: imagesLoaded ? `url(${imagenFondo})` : `url(placeholder-image-url)`,
 			backgroundSize: "cover",
 			backgroundPosition: "center",
 			width: "100%",
@@ -59,9 +70,9 @@ const Seccion2 = () => {
 			left: 0,
 			width: "100%",
 			height: "100%",
-			backgroundColor: "rgba(0, 0, 0, 0.5)", // Ajusta la opacidad aquí
+			backgroundColor: "rgba(0, 0, 0, 0.5)",
 			zIndex: 1,
-			pointerEvents: "none", // Permite que los eventos de mouse pasen a los elementos debajo
+			pointerEvents: "none",
 		},
 		title: {
 			fontWeight: "bold",
@@ -98,12 +109,12 @@ const Seccion2 = () => {
 			transition: "all 0.3s ease",
 			zIndex: 2,
 			padding: 1,
-			border: "1px solid #fff", // color del borde
+			border: "1px solid #fff",
 			borderRadius: 3,
 			fontWeight: "bold",
-			color: "#fff", // Color del texto blanco
+			color: "#fff",
 			"&:hover": {
-				backgroundColor: "rgba(0, 0, 0, 0.8)", // Color de fondo al pasar el mouse
+				backgroundColor: "rgba(0, 0, 0, 0.8)",
 			},
 		},
 		gridItem: {
@@ -128,21 +139,21 @@ const Seccion2 = () => {
 					title: "GRUPOS EN CASA",
 					text: "Grupos pequeños de personas, nos reunimos una vez a la semana, aprendemos de la palabra y hacemos comunidad.",
 					textButton: "Encuentra tu grupo",
-					image: "https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fgrupos%2Fgrupos_casa_3.png?alt=media&token=796bf928-1af1-45f7-990f-e2f263e00343",
+					image: personalizacion?.imagen2,
 					url: "/involucrate/grupos-casa",
 				},
 				{
 					title: "EVENTOS",
 					text: "En nuestra agenda tenemos eventos para toda la familia. Seguro hay alguno de tu interés. ¡No te quedes fuera!",
 					textButton: "Agenda 2024",
-					image: image2,
+					image: personalizacion?.imagen3,
 					url: "#/eventos",
 				},
 				{
 					title: "INVOLÚCRATE",
 					text: "Como iglesia creemos que hay espacio para todos, y por ello brindamos grupos específicos, para atender cada necesidad y a cada generación.",
 					textButton: "Más información",
-					image: image3,
+					image: personalizacion?.imagen4,
 					url: "#/involucrate/ninos",
 				},
 				{
@@ -150,7 +161,7 @@ const Seccion2 = () => {
 					text: "Queremos estar cerca de ti y acompañarte en tu caminar con Dios. ¡Escríbenos cómo podemos ayudarte!",
 					textButton: "Comienza aquí",
 					url: "#/contacto",
-					image: "https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fcontacto%2Fprimera_vez.png?alt=media&token=48318ff5-0753-40ad-a502-1eb7d3e9eb73",
+					image: personalizacion?.imagen5,
 				},
 			].map((item, index) => (
 				<Grid

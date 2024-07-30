@@ -4,8 +4,10 @@ import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import ContenedorVideo from "../../components/containers/ContenedorVideo";
 import { scrollToTop } from "../../utils/screen";
+import usePersonalization from "../../hooks/usePersonalization";
 
 const Ninos = () => {
+	const { personalizacion, setReload } = usePersonalization("NINOS");
 	const [isMuted, setIsMuted] = useState(true);
 	const [rotation, setRotation] = useState(0);
 	const [rotation2, setRotation2] = useState(0);
@@ -86,7 +88,7 @@ const Ninos = () => {
 			}}
 		>
 			<img
-				src='https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fninos%2FKingdom.jpg?alt=media&token=ecd483d1-b50a-4983-9122-56e74db07b8c'
+				src={personalizacion?.imagen1}
 				style={{
 					width: "100%",
 					height: "105vh",

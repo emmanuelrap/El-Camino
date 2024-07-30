@@ -16,8 +16,9 @@ import GroupsIcon from "@mui/icons-material/Groups";
 import CancelIcon from "@mui/icons-material/Cancel";
 
 import { v4 as genID } from "uuid";
-import appFirebase from "../../../../../credencialesFireStore";
+
 import { useAppContext } from "../../../../context/AppProvider";
+import appFirebase from "../../../../../credencialesFireStore";
 import { getStorage, ref, deleteObject, uploadBytes, getDownloadURL } from "firebase/storage";
 import TablaAsistentesEvento from "./TablaAsistentesEvento";
 
@@ -176,10 +177,14 @@ const Example = ({ setProductSelected }) => {
 			{
 				accessorKey: "startDate",
 				header: "Fecha",
+				size: 50,
+				Cell: ({ cell }) => {
+					const date = new Date(cell.getValue());
+					return `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
+				},
 				muiEditTextFieldProps: {
 					required: true,
 				},
-				size: 50,
 			},
 			{
 				accessorKey: "description",
@@ -464,13 +469,17 @@ const Example = ({ setProductSelected }) => {
 					</IconButton>
 				</Tooltip>
 				{/* VER ASISTENTES */}
-				{/* {row.original.info_event.price > 0 && (
+				{row.original.info_event.price > 0 ? (
 					<Tooltip title='Asistentes'>
 						<IconButton sx={{ ml: -2.5, width: 38, height: 38 }} onClick={() => handleOpenEventAttendees(row)}>
 							<GroupsIcon sx={{ width: 28, height: 28 }} />
 						</IconButton>
 					</Tooltip>
-				)} */}
+				) : (
+					<IconButton disabled sx={{ ml: -2.5, width: 38, height: 38 }} onClick={() => handleOpenEventAttendees(row)}>
+						<GroupsIcon sx={{ width: 28, height: 28 }} />
+					</IconButton>
+				)}
 			</Box>
 		),
 		renderTopToolbarCustomActions: ({ table }) => (
@@ -602,6 +611,7 @@ const Example = ({ setProductSelected }) => {
 								{formData.image ? "Reemplazar Imagen" : "Subir Imagen"}
 								<input
 									type='file'
+									accept='image/*'
 									hidden
 									onChange={(e) => {
 										setIsLoadingApp(true);

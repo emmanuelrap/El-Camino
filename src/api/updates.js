@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export function updateUser( values,idUser) {
+export function updateUser( idUser,values) {
   return new Promise((resolve, reject) => {
     axios.patch(
       `${import.meta.env.VITE_USERS_URL}/${idUser}`,
@@ -42,6 +42,28 @@ export function updateEvent( id,values) {
   });
 }
 
+export function updatePersonalization( id,values) {
+  return new Promise((resolve, reject) => {
+    axios.patch(
+      `${import.meta.env.VITE_PERSONALIZATIONS_URL}/${id}`,
+      values
+    )
+      .then((response) => {
+        
+        if (!response.data.success) {
+          console.error("No se pudo realizar correctamente la petición updatePersonalization():", response.data);
+          reject(response);
+        } else {
+          resolve(response);
+        }
+      })
+      .catch((error) => {
+        console.error("Error en updatePersonalization():", error);
+        reject(error);
+      });
+  });
+}
+
 export function updateProduct(values, idProduct) {
   return new Promise((resolve, reject) => {
     axios.patch(
@@ -64,27 +86,27 @@ export function updateProduct(values, idProduct) {
 }
 
 
-export function updateAppSettings(values, id) {
-  console.log("> updateAppSettings()")
-  return new Promise((resolve, reject) => {
-    axios.patch(
-      `${import.meta.env.VITE_APP_SETTINGS_URL}/${id}`,
-      values
-    )
-      .then((response) => {
-        if (!response.data.success) {
-          console.error("No se pudo realizar correctamente la petición updateAppSettings():", response.data);
-          reject(response);
-        } else {
-          resolve(response);
-        }
-      })
-      .catch((error) => {
-        console.error("Error en updateAppSettings():", error);
-        reject(error);
-      });
-  });
-}
+// export function updateAppSettings(values, id) {
+//   console.log("> updateAppSettings()")
+//   return new Promise((resolve, reject) => {
+//     axios.patch(
+//       `${import.meta.env.VITE_APP_SETTINGS_URL}/${id}`,
+//       values
+//     )
+//       .then((response) => {
+//         if (!response.data.success) {
+//           console.error("No se pudo realizar correctamente la petición updateAppSettings():", response.data);
+//           reject(response);
+//         } else {
+//           resolve(response);
+//         }
+//       })
+//       .catch((error) => {
+//         console.error("Error en updateAppSettings():", error);
+//         reject(error);
+//       });
+//   });
+// }
 
 export function updatePost(values, idPost) {
   return new Promise((resolve, reject) => {

@@ -223,6 +223,13 @@ const Example = ({ setProductSelected }) => {
 				accessorKey: "purchaseDate",
 				header: "Fecha de Compra",
 				size: 50,
+				Cell: ({ cell }) => {
+					const date = new Date(cell.getValue());
+					return `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
+				},
+				muiEditTextFieldProps: {
+					required: true,
+				},
 			},
 		],
 		[validationErrors]

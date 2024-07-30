@@ -1,0 +1,106 @@
+
+import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "firebase/storage";
+import axios from "axios";
+import { toast } from "react-toastify";
+import { v4 as genID } from "uuid";
+import { toSentenceCase } from "./strings";
+
+export const handleImageUpload = async (e, urlImage,idDocumento, setIsLoadingApp, setReload) => {
+     console.log("handleImageUpload()")
+  try {
+    // Eliminar imagen si se va a reemplazar...
+    const pathImg = extractPathFromFirebaseUrl(urlImage);
+    if (pathImg) {
+      // se pudo obtener el path
+      console.log("se pudo obtener el path")
+      await deleteImageFirestore(pathImg);
+    }
+
+    // Subir imagen...
+    const archivo = e.target.files[0];
+    setIsLoadingApp(false);
+    await handleSubirImagen(archivo, urlImage,idDocumento, setIsLoadingApp, setReload);
+  } catch (generalError) {
+    toast.error("Ha ocurrido un error durante el proceso de carga de imagen.");
+    setIsLoadingApp(false);
+    console.error("Error general en handleImageUpload:", generalError);
+  }
+};
+
+export const handleSubirImagen = async (file, urlImage,idDocumento, setIsLoadingApp, setReload) => {
+    console.log("handleImageUpload()")
+  try {
+    const dataImgUp = await uploadImageFirestore(file,idDocumento);
+    const newUrl = dataImgUp.url;
+
+    await axios.patch(import.meta.env.VITE_PERSONALIZATIONS_URL + "-update-image", {
+      url: urlImage, // URL a buscar en el documento
+      newData: newUrl, // Nueva url para reemplazar
+      idDocumento:idDocumento
+    });
+    toast.success("Imagen Actualizada.");
+  } catch (error) {
+    toast.error("Error al subir imagen.");
+    console.error(error);
+  } finally {
+    setIsLoadingApp(false); // Oculta el indicador de carga
+    setReload((prev) => !prev);
+  }
+};
+
+export const uploadImageFirestore = async (file,idDocumento) => {
+  try {
+   const folder=await toSentenceCase(idDocumento);
+    const id = genID();
+    const extension = file.name.split(".").pop();
+    const pathImg = `Personalizacion/${folder}/${id}.${extension}`;
+    const refArchivo = ref(getStorage(), pathImg);
+
+    // Subir imagen a Firestore
+    await uploadBytes(refArchivo, file);
+    const urlImg = await getDownloadURL(refArchivo);
+    console.log("urlImg", urlImg);
+    return {
+      url: urlImg,
+      id: id,
+      path: pathImg,
+    };
+  } catch (error) {
+    console.error("Error en: uploadImageFirestore()", error);
+    throw new Error("Error al subir la imagen a Firebase Storage");
+  }
+};
+
+export const deleteImageFirestore = async (path) => {
+  try {
+    const refArchivo = ref(getStorage(), path);
+
+    // Eliminar imagen de Firestore
+    await deleteObject(refArchivo);
+    toast.info("Imagen Anterior Eliminada.");
+  } catch (error) {
+    console.error("Error en: deleteImageFirestore()", error);
+    toast.error("Imagen Anterior NO Eliminada.");
+  }
+};
+
+
+
+
+
+export const extractPathFromFirebaseUrl = (url) => {
+  try {
+    const baseUrl = 'https://firebasestorage.googleapis.com/v0/b/';
+    if (url.startsWith(baseUrl)) {
+      const pathStartIndex = url.indexOf('/o/') + 3; // Encontrar el inicio del path
+      const pathEndIndex = url.indexOf('?'); // Encontrar el final del path
+      if (pathStartIndex !== -1 && pathEndIndex !== -1) {
+        const path = url.substring(pathStartIndex, pathEndIndex);
+        return decodeURIComponent(path); // Decodificar caracteres especiales
+      }
+    }
+    return null;
+  } catch (e) {
+    return null;
+  }
+};

@@ -8,6 +8,7 @@ import { scrollToTop } from "../../utils/screen";
 import { getEvents } from "../../api/gets";
 import { useAppContext } from "../../context/AppProvider";
 import { toast } from "react-toastify";
+import usePersonalization from "../../hooks/usePersonalization";
 
 const growAnimation = keyframes`
   0% {
@@ -20,6 +21,7 @@ const growAnimation = keyframes`
 
 const Eventos = () => {
 	const { windowWidth, showFloatingButtons, setShowFloatingButtons, setIsLoadingApp } = useAppContext();
+	const { personalizacion, reload, setReload } = usePersonalization("EVENTOS");
 	const [events, setEvents] = useState([]);
 
 	useEffect(() => {
@@ -57,10 +59,7 @@ const Eventos = () => {
 					zIndex: 1,
 				}}
 			>
-				<img
-					src='https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Feventos%2FEventos.jpg?alt=media&token=f6463750-267c-4b8d-851b-619c8be21cba'
-					style={{ width: "100%" }}
-				/>
+				<img src={personalizacion?.imagen1} style={{ width: "100%" }} />
 			</Box>
 			<Box
 				position='absolute'

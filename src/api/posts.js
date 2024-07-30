@@ -117,19 +117,19 @@ export function postOrder(data) {
 
 
 
-export function postCategory(data) {
-  console.log("[ejecución] postCategory()", data)
-  return new Promise((resolve, reject) => {
-    axios.post(import.meta.env.VITE_CATEGORIES_URL, data)
-      .then((response) => {
-        resolve(response); 
-      })
-      .catch((error) => {
-        console.error("Error en postCategory():", error);
-        reject(error); 
-      });
-  });
-}
+// export function postCategory(data) {
+//   console.log("[ejecución] postCategory()", data)
+//   return new Promise((resolve, reject) => {
+//     axios.post(import.meta.env.VITE_CATEGORIES_URL, data)
+//       .then((response) => {
+//         resolve(response); 
+//       })
+//       .catch((error) => {
+//         console.error("Error en postCategory():", error);
+//         reject(error); 
+//       });
+//   });
+// }
 
 
 

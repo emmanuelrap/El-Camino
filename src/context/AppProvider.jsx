@@ -2,7 +2,7 @@ import React, { createContext, useContext } from "react";
 import { useEffect } from "react";
 import { useState } from "react";
 import { getFromLocalStorage } from "../helpers/localStorageHelper";
-import { getAppSettings, getLists, getProducts } from "../api/gets";
+import { getLists, getProducts } from "../api/gets";
 
 const AppContext = createContext();
 
