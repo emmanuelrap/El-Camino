@@ -53,6 +53,7 @@ const Seccion4 = ({ personalizacion }) => {
 			transition: "background-image 0.3s ease-out",
 			clipPath: "polygon(0 10%, 100% 0, 100% 100%, 0 100%)",
 			position: "relative",
+			paddingBottom: "10px",
 		},
 		overlayImage: {
 			position: "absolute",

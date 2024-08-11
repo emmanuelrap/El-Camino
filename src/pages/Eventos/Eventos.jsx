@@ -20,12 +20,12 @@ const growAnimation = keyframes`
 `;
 
 const Eventos = () => {
-	const { windowWidth, showFloatingButtons, setShowFloatingButtons, setIsLoadingApp } = useAppContext();
+	const { windowWidth, showFloatingButtons, setShowFloatingButtons, setIsFirstLoadingTabsApp } = useAppContext();
 	const { personalizacion, reload, setReload } = usePersonalization("EVENTOS");
 	const [events, setEvents] = useState([]);
 
 	useEffect(() => {
-		setIsLoadingApp(true);
+		setIsFirstLoadingTabsApp(true);
 		async function fetchData() {
 			try {
 				const eventsData = await getEvents();
@@ -34,15 +34,13 @@ const Eventos = () => {
 				console.error("Error fetching events:", error);
 				toast.error("No se pudieron cargar los eventos");
 			} finally {
-				setIsLoadingApp(false);
+				setTimeout(() => {
+					setIsFirstLoadingTabsApp(false);
+				}, 500);
 			}
 		}
 		fetchData();
 	}, []);
-
-	useEffect(() => {
-		console.log("events", events);
-	}, [events]);
 
 	useEffect(() => {
 		scrollToTop();
@@ -57,6 +55,7 @@ const Eventos = () => {
 					overflow: "hidden",
 					position: "relative",
 					zIndex: 1,
+					background: "#FFF",
 				}}
 			>
 				<img src={personalizacion?.imagen1} style={{ width: "100%" }} />

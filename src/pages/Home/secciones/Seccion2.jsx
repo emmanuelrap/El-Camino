@@ -51,8 +51,8 @@ const Seccion2 = ({ personalizacion }) => {
 	const styles = {
 		container: {
 			backgroundImage: imagesLoaded ? `url(${imagenFondo})` : `url(placeholder-image-url)`,
-			backgroundSize: "cover",
-			backgroundPosition: "center",
+			backgroundSize: "100% 110%", // Ajusta el zoom
+			backgroundPosition: "top center", // Enfoca la parte superior
 			width: "100%",
 			height: "600px",
 			display: "grid",
@@ -140,7 +140,7 @@ const Seccion2 = ({ personalizacion }) => {
 					text: "Grupos pequeños de personas, nos reunimos una vez a la semana, aprendemos de la palabra y hacemos comunidad.",
 					textButton: "Encuentra tu grupo",
 					image: personalizacion?.imagen2,
-					url: "/involucrate/grupos-casa",
+					url: "#/se-parte/grupos-casa",
 				},
 				{
 					title: "EVENTOS",
@@ -150,11 +150,11 @@ const Seccion2 = ({ personalizacion }) => {
 					url: "#/eventos",
 				},
 				{
-					title: "INVOLÚCRATE",
+					title: "SÉ PARTE",
 					text: "Como iglesia creemos que hay espacio para todos, y por ello brindamos grupos específicos, para atender cada necesidad y a cada generación.",
 					textButton: "Más información",
 					image: personalizacion?.imagen4,
-					url: "#/involucrate/ninos",
+					url: "#/se-parte/ninos",
 				},
 				{
 					title: "CONTÁCTANOS",

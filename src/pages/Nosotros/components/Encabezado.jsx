@@ -3,7 +3,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 
-const Encabezado = () => {
+const Encabezado = ({ personalizacion }) => {
 	const [ref1, inView1] = useInView({
 		triggerOnce: false,
 		threshold: 0.3,
@@ -16,7 +16,7 @@ const Encabezado = () => {
 
 	return (
 		<Box position='relative'>
-			<img src='/images/nosotros/nosotros.jpg' style={{ height: "100vh", width: "100%" }} alt='Nosotros' />
+			<img src={personalizacion?.imagen1} style={{ height: "100vh", width: "100%" }} alt='Nosotros' />
 			<Box
 				position='absolute'
 				top='0'
@@ -39,17 +39,17 @@ const Encabezado = () => {
 					color: "white",
 					backgroundColor: "rgba(0, 0, 0, 0.6)",
 					padding: 1,
-					borderRadius: 1,
+					borderRadius: 4,
 					zIndex: 2,
 				}}
 			>
 				{" "}
 				<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants}>
 					<Typography variant='h2' component='h1' sx={{ fontWeight: "bold" }}>
-						CONOCE LA HISTORIA
+						{personalizacion?.texto1}
 					</Typography>
 					<Typography sx={{ letterSpacing: 5 }} variant='h5'>
-						Ministerios - El Camino
+						{personalizacion?.texto2}
 					</Typography>{" "}
 				</motion.div>
 			</Box>

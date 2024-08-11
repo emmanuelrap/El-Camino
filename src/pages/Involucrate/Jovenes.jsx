@@ -1,15 +1,19 @@
 import { Box, Grid, Typography } from "@mui/material";
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 
-import portadaGps from "/images/involucrate/jovenes/portada_gps.png";
-import seccionTeens from "/images/involucrate/jovenes/teens_web.png";
-import seccionGPS from "/images/involucrate/jovenes/PW_GPS_.png";
+import portadaGps from "/images/se-parte/jovenes/portada_gps.png";
 
-import logoGps from "/images/involucrate/jovenes/logo_gps.png";
+import logoGps from "/images/se-parte/jovenes/logo_gps.png";
+import usePersonalization from "../../hooks/usePersonalization";
+import { scrollToTop } from "../../utils/screen";
+import { useAppContext } from "../../context/AppProvider";
 
 const Jovenes = () => {
+	const { personalizacion, setReload } = usePersonalization("JOVENES");
+	const { handleLoadPage } = useAppContext();
+
 	const [ref1, inView1] = useInView({
 		triggerOnce: false,
 		threshold: 0.2,
@@ -31,10 +35,6 @@ const Jovenes = () => {
 		threshold: 0.3,
 	});
 
-	const textVariants = {
-		hidden: { opacity: 0, y: 20 },
-		visible: { opacity: 1, y: 0, transition: { duration: 1 } },
-	};
 	const textVariants2 = {
 		hidden: { opacity: 0, y: 30 },
 		visible: { opacity: 1, y: 0, transition: { duration: 1 } },
@@ -49,6 +49,11 @@ const Jovenes = () => {
 			transition: { duration: 2, ease: "easeInOut" },
 		},
 	};
+
+	useEffect(() => {
+		handleLoadPage();
+		scrollToTop();
+	}, []);
 
 	return (
 		<Box
@@ -100,7 +105,7 @@ const Jovenes = () => {
 						width: "100%",
 						height: "100vh",
 						mt: 6,
-						backgroundImage: `url(${seccionTeens})`,
+						backgroundImage: `url(${personalizacion?.imagen1})`,
 						backgroundColor: "#346524",
 						backgroundSize: "cover",
 						backgroundPosition: "left",
@@ -115,20 +120,6 @@ const Jovenes = () => {
 					<Grid container>
 						<Grid item xs={7}></Grid>
 						<Grid item xs={4}>
-							{/* <motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants}>
-								<Typography
-									variant='h3'
-									sx={{
-										textAlign: "center",
-										color: "white",
-										fontWeight: "bold",
-										textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)",
-										fontFamily: "Abyssinica SI",
-									}}
-								>
-									TEEN
-								</Typography>
-							</motion.div> */}
 							<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={textVariants2}>
 								<Typography
 									variant='h5'
@@ -140,7 +131,7 @@ const Jovenes = () => {
 										fontFamily: "Abyssinica SI",
 									}}
 								>
-									Te damos la bienvenida al grupo más cool donde tu adolescencia será guiada por la palabra de Dios.
+									{personalizacion?.texto1}
 								</Typography>
 							</motion.div>
 						</Grid>
@@ -153,7 +144,7 @@ const Jovenes = () => {
 						width: "100%",
 						height: "100vh",
 						backgroundColor: "#555",
-						backgroundImage: `url(${seccionGPS})`,
+						backgroundImage: `url(${personalizacion?.imagen2})`,
 						backgroundSize: "cover",
 						backgroundPosition: "right",
 						display: "flex",
@@ -177,7 +168,7 @@ const Jovenes = () => {
 										fontFamily: "Abyssinica SI",
 									}}
 								>
-									Pásale al grupo mas divertido y lleno de ambiente, donde encontrarás la guianza y amor del Espíritu Santo.
+									{personalizacion?.texto2}
 								</Typography>
 							</motion.div>{" "}
 						</Grid>

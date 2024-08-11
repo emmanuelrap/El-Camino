@@ -1,27 +1,30 @@
 import React, { useState } from "react";
 import { Box, TextField, Button, Typography, Avatar, IconButton, Tooltip, Divider, Chip, Grid } from "@mui/material";
 import PreviewIcon from "@mui/icons-material/Preview";
-import appFirebase from "../../../../../../credencialesFireStore";
-import { getStorage, ref, deleteObject, uploadBytes, getDownloadURL } from "firebase/storage";
-import { v4 as genID } from "uuid";
+
 import { useAppContext } from "../../../../../context/AppProvider";
 import { toast } from "react-toastify";
-import { getPersonalizationByID, updateEvent } from "../../../../../api/gets";
 import { useEffect } from "react";
 import { updatePersonalization } from "../../../../../api/updates";
-import { extractPathFromFirebaseUrl } from "../../../../../utils/firebase";
-import axios from "axios";
+import { handleImageUpload, handleVideoUpload } from "../../../../../utils/firebase";
 import Swal from "sweetalert2";
 import DeleteIcon from "@mui/icons-material/Delete";
 import usePersonalization from "../../../../../hooks/usePersonalization";
+import VideoIcon from "@mui/icons-material/VideoLibrary";
 
 const Inicio = () => {
 	// DATA PERSONALIZACION
 	const { personalizacion, setReload } = usePersonalization("INICIO");
-	const [horarios, setHorarios] = useState([]);
 
 	const { setIsLoadingApp } = useAppContext();
-	const storage = getStorage(appFirebase);
+
+	const [horarios, setHorarios] = useState([]);
+	const [videoURL, setVideoURL] = useState(null);
+	const [selected, setSelected] = useState("image"); // 'image' o 'video'
+
+	const handleSelectImage = () => setSelected("image");
+	const handleSelectVideo = () => setSelected("video");
+
 	const [texts, setTexts] = useState({
 		encabezado1: "",
 		encabezado2: "",
@@ -44,6 +47,8 @@ const Inicio = () => {
 		console.log("personalizacion", personalizacion);
 		if (personalizacion) {
 			setHorarios(personalizacion?.horarios);
+			setVideoURL(personalizacion.video1);
+			setSelected(personalizacion.selected);
 			setTexts({
 				encabezado1: personalizacion.texto1,
 				encabezado2: personalizacion.texto2,
@@ -99,105 +104,19 @@ const Inicio = () => {
 			imagen6: images.imgHorario,
 			imagen7: images.imgCede1,
 			imagen8: images.imgCede2,
+			selected: selected,
 		};
 
 		console.log("Datos a enviar:", data);
 
 		try {
 			await updatePersonalization("INICIO", data); // Wait for the updatePersonalization function to complete
-			Swal.fire({
-				icon: "success",
-				title: "¡Éxito!",
-				text: "Se guardaron sus cambios Correctamente",
-				confirmButtonText: "Aceptar",
-			});
 		} catch (error) {
-			toast.error("No se pudo actualizar los datos, intente de nuevo");
 			console.error("Error al actualizar la personalización:", error);
 		} finally {
 			setIsLoadingApp(false); // Set loading state to false
 		}
 	};
-
-	// --------------  F I R E B A S E  ------------------- //
-
-	const handleImageUpload = async (e, urlImage) => {
-		try {
-			// Eliminar imagen si se va a reemplazar...
-			const pathImg = extractPathFromFirebaseUrl(urlImage);
-			if (pathImg) {
-				// se pudo obtener el path
-				await deleteImageFirestore(pathImg);
-			}
-
-			// Subir imagen...
-			const archivo = e.target.files[0];
-			setIsLoadingApp(false);
-			await handleSubirImagen(archivo, urlImage);
-		} catch (generalError) {
-			toast.error("Ha ocurrido un error durante el proceso de carga de imagen.");
-			setIsLoadingApp(false);
-			console.error("Error general en handleImageUpload:", generalError);
-		}
-	};
-
-	const handleSubirImagen = async (file, urlImage) => {
-		try {
-			const dataImgUp = await uploadImageFirestore(file);
-			const newUrl = dataImgUp.url;
-
-			const response = await axios.patch(import.meta.env.VITE_PERSONALIZATIONS_URL + "-update-image", {
-				url: urlImage, // URL a buscar en el documento
-				newData: newUrl, // Nueva url para reemplazar
-				idDocumento: "INICIO",
-			});
-			toast.success("Imagen Actualizada.");
-		} catch (error) {
-			toast.error("Error al subir imagen.");
-			console.error(error);
-		} finally {
-			setIsLoadingApp(false); // Oculta el indicador de carga
-			setReload((prev) => !prev);
-		}
-	};
-
-	const uploadImageFirestore = async (file) => {
-		try {
-			const id = genID();
-			const extension = file.name.split(".").pop();
-			const pathImg = `Personalizacion/Inicio/${id}.${extension}`;
-			const refArchivo = ref(storage, pathImg);
-
-			// Subir imagen a Firestore
-			await uploadBytes(refArchivo, file);
-			const urlImg = await getDownloadURL(refArchivo);
-			console.log("urlImg", urlImg);
-			return {
-				url: urlImg,
-				id: id,
-				path: pathImg,
-			};
-		} catch (error) {
-			console.error("Error en: uploadImageFirestore()", error);
-			throw new Error("Error al subir la imagen a Firebase Storage");
-		}
-	};
-
-	// Función para eliminar una imagen de Firebase Storage
-	const deleteImageFirestore = async (path) => {
-		try {
-			const storage = getStorage();
-			const refArchivo = ref(storage, path);
-
-			// Eliminar imagen de Firestore
-			await deleteObject(refArchivo);
-			toast.info("Imagen Anterior Eliminada.");
-		} catch (error) {
-			console.error("Error en: deleteImageFirestore()", error);
-			toast.error("Imagen Anterior NO  Eliminada.");
-		}
-	};
-	//----------------  F I N    F I R E B A S E  -------------------- //
 
 	const handleDeleteDay = (index) => {
 		setHorarios((prevHorarios) => prevHorarios.filter((_, i) => i !== index));
@@ -222,33 +141,93 @@ const Inicio = () => {
 				<Divider sx={{ mb: 1, mt: 5 }}>
 					<Chip label='Encabezado' />
 				</Divider>
+				{selected == "image" ? (
+					<Typography variant='h6' sx={{ mb: 1 }}>
+						Se mostratrará en el encabezado la IMAGEN
+					</Typography>
+				) : (
+					<Typography variant='h6'>Se mostratrará en el encabezado el VIDEO</Typography>
+				)}
+
+				<Grid container spacing={2}>
+					<Grid item xs={6}>
+						<Box
+							sx={{
+								display: "flex",
+								flexDirection: "column",
+								alignItems: "center",
+								marginBottom: 2,
+								border: selected === "image" ? "5px solid blue" : "3px solid #CCC", // Resaltar la opción seleccionada
+								borderRadius: 1,
+								padding: 2,
+							}}
+							onClick={handleSelectImage} // Seleccionar imagen al hacer clic
+						>
+							{images.imgEncabezado ? (
+								<Box sx={{ display: "flex", justifyContent: "center", marginTop: 0 }}>
+									<Avatar src={images.imgEncabezado} alt='Imagen seleccionada' sx={{ width: 350, height: 175, borderRadius: 1 }} />
+								</Box>
+							) : (
+								<Box sx={{ display: "flex", justifyContent: "center", marginTop: 2 }}>
+									<Avatar src='' alt='Imagen seleccionada' sx={{ width: 350, height: 175, borderRadius: 1 }} />
+								</Box>
+							)}
+							<Button variant='contained' component='label' sx={{ marginTop: 2 }}>
+								Subir Imagen Principal
+								<input
+									type='file'
+									accept='image/*'
+									hidden
+									onChange={(e) => {
+										setIsLoadingApp(true);
+										handleImageUpload(e, personalizacion?.imagen1, "INICIO", "imagen1", setIsLoadingApp, setReload);
+									}}
+								/>
+							</Button>
+						</Box>
+					</Grid>
+					<Grid item xs={6}>
+						<Box
+							sx={{
+								display: "flex",
+								flexDirection: "column",
+								alignItems: "center",
+								marginBottom: 2,
+								border: selected === "video" ? "5px solid blue" : "3px solid #CCC", // Resaltar la opción seleccionada
+								borderRadius: 1,
+								padding: 2,
+							}}
+							onClick={handleSelectVideo} // Seleccionar video al hacer clic
+						>
+							{videoURL ? (
+								<video controls width='310'>
+									<source src={videoURL} type='video/mp4' />
+									Your browser does not support the video tag.
+								</video>
+							) : (
+								<Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: 130, width: 300, border: "3px solid gray", borderRadius: 1 }}>
+									<VideoIcon sx={{ fontSize: 80, color: "gray" }} />
+								</Box>
+							)}
+							<Button variant='contained' component='label' sx={{ marginTop: 2 }}>
+								Subir Video Principal
+								<input
+									type='file'
+									accept='video/*'
+									hidden
+									onChange={(e) => {
+										setIsLoadingApp(true);
+										handleVideoUpload(e, personalizacion?.video1, "INICIO", "video1", setIsLoadingApp, setReload);
+									}}
+								/>
+							</Button>
+						</Box>
+					</Grid>
+				</Grid>
+
 				<Box sx={{ marginBottom: 2 }}>
 					<TextField margin='dense' size='small' label='Texto Encabezado 1' variant='outlined' fullWidth value={texts.encabezado1} onChange={(e) => handleTextChange(e, "encabezado1")} required />
 					<TextField margin='dense' size='small' label='Texto Encabezado 2' variant='outlined' fullWidth value={texts.encabezado2} onChange={(e) => handleTextChange(e, "encabezado2")} required />
-				</Box>
-				<Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 2 }}>
-					{images.imgEncabezado ? (
-						<Box sx={{ display: "flex", justifyContent: "center", marginTop: 2 }}>
-							<Avatar src={images.imgEncabezado} alt='Imagen seleccionada' sx={{ width: 400, height: 150, borderRadius: 1 }} />
-						</Box>
-					) : (
-						<Box sx={{ display: "flex", justifyContent: "center", marginTop: 2 }}>
-							<Avatar src='' alt='Imagen seleccionada' sx={{ width: 400, height: 150, borderRadius: 1 }} />
-						</Box>
-					)}
-					<Button variant='contained' component='label' sx={{ marginTop: 2 }}>
-						Subir Imagen
-						<input
-							type='file'
-							accept='image/*'
-							hidden
-							onChange={(e) => {
-								//handleImageChange(e, "imgEncabezado");
-								setIsLoadingApp(true);
-								handleImageUpload(e, images.imgEncabezado);
-							}}
-						/>
-					</Button>
 				</Box>
 
 				{/* ===== SECCION FIRMA ===== */}
@@ -304,7 +283,8 @@ const Inicio = () => {
 										onChange={(e) => {
 											//handleImageChange(e, `img${col}`);
 											setIsLoadingApp(true);
-											handleImageUpload(e, images[`img${col}`]);
+											handleImageUpload(e, images[`img${col}`], "INICIO", `imagen${col + 1}`, setIsLoadingApp, setReload);
+											//handleImageUpload1(e, images[`img${col}`]);
 										}}
 									/>
 								</Button>
@@ -336,7 +316,7 @@ const Inicio = () => {
 							onChange={(e) => {
 								//handleImageChange(e, "imgHorario");
 								setIsLoadingApp(true);
-								handleImageUpload(e, images.imgHorario);
+								handleImageUpload(e, images.imgHorario, "INICIO", `imagen6`, setIsLoadingApp, setReload);
 							}}
 						/>
 					</Button>
@@ -408,7 +388,8 @@ const Inicio = () => {
 										onChange={(e) => {
 											//handleImageChange(e, `imgCede${col}`);
 											setIsLoadingApp(true);
-											handleImageUpload(e, images[`imgCede${col}`]);
+											handleImageUpload(e, images[`imgCede${col}`], "INICIO", `imagen${col + 6}`, setIsLoadingApp, setReload);
+											//handleImageUpload1(e, images[`imgCede${col}`]);
 										}}
 									/>
 								</Button>

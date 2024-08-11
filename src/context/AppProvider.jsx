@@ -20,10 +20,13 @@ const AppProvider = ({ children }) => {
 	const [indexTabSelected, setIndexTabSelected] = useState(0);
 	const [reload, setReload] = useState(false);
 	const [isLoadingApp, setIsLoadingApp] = useState(false);
+	const [isFirstLoadingApp, setIsFirstLoadingApp] = useState(true);
+	const [isFirstLoadingTabsApp, setIsFirstLoadingTabsApp] = useState(false);
 	const [sessionDataStorage, setSessionDataStorage] = useState(null);
 	const [productSel, setProductSel] = useState(null);
 	const [reloadLocalStorage, setReloadLocalStorage] = useState(false);
 	const [showFloatingButtons, setShowFloatingButtons] = useState(true);
+	const [isInDesktop, setIsInDesktop] = useState(true);
 	const [appSettings, setAppSettings] = useState({
 		logo: "",
 		typography: "",
@@ -41,23 +44,9 @@ const AppProvider = ({ children }) => {
 	});
 
 	useEffect(() => {
-		async function fetchData() {
-			verifySession();
-
-			setProducts(await getProducts());
-			const lists = await getLists();
-			setLists(lists);
-			setCategories(lists.find((list) => list.idList == "categorias_figuras").data);
-			setCurrentOffers(lists.find((list) => list.idList == "ofertas_actuales").data);
-			setAppSettings(lists.find((list) => list.idList == "app_config").data[0]);
-			[];
-		}
-		//fetchData();
-	}, [reload]);
-
-	useEffect(() => {
-		console.log("showFloatingButtons appcontext", showFloatingButtons);
-	}, [showFloatingButtons]);
+		if (windowWidth > 800) setIsInDesktop(true);
+		else setIsInDesktop(false);
+	}, [windowWidth]);
 
 	const verifySession = () => {
 		const session = getFromLocalStorage("session");
@@ -95,6 +84,15 @@ const AppProvider = ({ children }) => {
 			return [];
 		}
 	});
+
+	const handleLoadPage = () => {
+		if (!isFirstLoadingTabsApp) {
+			setIsFirstLoadingTabsApp(true);
+			setTimeout(() => {
+				setIsFirstLoadingTabsApp(false);
+			}, 600);
+		}
+	};
 
 	const addToLocalCart = (item) => {
 		setLocalCart((prevState) => {
@@ -160,11 +158,16 @@ const AppProvider = ({ children }) => {
 		flagTransparent,
 		setFlagTransparent,
 		windowWidth,
+		isInDesktop,
 		indexTabSelected,
 		setIndexTabSelected,
 		setReload,
 		setIsLoadingApp,
 		isLoadingApp,
+		setIsFirstLoadingApp,
+		isFirstLoadingApp,
+		isFirstLoadingTabsApp,
+		setIsFirstLoadingTabsApp,
 		productSel,
 		setShowFloatingButtons,
 		showFloatingButtons,
@@ -198,6 +201,8 @@ const AppProvider = ({ children }) => {
 
 		removeFromLocalCart,
 		addToLocalCart,
+		// METODOS
+		handleLoadPage,
 	};
 	return <AppContext.Provider value={contextValue}>{children}</AppContext.Provider>;
 };

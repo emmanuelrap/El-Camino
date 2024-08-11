@@ -115,6 +115,19 @@ export function postOrder(data) {
   });
 }
 
+export function postSendEmail(data) {
+  console.log("[ejecución] postSendEmail()", data)
+  return new Promise((resolve, reject) => {
+    axios.post(import.meta.env.VITE_EMAILS_URL, data)
+      .then((response) => {
+        resolve(response); 
+      })
+      .catch((error) => {
+        console.error("Error en postSendEmail():", error);
+        reject(error); 
+      });
+  });
+}
 
 
 // export function postCategory(data) {

@@ -1,3 +1,4 @@
+import React, { useMemo } from "react";
 import { MaterialReactTable, createMRTColumnHelper, useMaterialReactTable } from "material-react-table";
 import { Box, Button } from "@mui/material";
 import FileDownloadIcon from "@mui/icons-material/FileDownload";
@@ -16,11 +17,6 @@ const columns = [
 		header: "IMPORTE TOTAL",
 		size: 200,
 	}),
-	// columnHelper.accessor("info_ticket.mainCustomer", {
-	// 	header: "COMPRADOR",
-	// 	size: 200,
-	// 	cell: (info) => info.getValue() ?? "N/A",
-	// }),
 	columnHelper.accessor("idTicket", {
 		header: "ID DE BOLETO",
 		size: 150,
@@ -40,18 +36,20 @@ const columns = [
 ];
 
 const TablaAsistentesEvento = ({ data }) => {
-	// Aplanar los datos para incluir los detalles del comprador principal y de cada asistente
-	const flattenedData = data.flatMap((purchase) =>
-		purchase.info_customers.map((customer) => ({
-			idPurchase: purchase.idPurchase,
-			totalPrice: purchase.totalPrice,
-			mainCustomer: purchase.info_ticket?.mainCustomer ?? "N/A",
-			idTicket: customer.idTicket,
-			name: customer.name,
-			email: customer.email,
-			telephone: customer.telephone,
-		}))
-	);
+	// Memoize the flattened data to prevent recalculating on every render
+	const flattenedData = useMemo(() => {
+		return data.flatMap((purchase) =>
+			purchase.info_customers.map((customer) => ({
+				idPurchase: purchase.idPurchase,
+				totalPrice: purchase.totalPrice,
+				mainCustomer: purchase.info_ticket?.mainCustomer ?? "N/A",
+				idTicket: customer.idTicket,
+				name: customer.name,
+				email: customer.email,
+				telephone: customer.telephone,
+			}))
+		);
+	}, [data]);
 
 	const handleExportData = (dataParam) => {
 		const newData = dataParam.map((item) => ({
@@ -159,4 +157,4 @@ const TablaAsistentesEvento = ({ data }) => {
 	return <MaterialReactTable table={table} initialState={{ showColumnFilters: true, showGlobalFilter: true }} localization={MRT_Localization_ES} />;
 };
 
-export default TablaAsistentesEvento;
+export default React.memo(TablaAsistentesEvento);

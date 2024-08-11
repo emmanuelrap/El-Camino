@@ -212,6 +212,29 @@ export function getUsers() {
   });
 }
 
+export function getUser(user) {
+  return new Promise((resolve, reject) => {
+      axios.get(import.meta.env.VITE_USER_URL)
+    .then((response) => {
+        const data = response.data;
+        if (!data.success) {
+          console.error("No se pudo realizar correctamente la petición getUsers():", data);
+          reject(data); 
+        } else if (data.length === 0) {
+          console.info("🛈 No se encontraron elementos para getUsers():");
+          resolve([]); 
+        } else  {
+          console.log("getUsers -> USUARIOS", data.data);
+          resolve(JSON.parse(JSON.stringify(data.data))); // Resuelve la promesa y hace una copia profunda
+        }
+      })
+      .catch((error) => {
+        console.error("Error en getUsers():", error);
+        reject(error); // Rechaza la promesa en caso de error
+      });
+  });
+}
+
 
 export function updateEvent() {
   return new Promise((resolve, reject) => {

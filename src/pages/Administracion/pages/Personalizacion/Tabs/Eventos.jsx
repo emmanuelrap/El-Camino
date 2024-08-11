@@ -45,7 +45,7 @@ const Eventos = () => {
 						hidden
 						onChange={(e) => {
 							setIsLoadingApp(true);
-							handleImageUpload(e, personalizacion?.imagen1, "EVENTOS", setIsLoadingApp, setReload);
+							handleImageUpload(e, personalizacion?.imagen1, "EVENTOS", "imagen1", setIsLoadingApp, setReload);
 						}}
 					/>
 				</Button>

@@ -1,6 +1,7 @@
 import { HashRouter } from "react-router-dom";
 import AppRoutes from "./Routes";
 import Loader from "./components/atoms/Loader";
+import LoadingScreen from "./components/atoms/LoadingScreen"; // Importa el componente de pantalla de carga
 import { Box, ThemeProvider, createTheme, CssBaseline } from "@mui/material";
 import { useAppContext } from "./context/AppProvider";
 import { useEffect, useState } from "react";
@@ -8,10 +9,20 @@ import { ErrorBoundary } from "react-error-boundary";
 import ErrorPage from "./pages/ErrorPage";
 import FloatingButton from "./components/atoms/FloatingButtons"; // Importa tu componente de botón flotante
 import "./assets/fonts/fonts.css";
+import FirstLoader from "./components/atoms/FirstLoader";
+import FirstLoaderTabs from "./components/atoms/FirstLoaderTabs";
 
 function App() {
-	const { isLoadingApp, appSettings, windowWidth, showFloatingButtons } = useAppContext();
+	const { isLoadingApp, appSettings, windowWidth, showFloatingButtons, isInDesktop, isFirstLoadingApp, setIsFirstLoadingApp, isFirstLoadingTabsApp, handleLoadPage } = useAppContext();
 	const [isFullscreen, setIsFullscreen] = useState(false);
+
+	useEffect(() => {
+		const timer = setTimeout(() => {
+			setIsFirstLoadingApp(false);
+		}, 3500);
+
+		return () => clearTimeout(timer);
+	}, []);
 
 	const enterFullscreen = () => {
 		const elem = document.documentElement;
@@ -63,26 +74,48 @@ function App() {
 		typography: {
 			fontFamily: "Century Gothic",
 			h1: {
-				fontFamily: "Questrial",
+				fontFamily: "Century Gothic",
+				color: "#444",
 			},
 			h2: {
-				fontFamily: "Questrial",
+				fontFamily: "Century Gothic",
+				color: "#444",
+			},
+			h3: {
+				fontFamily: "Century Gothic",
+				color: "#444",
+			},
+			h4: {
+				fontFamily: "Century Gothic",
+				color: "#444",
+			},
+			h5: {
+				fontFamily: "Century Gothic",
+				color: "#444",
+			},
+			h6: {
+				fontFamily: "Century Gothic",
+				color: "#444",
+				fontSize: "1rem",
 			},
 			body1: {
-				fontFamily: "Questrial",
+				fontFamily: "Century Gothic",
+				color: "#777",
 			},
 			body2: {
-				fontFamily: "Questrial",
+				fontFamily: "Century Gothic",
+				color: "#aaa",
+				fontSize: "0.9rem",
 			},
 			button: {
-				fontFamily: "Questrial",
-				fontWeight: 400,
+				fontFamily: "Century Gothic",
+				letterSpacing: 0.5,
 				textTransform: "uppercase",
 			},
 		},
 		palette: {
 			primary: {
-				main: "#002e82",
+				main: "#E2b753",
 			},
 			secondary: {
 				main: "#e0c070",
@@ -108,6 +141,7 @@ function App() {
 		// Abre una nueva ventana o pestaña para iniciar la conversación de WhatsApp
 		window.open(whatsappLink, "_blank");
 	};
+
 	return (
 		<ThemeProvider theme={main_theme}>
 			<CssBaseline />
@@ -118,15 +152,24 @@ function App() {
 					backgroundPosition: "center",
 					transition: "background-color 0.5s ease",
 					overflowX: "hidden",
+					position: "relative", // Para asegurar que el LoadingScreen esté sobre todo el contenido
 				}}
 			>
 				<HashRouter>
 					<ErrorBoundary fallback={<ErrorPage />}>
-						<AppRoutes windowWidth={windowWidth} isFullscreen={isFullscreen} exitFullscreen={exitFullscreen} enterFullscreen={enterFullscreen} />
+						<AppRoutes windowWidth={windowWidth} isFullscreen={isFullscreen} exitFullscreen={exitFullscreen} enterFullscreen={enterFullscreen} isInDesktop={isInDesktop} />
 					</ErrorBoundary>
 				</HashRouter>
+				{/* LOADERS */}
 				<Loader showBackdrop={isLoadingApp} />
-				{showFloatingButtons && <FloatingButton isFullscreen={isFullscreen} exitFullscreen={exitFullscreen} enterFullscreen={enterFullscreen} handleClickFloatingButton={handleClickFloatingButton} />}
+				<FirstLoader showBackdrop={isFirstLoadingApp} />
+				<FirstLoaderTabs showBackdrop={isFirstLoadingTabsApp} />
+
+				<>
+					{showFloatingButtons && (
+						<FloatingButton isFullscreen={isFullscreen} exitFullscreen={exitFullscreen} enterFullscreen={enterFullscreen} handleClickFloatingButton={handleClickFloatingButton} />
+					)}
+				</>
 			</Box>
 		</ThemeProvider>
 	);

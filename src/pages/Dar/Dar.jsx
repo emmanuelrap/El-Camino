@@ -1,45 +1,34 @@
-import { Avatar, Box, Paper, Stack, Typography } from "@mui/material";
+import { Avatar, Box, Button, Divider, Grid, InputAdornment, Paper, Stack, TextField, Typography } from "@mui/material";
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { Typewriter } from "react-simple-typewriter";
+import usePersonalization from "../../hooks/usePersonalization";
+import { useAppContext } from "../../context/AppProvider";
+import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
+import LockIcon from "@mui/icons-material/Lock";
+import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 
 const Dar = () => {
+	const { handleLoadPage } = useAppContext();
+	const { personalizacion, setReload } = usePersonalization("DAR");
+
 	const [ref1, inView1] = useInView({
 		triggerOnce: false,
 		threshold: 0.2,
 	});
-	const [ref2, inView2] = useInView({
-		triggerOnce: false,
-		threshold: 0.2,
-	});
-	const [ref3, inView3] = useInView({
-		triggerOnce: false,
-		threshold: 0.2,
-	});
+
 	const textVariants1 = {
 		hidden: { opacity: 0, y: 10 },
 		visible: { opacity: 1, y: 0, transition: { duration: 1 } },
 	};
 
-	const textVariants2 = {
-		hidden: { opacity: 0, y: 40 },
-		visible: { opacity: 1, y: 0, transition: { duration: 2 } },
-	};
-
-	const textVariants3 = {
-		hidden: { opacity: 0, y: 40 },
-		visible: { opacity: 1, y: 0, transition: { duration: 3 } },
-	};
-
-	const imageVariantsEntradaDerecha = {
-		hidden: { opacity: 0, x: 100 },
-		visible: { opacity: 1, x: 0, transition: { duration: 1 } },
-	};
-
 	useEffect(() => {
-		return () => {};
+		handleLoadPage();
 	}, []);
+
+	// Obtener la fecha actual
+	const now = new Date();
 
 	return (
 		<Box
@@ -54,7 +43,7 @@ const Dar = () => {
 				sx={{
 					position: "relative",
 					alignItems: "center",
-					height: "110vh",
+					height: "100vh",
 					px: { xs: 2, md: 5 },
 					overflow: "hidden",
 					"&::before": {
@@ -64,7 +53,7 @@ const Dar = () => {
 						left: 0,
 						width: "100%",
 						height: "100%",
-						backgroundImage: "url('https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fdar%2Fdar.jpg?alt=media&token=1b9f65af-f6fe-41cd-b163-4005d80d27f1')",
+						backgroundImage: `url(${personalizacion?.imagen1})`,
 						backgroundSize: "cover",
 						backgroundPosition: "center",
 						backgroundRepeat: "no-repeat",
@@ -85,37 +74,101 @@ const Dar = () => {
 						zIndex: 1,
 					}}
 				></Box>
-				<Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ alignItems: "center", height: "100%", width: "100%", position: "relative", zIndex: 2, mt: -10 }}>
+				<Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ alignItems: "center", height: "100%", width: "100%", position: "relative", zIndex: 2, mt: 0 }}>
 					<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants1}>
-						<Typography variant='h1' sx={{ fontWeight: "bold", mb: -2, color: "#FFF " }}>
+						<Typography variant='h1' sx={{ fontWeight: "bold", mb: -2, color: "#FFF ", mt: "-30vh" }}>
 							#
-							<Typewriter words={["DAR"]} loop={Infinity} cursor cursorStyle='_' typeSpeed={400} deleteSpeed={200} delaySpeed={3000} />
+							<Typewriter words={[personalizacion?.texto1]} loop={Infinity} cursor cursorStyle='_' typeSpeed={400} deleteSpeed={200} delaySpeed={3000} />
 						</Typography>
 						<Typography variant='h6' sx={{ fontSize: 22, textAlign: "justify", borderColor: "#1976d2", color: "#bbb", mt: 1 }}>
-							Tu generosidad no se detiene.
-						</Typography>
+							{personalizacion?.texto2}
+						</Typography>{" "}
 					</motion.div>
-
-					{/* <motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={textVariants2}>
-							<Typography variant='h6' sx={{ fontSize: 20, textAlign: "left", borderLeft: 5, pl: 1, mr: 2, borderColor: "#81b0e0", color: "#ddd" }}>
-								Agradecemos profundamente que formes parte de nuestra comunidad. Gracias a tus generosos diezmos y ofrendas, muchas personas han encontrado a Jesús.
-							</Typography>
-						</motion.div>
-
-						<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={textVariants3}>
-							<Box sx={{ mt: 5, border: 2, p: 8, textAlign: "center", color: "white", fontWeight: "bold" }}>
-								<Typography variant='h6'>DATOS BANCARIOS</Typography>
-							</Box>
-						</motion.div> */}
 				</Stack>
 			</Box>
+			<Grid container sx={{ textAlign: "center", background: "#fafaf6 ", pb: 5 }}>
+				<Grid xs={6} sx={{ mx: "auto", mt: 5, pl: 8 }}>
+					<Paper elevation={0} sx={{ p: 3 }}>
+						<Paper sx={{ p: 3 }}>
+							<Box>
+								<Typography variant='h5'>Tus donaciones nos ayudan a seguir </Typography>
+							</Box>
+							<Divider sx={{ my: 3 }} />
+							<Stack direction={"column"}>
+								<Typography>Selecciona primero el monto de tu ofrenda o diezmo, en la siguiente sección podrás elegir en qué deseas que se utilice y la forma de dar online.</Typography>
+								<TextField
+									label='Cantidad a donar'
+									id='outlined-start-adornment'
+									fullWidth
+									sx={{ my: 5 }}
+									InputProps={{
+										startAdornment: <InputAdornment position='start'>MXM &nbsp;&nbsp;&nbsp;$</InputAdornment>,
+									}}
+								/>
+								<Grid container>
+									<Grid xs={4} sx={{ p: 0.5 }}>
+										<Button fullWidth variant='contained' sx={{ py: 1, fontSize: "1.2rem", background: "#E2b753" }}>
+											<AttachMoneyIcon sx={{ fontSize: "1.2rem" }} />
+											<strong>50</strong>
+										</Button>
+									</Grid>
+									<Grid xs={4} sx={{ p: 0.5 }}>
+										<Button fullWidth variant='contained' sx={{ py: 1, fontSize: "1.2rem", background: "#E2b753" }}>
+											<AttachMoneyIcon sx={{ fontSize: "1.2rem" }} />
+											<strong>200</strong>
+										</Button>
+									</Grid>
+									<Grid xs={4} sx={{ p: 0.5 }}>
+										<Button fullWidth variant='contained' sx={{ py: 1, fontSize: "1.2rem", background: "#E2b753" }}>
+											<AttachMoneyIcon sx={{ fontSize: "1.2rem" }} />
+											<strong>500</strong>
+										</Button>
+									</Grid>
+									<Grid xs={4} sx={{ p: 0.5 }}>
+										<Button fullWidth variant='contained' sx={{ py: 1, fontSize: "1.2rem", background: "#E2b753" }}>
+											<AttachMoneyIcon sx={{ fontSize: "1.2rem" }} />
+											<strong>1000</strong>
+										</Button>
+									</Grid>
+									<Grid xs={4} sx={{ p: 0.5 }}>
+										<Button fullWidth variant='contained' sx={{ py: 1, fontSize: "1.2rem", background: "#E2b753" }}>
+											<AttachMoneyIcon sx={{ fontSize: "1.2rem" }} />
+											<strong>2500</strong>
+										</Button>
+									</Grid>
+									<Grid xs={4} sx={{ p: 0.5 }}>
+										<Button fullWidth variant='contained' color='primary' sx={{ py: 1.5, background: "#E2b753" }}>
+											<strong>Otra cantidad</strong>
+										</Button>
+									</Grid>
+								</Grid>
+
+								<Button variant='contained' sx={{ py: 2, my: 5, width: "70%", mx: "auto" }}>
+									Continuar <ArrowForwardIosIcon sx={{ fontSize: "1rem", ml: 1 }} />
+								</Button>
+
+								<Divider />
+								<Typography variant='body2' sx={{ mx: "auto", mt: 2 }}>
+									<LockIcon sx={{ fontSize: "1rem", mb: -0.3, mr: 0.5 }} />
+									Donación segura
+								</Typography>
+							</Stack>
+						</Paper>
+					</Paper>
+				</Grid>
+				<Grid xs={6} sx={{ pt: 5, px: 5 }}>
+					<Avatar src='https://lacorriente.com/wp-content/uploads/2021/11/misioneros.jpg' sx={{ borderRadius: 5, width: 400, height: 300, mx: "auto" }} />
+					<Avatar src='https://soledaddurazo.com/storage/2022/01/istock-1126440349.jpg' sx={{ borderRadius: 5, width: 300, height: 300, mt: -12 }} />
+					<Avatar src='https://omp.es/wp-content/uploads/2022/09/misioneros01-1024x480.jpg' sx={{ borderRadius: 5, width: 300, height: 200, mx: "auto", mt: -12 }} />
+				</Grid>
+			</Grid>
 			{/* GRACIAS x TU generosidad */}
 			<Stack direction={"row"} sx={{ color: "white", alignItems: "center", justifyContent: "center", height: "80vh", backgroundColor: "#fff" }}>
 				<Typography variant='h2' sx={{ maxWidth: 500, textAlign: "center", color: "#888" }}>
 					<strong>
-						<span style={{ color: "#555" }}>Gracias</span>
+						<span style={{ color: "#555" }}> {personalizacion?.texto3}</span>
 					</strong>{" "}
-					por tu generosidad
+					{personalizacion?.texto4}
 				</Typography>
 				<Avatar src='/images/gracias/gracias-mano.png' sx={{ width: 200, height: "AUTO", borderRadius: 0, ml: 5 }} />
 			</Stack>

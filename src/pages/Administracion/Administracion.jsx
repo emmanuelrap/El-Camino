@@ -3,15 +3,13 @@ import { Drawer, List, ListItem, ListItemText, Box, Typography, AppBar, Toolbar,
 import MenuIcon from "@mui/icons-material/Menu";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import PeopleIcon from "@mui/icons-material/People";
-import SettingsIcon from "@mui/icons-material/Settings";
-import { useAppContext } from "../../context/AppProvider";
 import PaidIcon from "@mui/icons-material/Paid";
-import { PlaylistAddCircleOutlined } from "@mui/icons-material";
+import { useAppContext } from "../../context/AppProvider";
 import Eventos from "./pages/Eventos/Eventos";
 import Compras from "./pages/Compras/Compras";
 import { useNavigate } from "react-router-dom";
 import HomeIcon from "@mui/icons-material/Home";
-import LoginModal from "./LoginModal"; // Importa el componente LoginModal
+import LoginModal from "./LoginModal";
 import { scrollToTop } from "../../utils/screen";
 import FilterIcon from "@mui/icons-material/Filter";
 import Personalizacion from "./pages/Personalizacion/Personalizacion";
@@ -20,10 +18,10 @@ import Usuarios from "./pages/Usuarios/Usuarios";
 const drawerWidth = 200;
 
 const AdminPanel = ({ setShowFooter }) => {
-	const { windowWidth, showFloatingButtons, setShowFloatingButtons } = useAppContext();
+	const { windowWidth, showFloatingButtons, setShowFloatingButtons, setIsLoadingApp } = useAppContext();
 	const navigate = useNavigate();
 	const [selectedTab, setSelectedTab] = useState("eventos");
-	const [isAuthenticated, setIsAuthenticated] = useState(true); // Estado para controlar la autenticación
+	const [isAuthenticated, setIsAuthenticated] = useState(false);
 
 	const menuItems = [
 		{ text: "Eventos", key: "eventos", icon: <DashboardIcon /> },
@@ -48,6 +46,40 @@ const AdminPanel = ({ setShowFooter }) => {
 	};
 
 	useEffect(() => {
+		const token = localStorage.getItem("token");
+		if (token) {
+			try {
+				const base64Url = token.split(".")[1];
+				const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+				const jsonPayload = decodeURIComponent(
+					window
+						.atob(base64)
+						.split("")
+						.map(function (c) {
+							return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+						})
+						.join("")
+				);
+				const payload = JSON.parse(jsonPayload);
+				const currentTime = Math.floor(Date.now() / 1000); // Tiempo actual en segundos
+
+				if (payload.exp < currentTime) {
+					console.log("Token ha expirado");
+					setIsAuthenticated(false);
+				} else {
+					console.log("Token válido", payload);
+					setIsAuthenticated(true);
+				}
+			} catch (error) {
+				console.error("Error decoding token:", error);
+				setIsAuthenticated(false);
+			}
+		} else {
+			setIsAuthenticated(false);
+		}
+	}, []);
+
+	useEffect(() => {
 		setShowFooter(false);
 		setShowFloatingButtons(false);
 		scrollToTop();
@@ -60,10 +92,11 @@ const AdminPanel = ({ setShowFooter }) => {
 
 	const handleLoginSuccess = () => {
 		setIsAuthenticated(true);
+		setIsLoadingApp(false);
 	};
 
 	if (!isAuthenticated) {
-		return <LoginModal open={!isAuthenticated} onLoginSuccess={handleLoginSuccess} />;
+		return <LoginModal open={!isAuthenticated} setIsLoadingApp={setIsLoadingApp} onLoginSuccess={handleLoginSuccess} />;
 	}
 
 	return (

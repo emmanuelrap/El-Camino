@@ -166,7 +166,8 @@ const Ticket = () => {
 							</div>
 							<br />
 							<div style={{ textAlign: "center" }}>
-								<img src='images/qr.png' alt='Código QR' style={{ width: "100px", height: "100px", marginTop: "8px" }} />
+								{/* <img src='images/qr.png' alt='Código QR' style={{ width: "100px", height: "100px", marginTop: "8px" }} /> */}
+								<img src={compra?.event.image.url} alt='Código QR' style={{ width: "auto", height: "100px", marginBottom: "4px", marginTop: "8px", borderRadius: "8px" }} />
 								<Typography sx={{ mt: -1 }}>{customer.idTicket}</Typography>
 							</div>
 

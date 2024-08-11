@@ -25,20 +25,23 @@ const PAGES_CLIENTE = [
 	{ title: "Inicio", url: "/" },
 	{ title: "Eventos", url: "/eventos" },
 	{
-		title: "INVOLÚCRATE",
+		title: "Sé parte",
 		subpages: [
-			{ title: "Niños", url: "/involucrate/ninos" },
+			{ title: "Formación", url: "/se-parte/formacion" },
+			{ title: "Niños", url: "/se-parte/ninos" },
 
-			{ title: "Jóvenes ", url: "/involucrate/jovenes" },
-			{ title: "Grupos en casa", url: "/involucrate/grupos-casa" },
-			{ title: "Matrimonios", url: "/involucrate/matrimonios" },
-			{ title: "Mujeres", url: "/involucrate/mujeres" },
+			{ title: "Jóvenes ", url: "/se-parte/jovenes" },
+			{ title: "Grupos en casa", url: "/se-parte/grupos-casa" },
+
+			{ title: "Mujeres", url: "/se-parte/mujeres" },
+			{ title: "Hombres", url: "/se-parte/hombres" },
+			{ title: "Matrimonios", url: "/se-parte/matrimonios" },
 		],
 	},
 	{ title: "Mensajes", url: "/mensajes" },
 	{ title: "Dar", url: "/dar" },
 	{ title: "Nosotros", url: "/nosotros" },
-	{ title: "Contacto", url: "/contacto" },
+	{ title: "Ayuda", url: "/contacto" },
 ];
 
 function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
@@ -98,7 +101,7 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 	};
 
 	const handleOpenMinisteriosMenu = (event) => {
-		setOpenMinisterios(true);
+		setOpenMinisterios((prev) => !prev);
 	};
 
 	const handleCloseMinisteriosMenu = () => {
@@ -109,7 +112,7 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 		<AppBar
 			position='fixed'
 			sx={{
-				boxShadow: "none", // Sombra sutil cuando no está en la parte superior
+				boxShadow: "none",
 				backgroundColor: "rgba(255, 255, 255, 0)",
 				transform: scrollY === 0 ? "translateY(0)" : "translateY(-100%)",
 				transition: "transform 0.5s ease-in-out",
@@ -117,11 +120,8 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 		>
 			<Container sx={{ position: "relative" }}>
 				<Toolbar disableGutters sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
-					<Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" }, alignItems: "flex-start" }}>
-						<IconButton size='large' aria-label='account of current user' aria-controls='menu-appbar' aria-haspopup='true' onClick={handleOpenNavMenu} color='inherit' sx={{ ml: -2 }}>
-							<MenuIcon sx={{ color: "white", width: 30, height: 30 }} />
-						</IconButton>
-
+					<Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" }, position: "relative" }}>
+						{/* Avatar alineado a la izquierda */}
 						{windowWidth <= 768 && (
 							<Avatar
 								src={"/icons/logologo.png"}
@@ -129,41 +129,66 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 								style={{ cursor: "pointer" }}
 								sx={{
 									width: 60,
-									height: 60,
+									height: 30,
 									position: "absolute",
-									top: 0,
-									left: 0,
+									top: 10,
+									left: 10,
 									borderRadius: 0,
 									zIndex: 2,
 								}}
 							/>
 						)}
-
-						{/* <Menu
-							id='menu-appbar'
-							anchorEl={anchorElNav}
-							anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
-							keepMounted
-							transformOrigin={{ vertical: "top", horizontal: "left" }}
-							open={Boolean(anchorElNav)}
-							onClose={handleCloseNavMenu}
-							sx={{ display: { xs: "block", md: "none" } }}
+						{/* <Typography sx={{ ml: 3, mt: 1, fontSize: "1.2rem" }}>
+									<strong> EL CAMINO</strong>
+								</Typography> */}
+						{/* Menú alineado a la derecha */}
+						<IconButton
+							size='large'
+							aria-label='menu'
+							aria-controls='menu-appbar'
+							aria-haspopup='true'
+							onClick={handleOpenNavMenu}
+							color='inherit'
+							sx={{
+								position: "absolute",
+								top: 10,
+								right: 10,
+								zIndex: 1,
+							}}
 						>
-							{pages.map((page) => (
-								<MenuItem key={page.title} onClick={() => handleClickPage(page.url)}>
-									<Typography
-										textAlign='center'
-										sx={{
-											cursor: "pointer",
-											transition: "transform 0.2s ease-in-out",
-											"&:hover": { transform: "scale(1.1)" },
-										}}
-									>
-										{page.title}
-									</Typography>
-								</MenuItem>
-							))}
-						</Menu> */}
+							<MenuIcon sx={{ color: "white", width: 30, height: 30 }} />
+						</IconButton>
+						<Menu id='menu-appbar' anchorEl={anchorElNav} open={Boolean(anchorElNav)} onClose={handleCloseNavMenu} sx={{ mt: "0px" }}>
+							{PAGES_CLIENTE.map((page) =>
+								page.subpages ? (
+									<Box key={page.title} sx={{ position: "relative" }}>
+										<MenuItem onClick={handleOpenMinisteriosMenu}>
+											<Typography textAlign='center' sx={{ color: "#fff" }}>
+												{page.title}
+											</Typography>
+											<ArrowDropDownIcon sx={{ ml: 0.5 }} />
+										</MenuItem>
+										{openMinisterios && (
+											<Box sx={{ background: "rgba(0, 0, 0, 0.15)" }}>
+												{page.subpages.map((subpage) => (
+													<MenuItem sx={{ my: -0.5 }} key={subpage.title} onClick={() => handleClickPage(subpage.url)}>
+														<Typography sx={{ ml: 2, color: "#fff" }} textAlign='center'>
+															{subpage.title}
+														</Typography>
+													</MenuItem>
+												))}
+											</Box>
+										)}
+									</Box>
+								) : (
+									<MenuItem sx={{ my: -0.5 }} key={page.title} onClick={() => handleClickPage(page.url)}>
+										<Typography textAlign='center' sx={{ color: "#fff" }}>
+											{page.title}
+										</Typography>
+									</MenuItem>
+								)
+							)}
+						</Menu>
 					</Box>
 
 					<Box
@@ -212,8 +237,10 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 										>
 											<Typography
 												sx={{
-													fontSize: "1rem",
+													fontSize: "1.1rem",
 													textTransform: "uppercase",
+													color: "#fff",
+													//fontWeight: "bold",
 												}}
 											>
 												{page.title}
@@ -233,17 +260,17 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 														button
 														key={subpage.title}
 														sx={{
-															ml: 0.9,
-															color: "white",
+															mx: 1,
+
 															display: "flex",
 															alignItems: "center",
 															transition: "transform 0.2s ease-in-out",
-															width: 150,
+															width: 125,
 															borderRadius: 1,
 															"&:hover": { background: "rgba(226, 183, 83, 0.9)" },
 														}}
 													>
-														<ListItemText primary={subpage.title} />
+														<Typography sx={{ color: "#fff", py: 0.2 }}>{subpage.title}</Typography>
 													</ListItem>
 												))}
 											</List>
@@ -265,8 +292,10 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 									>
 										<Typography
 											sx={{
-												fontSize: "1rem",
+												fontSize: "1.1rem",
 												textTransform: "uppercase",
+												color: "#fff",
+												//fontWeight: "bold",
 											}}
 										>
 											{page.title}

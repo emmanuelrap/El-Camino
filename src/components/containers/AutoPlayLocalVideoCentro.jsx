@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import IconButton from "@mui/material/IconButton";
 import VolumeOffIcon from "@mui/icons-material/VolumeOff";
 import VolumeUpIcon from "@mui/icons-material/VolumeUp";
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 
 const AutoPlayLocalVideoCenter = ({ videoSrc }) => {
 	const [isMuted, setIsMuted] = useState(true);
@@ -12,17 +12,24 @@ const AutoPlayLocalVideoCenter = ({ videoSrc }) => {
 	};
 
 	return (
-		<div className='video-container' style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }}>
+		<Box
+			className='video-container'
+			sx={{
+				position: "relative",
+				width: "100%",
+				height: "100%",
+				overflow: "hidden",
+			}}
+		>
 			<video
 				style={{
 					position: "absolute",
-					top: "50%",
-					left: "50%",
-					transform: "translate(-50%, -50%)",
-					minWidth: "100%",
-					minHeight: "100%",
-					width: "auto",
-					height: "auto",
+					top: 0,
+					left: 0,
+					width: "100%",
+					height: "100%",
+					objectFit: "cover", // Escalar el video para cubrir el contenedor sin deformación
+					objectPosition: "center", // Centrar el video dentro del contenedor
 				}}
 				autoPlay
 				muted={isMuted}
@@ -46,7 +53,7 @@ const AutoPlayLocalVideoCenter = ({ videoSrc }) => {
 			>
 				{isMuted ? <VolumeOffIcon /> : <VolumeUpIcon />}
 			</IconButton>
-		</div>
+		</Box>
 	);
 };
 

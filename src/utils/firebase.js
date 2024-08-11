@@ -5,8 +5,8 @@ import { toast } from "react-toastify";
 import { v4 as genID } from "uuid";
 import { toSentenceCase } from "./strings";
 
-export const handleImageUpload = async (e, urlImage,idDocumento, setIsLoadingApp, setReload) => {
-     console.log("handleImageUpload()")
+export const handleImageUpload = async (e, urlImage,idDocumento,propertyToUpdate, setIsLoadingApp, setReload) => {
+     console.log("[ejecución] handleImageUpload()",urlImage,idDocumento,propertyToUpdate)
   try {
     // Eliminar imagen si se va a reemplazar...
     const pathImg = extractPathFromFirebaseUrl(urlImage);
@@ -19,7 +19,7 @@ export const handleImageUpload = async (e, urlImage,idDocumento, setIsLoadingApp
     // Subir imagen...
     const archivo = e.target.files[0];
     setIsLoadingApp(false);
-    await handleSubirImagen(archivo, urlImage,idDocumento, setIsLoadingApp, setReload);
+    await handleSubirImagen(archivo, urlImage,idDocumento,propertyToUpdate, setIsLoadingApp, setReload);
   } catch (generalError) {
     toast.error("Ha ocurrido un error durante el proceso de carga de imagen.");
     setIsLoadingApp(false);
@@ -27,7 +27,7 @@ export const handleImageUpload = async (e, urlImage,idDocumento, setIsLoadingApp
   }
 };
 
-export const handleSubirImagen = async (file, urlImage,idDocumento, setIsLoadingApp, setReload) => {
+export const handleSubirImagen = async (file, urlImage,idDocumento,propertyToUpdate, setIsLoadingApp, setReload) => {
     console.log("handleImageUpload()")
   try {
     const dataImgUp = await uploadImageFirestore(file,idDocumento);
@@ -36,11 +36,12 @@ export const handleSubirImagen = async (file, urlImage,idDocumento, setIsLoading
     await axios.patch(import.meta.env.VITE_PERSONALIZATIONS_URL + "-update-image", {
       url: urlImage, // URL a buscar en el documento
       newData: newUrl, // Nueva url para reemplazar
-      idDocumento:idDocumento
+      idDocumento:idDocumento,
+      propertyToUpdate:propertyToUpdate
     });
-    toast.success("Imagen Actualizada.");
+    toast.success("Archivo Actualizado.");
   } catch (error) {
-    toast.error("Error al subir imagen.");
+    toast.error("Error al subir Archivo.");
     console.error(error);
   } finally {
     setIsLoadingApp(false); // Oculta el indicador de carga
@@ -77,14 +78,12 @@ export const deleteImageFirestore = async (path) => {
 
     // Eliminar imagen de Firestore
     await deleteObject(refArchivo);
-    toast.info("Imagen Anterior Eliminada.");
+    toast.info("Archivo Anterior Eliminado.");
   } catch (error) {
     console.error("Error en: deleteImageFirestore()", error);
-    toast.error("Imagen Anterior NO Eliminada.");
+    toast.error("Archivo Anterior NO Eliminado.");
   }
 };
-
-
 
 
 
@@ -102,5 +101,85 @@ export const extractPathFromFirebaseUrl = (url) => {
     return null;
   } catch (e) {
     return null;
+  }
+};
+
+// Función para subir y manejar videos
+export const handleVideoUpload = async (e, urlVideo, idDocumento,propertyToUpdate, setIsLoadingApp, setReload) => {
+  console.log("handleVideoUpload()")
+  try {
+        const pathVid= extractPathFromFirebaseUrl(urlVideo);
+    if (pathVid) {
+      // se pudo obtener el path
+      console.log("se pudo obtener el path")
+      await deleteImageFirestore(pathVid);
+    }
+    // Subir video...
+    const archivo = e.target.files[0];
+    setIsLoadingApp(false);
+    await handleSubirVideo(archivo, urlVideo, idDocumento,propertyToUpdate, setIsLoadingApp, setReload);
+    
+  } catch (generalError) {
+    toast.error("Ha ocurrido un error durante el proceso de carga de video.");
+    setIsLoadingApp(false);
+    console.error("Error general en handleVideoUpload:", generalError);
+  }
+};
+
+export const handleSubirVideo = async (file, urlVideo, idDocumento,propertyToUpdate, setIsLoadingApp, setReload) => {
+  console.log("handleSubirVideo()")
+  try {
+    const dataVideoUp = await uploadVideoFirestore(file, idDocumento);
+    const newUrl = dataVideoUp.url;
+
+    await axios.patch(import.meta.env.VITE_PERSONALIZATIONS_URL + "-update-image", {
+      url: urlVideo, // URL a buscar en el documento
+      newData: newUrl, // Nueva url para reemplazar
+      idDocumento: idDocumento,
+      propertyToUpdate:propertyToUpdate
+    });
+    toast.success("Video Actualizado.");
+  } catch (error) {
+    toast.error("Error al subir video.");
+    console.error(error);
+  } finally {
+    setIsLoadingApp(false); // Oculta el indicador de carga
+    setReload((prev) => !prev);
+  }
+};
+
+export const uploadVideoFirestore = async (file, idDocumento) => {
+  try {
+    const folder = await toSentenceCase(idDocumento);
+    const id = genID();
+    const extension = file.name.split(".").pop();
+    const pathVideo = `Personalizacion/${folder}/${id}.${extension}`;
+    const refArchivo = ref(getStorage(), pathVideo);
+
+    // Subir video a Firestore
+    await uploadBytes(refArchivo, file);
+    const urlVideo = await getDownloadURL(refArchivo);
+    console.log("urlVideo", urlVideo);
+    return {
+      url: urlVideo,
+      id: id,
+      path: pathVideo,
+    };
+  } catch (error) {
+    console.error("Error en: uploadVideoFirestore()", error);
+    throw new Error("Error al subir el video a Firebase Storage");
+  }
+};
+
+export const deleteVideoFirestore = async (path) => {
+  try {
+    const refArchivo = ref(getStorage(), path);
+
+    // Eliminar imagen de Firestore
+    await deleteObject(refArchivo);
+    toast.info("Archivo Anterior Eliminado.");
+  } catch (error) {
+    console.error("Error en: deleteImageFirestore()", error);
+    toast.error("Archivo Anterior NO Eliminado.");
   }
 };

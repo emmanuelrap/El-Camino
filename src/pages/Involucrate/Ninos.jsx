@@ -5,8 +5,10 @@ import { useInView } from "react-intersection-observer";
 import ContenedorVideo from "../../components/containers/ContenedorVideo";
 import { scrollToTop } from "../../utils/screen";
 import usePersonalization from "../../hooks/usePersonalization";
+import { useAppContext } from "../../context/AppProvider";
 
 const Ninos = () => {
+	const { handleLoadPage } = useAppContext();
 	const { personalizacion, setReload } = usePersonalization("NINOS");
 	const [isMuted, setIsMuted] = useState(true);
 	const [rotation, setRotation] = useState(0);
@@ -27,7 +29,9 @@ const Ninos = () => {
 
 		return () => clearInterval(interval); // Limpia el intervalo al desmontar el componente
 	}, []);
+
 	useEffect(() => {
+		handleLoadPage();
 		scrollToTop();
 	}, []);
 
@@ -93,8 +97,6 @@ const Ninos = () => {
 					width: "100%",
 					height: "105vh",
 					zIndex: 99,
-					// objectFit: "cover",
-					// objectPosition: "center",
 				}}
 			/>
 			<img src='/icons/ninos/kingdom_icon_23.png' style={{ width: "200px", height: "auto", position: "absolute", top: "5vh", right: "5vh" }} />
@@ -126,11 +128,11 @@ const Ninos = () => {
 				}}
 			>
 				<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={imageVariantsEntradaIzquierda}>
-					<Typography sx={{ color: "white", textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)", fontSize: "2rem", textAlign: "left", mb: -2, ml: 0.3 }}>BIENVENIDO A </Typography>
+					<Typography sx={{ color: "white", textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)", fontSize: "2rem", textAlign: "left", mb: -2, ml: 0.3 }}>{personalizacion?.texto1}</Typography>
 				</motion.div>{" "}
 				<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants2}>
 					<Typography variant='h2' sx={{ color: "white", fontWeight: "bold", textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)", fontSize: "5rem" }}>
-						KINGDOM
+						{personalizacion?.texto2}
 					</Typography>
 				</motion.div>
 			</Box>
@@ -142,15 +144,12 @@ const Ninos = () => {
 					<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={imageVariantsEntradaIzquierda}>
 						<motion.img src='/icons/ninos/kingdom_icon_23.png' height={180} width={"auto"} style={{ display: "block", marginLeft: "auto", marginRight: "auto" }} />
 						<Typography variant='h4' sx={{ fontWeight: "bold", mt: 3 }}>
-							BABY LAND
+							{personalizacion?.texto3}
 						</Typography>
 						<Typography variant='h5' sx={{ fontWeight: "bold", mb: 3, ml: 1 }}>
-							(Meses a 2 años)
+							{personalizacion?.texto4}
 						</Typography>
-						<Typography sx={{ textAlign: "left", fontSize: "1.4rem", lineHeight: 1.2 }}>
-							Contamos con área ideal para cuidado de bebés de etapa maternal hasta primera infancia, nuestras maestras son las encargadas de brindar los cuidados necesarios que necesitan los
-							pequeños, así como enseñanza de conceptos básicos acerca de Dios.
-						</Typography>
+						<Typography sx={{ textAlign: "left", fontSize: "1.4rem", lineHeight: 1.2 }}>{personalizacion?.texto5}</Typography>
 					</motion.div>
 				</Grid>
 				<Grid item xs={1}></Grid>
@@ -158,14 +157,12 @@ const Ninos = () => {
 					<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={textVariants}>
 						<motion.img src='/icons/ninos/kingdom_icon_23.png' height={180} width={"auto"} style={{ display: "block", marginLeft: "auto", marginRight: "auto" }} />
 						<Typography variant='h4' sx={{ fontWeight: "bold", mt: 3 }}>
-							FANTASY LAND
+							{personalizacion?.texto6}
 						</Typography>
 						<Typography variant='h5' sx={{ fontWeight: "bold", mb: 3, ml: 1 }}>
-							(3 a 5 años)
+							{personalizacion?.texto7}
 						</Typography>
-						<Typography sx={{ textAlign: "left", fontSize: "1.4rem", lineHeight: 1.2 }}>
-							Grupo de etapa preescolar donde los niños juegan y aprenden mientras se divierten con sus compañeros, además de descubrir quien es Dios para sus vidas y como comunicarse con él.
-						</Typography>
+						<Typography sx={{ textAlign: "left", fontSize: "1.4rem", lineHeight: 1.2 }}>{personalizacion?.texto8}</Typography>
 					</motion.div>
 				</Grid>
 				{/* ============ I C O N O S ================ */}
@@ -454,14 +451,12 @@ const Ninos = () => {
 					<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={imageVariantsEntradaIzquierda}>
 						<motion.img src='/icons/ninos/kingdom_icon_23.png' height={180} width={"auto"} style={{ display: "block", marginLeft: "auto", marginRight: "auto" }} />
 						<Typography variant='h4' sx={{ fontWeight: "bold", mt: 3 }}>
-							ADVENTURE LAND
+							{personalizacion?.texto9}
 						</Typography>
 						<Typography variant='h5' sx={{ fontWeight: "bold", mb: 3, ml: 1 }}>
-							(6 a 8 años)
+							{personalizacion?.texto10}
 						</Typography>
-						<Typography sx={{ textAlign: "left", fontSize: "1.4rem", lineHeight: 1.2 }}>
-							Grupo de etapa primaria en la cual los niños pueden relacionar las enseñanzas de Bíblicas con su entorno para que de esta forma formen convicciones acerca de quien es Dios.
-						</Typography>
+						<Typography sx={{ textAlign: "left", fontSize: "1.4rem", lineHeight: 1.2 }}>{personalizacion?.texto11}</Typography>
 					</motion.div>
 				</Grid>
 				<Grid item xs={1}></Grid>
@@ -469,14 +464,12 @@ const Ninos = () => {
 					<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={textVariants}>
 						<motion.img src='/icons/ninos/kingdom_icon_23.png' height={180} width={"auto"} style={{ display: "block", marginLeft: "auto", marginRight: "auto" }} />
 						<Typography variant='h4' sx={{ fontWeight: "bold", mt: 3 }}>
-							TOMORROW LAND
+							{personalizacion?.texto12}
 						</Typography>
 						<Typography variant='h5' sx={{ fontWeight: "bold", mb: 3, ml: 1 }}>
-							(9 a 11 años)
+							{personalizacion?.texto13}
 						</Typography>
-						<Typography sx={{ textAlign: "left", fontSize: "1.4rem", lineHeight: 1.2 }}>
-							Grupo de etapa pre-teens donde los adolescentes pueden explorar vivencias reales con Dios acerca de sus promesas.
-						</Typography>
+						<Typography sx={{ textAlign: "left", fontSize: "1.4rem", lineHeight: 1.2 }}>{personalizacion?.texto14}</Typography>
 					</motion.div>
 				</Grid>
 			</Grid>
@@ -488,12 +481,11 @@ const Ninos = () => {
 				<Grid item xs={4}>
 					<motion.div ref={ref6} initial='hidden' animate={inView6 ? "visible" : "hidden"} variants={textVariants}>
 						<Typography variant='h4' textAlign={"left"}>
-							<strong>DEVOCIONAL</strong>
+							<strong>{personalizacion?.texto15}</strong>
 						</Typography>
 						<br />
 						<Typography variant='h4' align='center' textAlign={"left"} sx={{ fontSize: "1.4rem", fontFamily: "Abyssinica SI" }}>
-							¡Hola niños! En la iglesia cristiana aprendemos muchas cosas increíbles sobre Jesús y su amor por nosotros. Es como un lugar mágico donde podemos cantar, jugar y aprender historias
-							maravillosas de la Biblia. Ven y diviértete con nosotros en la iglesia.
+							{personalizacion?.texto16}
 						</Typography>
 					</motion.div>
 				</Grid>

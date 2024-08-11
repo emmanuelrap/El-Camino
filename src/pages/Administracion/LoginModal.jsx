@@ -1,18 +1,26 @@
 import React, { useState } from "react";
 import { Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, IconButton } from "@mui/material";
 import axios from "axios";
+import login from "../../api/login";
+import { toast } from "react-toastify";
+import { useEffect } from "react";
 
-const LoginModal = ({ open, onLoginSuccess }) => {
+const LoginModal = ({ open, onLoginSuccess, setIsLoadingApp }) => {
 	const [username, setUsername] = useState("admin");
 	const [password, setPassword] = useState("1234");
 	const [error, setError] = useState("");
 
 	const handleLogin = async () => {
-		// Aquí puedes reemplazar esta lógica con una llamada a tu backend
-		if (username === "admin" && password === "1234") {
+		setError("");
+		setIsLoadingApp(true);
+		try {
+			// Aquí puedes reemplazar esta lógica con una llamada a tu backend
+			const data = await login(username, password);
+			toast.success("Inicio de sesión exitoso");
 			onLoginSuccess();
-		} else {
+		} catch (e) {
 			setError("Usuario y/o Contraseña Inválidos.");
+			setIsLoadingApp(false);
 		}
 	};
 

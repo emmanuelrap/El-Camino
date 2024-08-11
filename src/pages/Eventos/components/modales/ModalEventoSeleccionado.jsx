@@ -59,15 +59,6 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 		setFormData(newFormData);
 	};
 
-	// Función para manejar el cambio en el select de cantidad de boletos
-	const handleSelectChange = (event) => {
-		const value = event.target.value;
-
-		const newFormData = Array.from({ length: value }, () => ({ nombre: "", telefono: "", correo: "" }));
-		setFormData(newFormData);
-		setCantidadBoletos(value);
-	};
-
 	// Función para manejar la compra con tarjeta
 	const handleComprarConTarjeta = async () => {
 		const { nombre, telefono, correo } = formData[0]; // Tomar los datos del primer boleto para la compra
@@ -82,20 +73,24 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 
 		if (errors) {
 			toast.error("Debes ingresar los nombres de los Asistentes");
+			setIsLoadingApp(false);
 			return;
 		}
 
 		if (mainCostumer == "") {
 			toast.error("Debes agregar el nombre del Comprador");
+			setIsLoadingApp(false);
 			return;
 		}
 		if (telephoneMainCostumer == "") {
 			toast.error("Debes agregar un número Celular del Comprador");
+			setIsLoadingApp(false);
 			return;
 		}
 
 		if (telephoneMainCostumer.length != 10) {
 			toast.error("El número celular es a 10 dígitos");
+			setIsLoadingApp(false);
 			return;
 		}
 
@@ -125,8 +120,10 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 				const idBody = { id: compra._id };
 				const session = await postSessionStripe(idBody);
 				if (session.data.url) {
-					window.location.href = session.data.url;
+					window.open(session.data.url, "_blank");
+					setIsLoadingApp(false);
 				}
+
 				setIsLoadingApp(false);
 			} else {
 				toast.error("Hay un problema con el proceso de compra, intente más tarde");

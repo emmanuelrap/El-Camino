@@ -84,13 +84,18 @@ const Example = ({ setProductSelected }) => {
 	const handleSubirImagen = async (file) => {
 		try {
 			const dataImgUp = await uploadImageFirestore(file);
-			// barberSelected.imagenes.push(dataImgUp);
-			// const newValues = { imagenes: barberSelected.imagenes };
-			// await updateBarber(newValues, barberSelected._id);
 			setFormData({ ...formData, image: dataImgUp });
-			toast.success("Imagen Guardada.");
+			toast.success("Imagen actualizada en Firebase.");
+			//Modificar el documento con el nuevo URL
+
+			const values = {
+				image: dataImgUp,
+			};
+			await updateEvent(dataSelected._id, values);
+			toast.success("Imagen Actualizada en la Base de datos");
+			setReload(!reload);
 		} catch (error) {
-			toast.error("Error al subir imagen.");
+			toast.error("Error al actualizar Imagen.");
 			console.error(error);
 		}
 	};
@@ -237,9 +242,7 @@ const Example = ({ setProductSelected }) => {
 				const pathImg = formData.image.path;
 				try {
 					await deleteImageFirestore(pathImg);
-					toast.info("Imagen Anterior Eliminada.");
 				} catch (error) {
-					toast.error("Error al Eliminar Imagen Anterior.");
 					console.error("Error eliminando imagen anterior:", error);
 				}
 			}
@@ -249,9 +252,7 @@ const Example = ({ setProductSelected }) => {
 			if (archivo && archivo.type.startsWith("image/")) {
 				try {
 					await handleSubirImagen(archivo);
-					toast.success("Imagen subida con éxito.");
 				} catch (error) {
-					toast.error("Error al subir la imagen.");
 					console.error("Error subiendo imagen:", error);
 				}
 			} else {
@@ -664,6 +665,7 @@ const Example = ({ setProductSelected }) => {
 				</IconButton>
 				<DialogContent sx={{ backgroundColor: "#EEE", mt: 5 }}>
 					<Avatar src={eventoSel?.image.url} />
+					{/* ESTEE S EL PROBLEMA */}
 					<TablaAsistentesEvento data={comprasDelEvento} />
 				</DialogContent>
 			</Dialog>

@@ -6,6 +6,7 @@ import ModalEventoSeleccionado from "./modales/ModalEventoSeleccionado";
 import { useAppContext } from "../../../context/AppProvider";
 
 const EventList = ({ events }) => {
+	const { windowWidth, showFloatingButtons, setShowFloatingButtons, setIsLoadingApp, isInDesktop } = useAppContext();
 	const [imageModalOpen, setImageModalOpen] = React.useState(false);
 	const [selectedEvent, setSelectedEvent] = React.useState(null);
 
@@ -87,7 +88,7 @@ const EventList = ({ events }) => {
 				zIndex: 1,
 			}}
 		>
-			<ImageList variant='quilted' cols={3} rowHeight={120} sx={{ mx: 2, py: 2 }}>
+			<ImageList variant='quilted' cols={3} rowHeight={120} sx={{ mx: isInDesktop ? 2 : 1, py: isInDesktop ? 2 : 1 }}>
 				{events.map((item, index) => (
 					<ImageListItem
 						key={item._id}
@@ -97,7 +98,7 @@ const EventList = ({ events }) => {
 						onMouseLeave={handleMouseLeave}
 						onClick={() => handleImageClick(item)}
 						sx={{
-							m: 2,
+							m: isInDesktop ? 2 : 0.5,
 							position: "relative",
 							"&:hover": {
 								borderRadius: 4,

@@ -8,49 +8,17 @@ import { useAppContext } from "../../../../../context/AppProvider";
 import { toast } from "react-toastify";
 import { getPersonalizationByID, updateEvent } from "../../../../../api/gets";
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import { updatePersonalization } from "../../../../../api/updates";
 import { extractPathFromFirebaseUrl } from "../../../../../utils/firebase";
 import axios from "axios";
+import Swal from "sweetalert2";
+import DeleteIcon from "@mui/icons-material/Delete";
+import usePersonalization from "../../../../../hooks/usePersonalization";
 
 const Inicio = () => {
-	// DATA PEROSNALIZACION
-	const [personalizacion, setPersonalizacion] = useState(null);
+	// DATA PERSONALIZACION
+	const { personalizacion, setReload } = usePersonalization("INICIO");
 	const [horarios, setHorarios] = useState([]);
-	const navigate = useNavigate();
-
-	useEffect(() => {
-		const fetchData = async () => {
-			const personalizacion = await getPersonalizationByID("INICIO");
-			setPersonalizacion(personalizacion);
-			setHorarios(personalizacion.horarios);
-		};
-		fetchData();
-	}, []);
-
-	useEffect(() => {
-		console.log("personalizacion", personalizacion);
-		if (personalizacion) {
-			setTexts({
-				encabezado1: personalizacion.texto1,
-				encabezado2: personalizacion.texto2,
-				tituloFirma: personalizacion.texto3,
-				descripcionFirma: personalizacion.texto4,
-				textoFirma: personalizacion.texto5,
-			});
-
-			setImages({
-				imgEncabezado: personalizacion.imagen1,
-				img1: personalizacion.imagen2,
-				img2: personalizacion.imagen3,
-				img3: personalizacion.imagen4,
-				img4: personalizacion.imagen5,
-				imgHorario: personalizacion.imagen6,
-				imgCede1: personalizacion.imagen7,
-				imgCede2: personalizacion.imagen8,
-			});
-		}
-	}, [personalizacion]);
 
 	const { setIsLoadingApp } = useAppContext();
 	const storage = getStorage(appFirebase);
@@ -72,25 +40,33 @@ const Inicio = () => {
 		imgCede2: null,
 	});
 
-	// const initialHorarios = [
-	// 	{ dia: "Domingo", descripcion: "Reunión general", hora: "11:00 a.m." },
-	// 	{ dia: "Domingo", descripcion: "Teens", hora: "11:00 a.m." },
-	// 	{ dia: "Domingo", descripcion: "Jóvenes", hora: "5:00 p.m." },
-	// ];
+	useEffect(() => {
+		console.log("personalizacion", personalizacion);
+		if (personalizacion) {
+			setHorarios(personalizacion?.horarios);
+			setTexts({
+				encabezado1: personalizacion.texto1,
+				encabezado2: personalizacion.texto2,
+				tituloFirma: personalizacion.texto3,
+				descripcionFirma: personalizacion.texto4,
+				textoFirma: personalizacion.texto5,
+			});
+
+			setImages({
+				imgEncabezado: personalizacion.imagen1,
+				img1: personalizacion.imagen2,
+				img2: personalizacion.imagen3,
+				img3: personalizacion.imagen4,
+				img4: personalizacion.imagen5,
+				imgHorario: personalizacion.imagen6,
+				imgCede1: personalizacion.imagen7,
+				imgCede2: personalizacion.imagen8,
+			});
+		}
+	}, [personalizacion]);
 
 	const handleTextChange = (event, field) => {
 		setTexts({ ...texts, [field]: event.target.value });
-	};
-
-	const handleImageChange = (event, field) => {
-		const file = event.target.files[0];
-		if (file) {
-			const reader = new FileReader();
-			reader.onloadend = () => {
-				setImages({ ...images, [field]: reader.result });
-			};
-			reader.readAsDataURL(file);
-		}
 	};
 
 	const handleTextHorarioChange = (event, index, field) => {
@@ -103,9 +79,11 @@ const Inicio = () => {
 		setHorarios([...horarios, { dia: "", descripcion: "", hora: "" }]);
 	};
 
-	const handleSubmit = (event) => {
-		event.preventDefault();
-		// Aquí puedes manejar el envío del formulario, integrando los datos
+	const handleSubmit = async (event) => {
+		event.preventDefault(); // Prevent default form submission behavior
+		setIsLoadingApp(true); // Set loading state to true
+
+		// Data to be sent
 		const data = {
 			texto1: texts.encabezado1,
 			texto2: texts.encabezado2,
@@ -122,30 +100,43 @@ const Inicio = () => {
 			imagen7: images.imgCede1,
 			imagen8: images.imgCede2,
 		};
+
 		console.log("Datos a enviar:", data);
-		updatePersonalization("INICIO", data);
+
+		try {
+			await updatePersonalization("INICIO", data); // Wait for the updatePersonalization function to complete
+			Swal.fire({
+				icon: "success",
+				title: "¡Éxito!",
+				text: "Se guardaron sus cambios Correctamente",
+				confirmButtonText: "Aceptar",
+			});
+		} catch (error) {
+			toast.error("No se pudo actualizar los datos, intente de nuevo");
+			console.error("Error al actualizar la personalización:", error);
+		} finally {
+			setIsLoadingApp(false); // Set loading state to false
+		}
 	};
 
-	// ---- FIREBASE ----- //
+	// --------------  F I R E B A S E  ------------------- //
 
 	const handleImageUpload = async (e, urlImage) => {
-		console.log("urlImage", urlImage);
 		try {
 			// Eliminar imagen si se va a reemplazar...
-			// if (formData.image) {
 			const pathImg = extractPathFromFirebaseUrl(urlImage);
 			if (pathImg) {
 				// se pudo obtener el path
-
 				await deleteImageFirestore(pathImg);
 			}
 
 			// Subir imagen...
 			const archivo = e.target.files[0];
-
+			setIsLoadingApp(false);
 			await handleSubirImagen(archivo, urlImage);
 		} catch (generalError) {
 			toast.error("Ha ocurrido un error durante el proceso de carga de imagen.");
+			setIsLoadingApp(false);
 			console.error("Error general en handleImageUpload:", generalError);
 		}
 	};
@@ -154,23 +145,19 @@ const Inicio = () => {
 		try {
 			const dataImgUp = await uploadImageFirestore(file);
 			const newUrl = dataImgUp.url;
-			// barberSelected.imagenes.push(dataImgUp);
-			// const newValues = { imagenes: barberSelected.imagenes };
-			// await updateBarber(newValues, barberSelected._id);
-			//setFormData({ ...formData, image: dataImgUp });
 
-			console.log("dataImgUp", dataImgUp);
 			const response = await axios.patch(import.meta.env.VITE_PERSONALIZATIONS_URL + "-update-image", {
 				url: urlImage, // URL a buscar en el documento
-				newData: newUrl, // Nueva data para reemplazar
+				newData: newUrl, // Nueva url para reemplazar
+				idDocumento: "INICIO",
 			});
-			console.log("response frontend:", response);
 			toast.success("Imagen Actualizada.");
 		} catch (error) {
 			toast.error("Error al subir imagen.");
 			console.error(error);
 		} finally {
 			setIsLoadingApp(false); // Oculta el indicador de carga
+			setReload((prev) => !prev);
 		}
 	};
 
@@ -208,8 +195,12 @@ const Inicio = () => {
 		} catch (error) {
 			console.error("Error en: deleteImageFirestore()", error);
 			toast.error("Imagen Anterior NO  Eliminada.");
-			throw new Error("Error al eliminar la imagen de Firebase Storage");
 		}
+	};
+	//----------------  F I N    F I R E B A S E  -------------------- //
+
+	const handleDeleteDay = (index) => {
+		setHorarios((prevHorarios) => prevHorarios.filter((_, i) => i !== index));
 	};
 
 	return (
@@ -252,7 +243,7 @@ const Inicio = () => {
 							accept='image/*'
 							hidden
 							onChange={(e) => {
-								handleImageChange(e, "imgEncabezado");
+								//handleImageChange(e, "imgEncabezado");
 								setIsLoadingApp(true);
 								handleImageUpload(e, images.imgEncabezado);
 							}}
@@ -311,7 +302,7 @@ const Inicio = () => {
 										accept='image/*'
 										hidden
 										onChange={(e) => {
-											handleImageChange(e, `img${col}`);
+											//handleImageChange(e, `img${col}`);
 											setIsLoadingApp(true);
 											handleImageUpload(e, images[`img${col}`]);
 										}}
@@ -343,20 +334,20 @@ const Inicio = () => {
 							accept='image/*'
 							hidden
 							onChange={(e) => {
-								handleImageChange(e, "imgHorario");
+								//handleImageChange(e, "imgHorario");
 								setIsLoadingApp(true);
-								handleImageUpload(e);
+								handleImageUpload(e, images.imgHorario);
 							}}
 						/>
 					</Button>
 				</Box>
 				<Box sx={{ marginBottom: 2 }}>
-					{horarios.map((e, index) => (
+					{horarios?.map((e, index) => (
 						<Grid container spacing={2} key={index}>
-							<Grid item xs={4}>
+							<Grid item xs={3}>
 								<TextField margin='dense' size='small' label='Día' variant='outlined' fullWidth value={e.dia} onChange={(event) => handleTextHorarioChange(event, index, "dia")} required />
 							</Grid>
-							<Grid item xs={4}>
+							<Grid item xs={5}>
 								<TextField
 									margin='dense'
 									size='small'
@@ -368,8 +359,13 @@ const Inicio = () => {
 									required
 								/>
 							</Grid>
-							<Grid item xs={4}>
+							<Grid item xs={3}>
 								<TextField margin='dense' size='small' label='Hora' variant='outlined' fullWidth value={e.hora} onChange={(event) => handleTextHorarioChange(event, index, "hora")} required />
+							</Grid>
+							<Grid item xs={1}>
+								<IconButton color='error' onClick={() => handleDeleteDay(index)}>
+									<DeleteIcon sx={{ mt: 0.5 }} />
+								</IconButton>
 							</Grid>
 						</Grid>
 					))}
@@ -410,7 +406,7 @@ const Inicio = () => {
 										accept='image/*'
 										hidden
 										onChange={(e) => {
-											handleImageChange(e, `imgCede${col}`);
+											//handleImageChange(e, `imgCede${col}`);
 											setIsLoadingApp(true);
 											handleImageUpload(e, images[`imgCede${col}`]);
 										}}

@@ -78,9 +78,23 @@ const Example = () => {
 			return;
 		}
 
+		if (!isUpdate) {
+			if (!formData.password || !formData.confirmPassword) {
+				toast.warning("Las contraseñas  no pueden estar vacías 1.");
+				return;
+			}
+			if (formData.password !== formData.confirmPassword) {
+				toast.warning("Las contraseñas deben coincidir.");
+				return;
+			}
+		}
 		if (isUpdate && changePassword) {
-			if (!formData.password || formData.password !== formData.confirmPassword) {
-				toast.warning("Las contraseñas deben coincidir y no pueden estar vacías.");
+			if (!formData.password || !formData.confirmPassword) {
+				toast.warning("Las contraseñas  no pueden estar vacías.");
+				return;
+			}
+			if (formData.password !== formData.confirmPassword) {
+				toast.warning("Las contraseñas deben coincidir.");
 				return;
 			}
 		}
@@ -207,7 +221,7 @@ const Example = () => {
 						<TextField label='Correo Electrónico' value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} fullWidth />
 						<Select label='Rol' value={formData.rol} onChange={(e) => setFormData({ ...formData, rol: e.target.value })} fullWidth>
 							<MenuItem value='ADMIN'>Admin</MenuItem>
-							<MenuItem value='USER'>User</MenuItem>
+							{/* <MenuItem value='USER'>User</MenuItem> */}
 						</Select>
 
 						{/* Mostrar los campos de contraseña al crear un nuevo usuario o cuando se marca el checkbox en edición */}

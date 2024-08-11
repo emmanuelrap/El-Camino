@@ -21,7 +21,7 @@ const ContactInfo = () => (
 					Nosotros
 				</Typography>
 			</a>
-			<a href='/#/involucrate/ninos' style={{ textDecoration: "none" }}>
+			<a href='/#/se-parte/ninos' style={{ textDecoration: "none" }}>
 				<Typography
 					onClick={() => scrollToTop()}
 					variant='body1'
@@ -33,17 +33,17 @@ const ContactInfo = () => (
 					Niños
 				</Typography>
 			</a>{" "}
-			<a href='/#/involucrate/jovenes' style={{ textDecoration: "none" }}>
+			<a href='/#/se-parte/jovenes' style={{ textDecoration: "none" }}>
 				<Typography onClick={() => scrollToTop()} variant='body1' sx={{ color: "#ffffff", lineHeight: 2.5 }}>
 					Jóvenes
 				</Typography>
 			</a>
-			<a href='/#/involucrate/mujeres' style={{ textDecoration: "none" }}>
+			<a href='/#/se-parte/mujeres' style={{ textDecoration: "none" }}>
 				<Typography onClick={() => scrollToTop()} variant='body1' sx={{ color: "#ffffff", lineHeight: 2.5 }}>
 					Mujeres
 				</Typography>
 			</a>
-			<a href='/#/involucrate/matrimonios' style={{ textDecoration: "none" }}>
+			<a href='/#/se-parte/matrimonios' style={{ textDecoration: "none" }}>
 				<Typography onClick={() => scrollToTop()} variant='body1' sx={{ color: "#ffffff", lineHeight: 2.5 }}>
 					Matrimonios
 				</Typography>
@@ -141,7 +141,7 @@ const Ayuda = () => (
 		</Typography>
 		<Stack direction={"column"} sx={{ mx: "auto" }}>
 			<a
-				href='/horarios'
+				href='#/horarios'
 				style={{ textDecoration: "none" }}
 				sx={{
 					"&:hover": {
@@ -184,7 +184,7 @@ const Ayuda = () => (
 	</Box>
 );
 
-const ContactPage = () => {
+const ContactPage = ({ isInDesktop }) => {
 	return (
 		<Box sx={{ background: "#000", pt: 20, mb: { xs: -3.5, sm: 0 } }}>
 			<Box sx={{ textAlign: "center", position: "relative" }}>

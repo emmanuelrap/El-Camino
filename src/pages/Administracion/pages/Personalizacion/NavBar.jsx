@@ -5,6 +5,13 @@ import { getPersonalizations } from "../../../../api/gets";
 import { useEffect } from "react";
 import Eventos from "./Tabs/Eventos";
 import Ninos from "./Tabs/Ninos";
+import Jovenes from "./Tabs/Jovenes";
+import Grupos from "./Tabs/Grupos";
+import Matrimonios from "./Tabs/Matrimonios";
+import Mujeres from "./Tabs/Mujeres";
+import Dar from "./Tabs/Dar";
+import Nosotros from "./Tabs/Nosotros";
+import Contacto from "./Tabs/Contacto";
 
 const TabPanel = (props) => {
 	const { children, value, index, ...other } = props;
@@ -55,10 +62,10 @@ const Navbar = () => {
 					<Tab label='Grupos en Casa' {...a11yProps(4)} />
 					<Tab label='Matrimonios' {...a11yProps(5)} />
 					<Tab label='Mujeres' {...a11yProps(6)} />
-					<Tab label='Mensajes' {...a11yProps(7)} />
-					<Tab label='Dar' {...a11yProps(8)} />
-					<Tab label='Nosotros' {...a11yProps(9)} />
-					<Tab label='Contacto' {...a11yProps(10)} />
+					{/* <Tab label='Mensajes' {...a11yProps(7)} /> */}
+					<Tab label='Dar' {...a11yProps(7)} />
+					<Tab label='Nosotros' {...a11yProps(8)} />
+					<Tab label='Contacto' {...a11yProps(9)} />
 				</Tabs>
 			</AppBar>
 			<TabPanel value={value} index={0}>
@@ -71,25 +78,25 @@ const Navbar = () => {
 				<Ninos />
 			</TabPanel>
 			<TabPanel value={value} index={3}>
-				Contenido de la Pestaña 4
+				<Jovenes />
 			</TabPanel>
 			<TabPanel value={value} index={4}>
-				Contenido de la Pestaña 5
+				<Grupos />
 			</TabPanel>
 			<TabPanel value={value} index={5}>
-				Contenido de la Pestaña 6
+				<Matrimonios />
 			</TabPanel>
 			<TabPanel value={value} index={6}>
-				Contenido de la Pestaña 7
+				<Mujeres />
 			</TabPanel>
 			<TabPanel value={value} index={7}>
-				Contenido de la Pestaña 8
+				<Dar />
 			</TabPanel>
 			<TabPanel value={value} index={8}>
-				Contenido de la Pestaña 9
+				<Nosotros />
 			</TabPanel>
 			<TabPanel value={value} index={9}>
-				Contenido de la Pestaña 10
+				<Contacto />
 			</TabPanel>
 			<TabPanel value={value} index={10}>
 				Contenido de la Pestaña 11

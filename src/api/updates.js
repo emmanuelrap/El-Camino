@@ -1,4 +1,6 @@
 import axios from "axios";
+import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 
 export function updateUser( idUser,values) {
   return new Promise((resolve, reject) => {
@@ -54,11 +56,20 @@ export function updatePersonalization( id,values) {
           console.error("No se pudo realizar correctamente la petición updatePersonalization():", response.data);
           reject(response);
         } else {
-          resolve(response);
-        }
+      //     Swal.fire({
+      //     icon: "success",
+      //     title: "¡Éxito!",
+      //     text: "Se guardaron sus cambios Correctamente",
+      //     confirmButtonText: "Aceptar",
+			// });
+           resolve(response);
+      //   
+      toast.success("Cambios Guardados")
+    }
       })
       .catch((error) => {
         console.error("Error en updatePersonalization():", error);
+        toast.error("No se pudo actualizar los datos, intente de nuevo");
         reject(error);
       });
   });

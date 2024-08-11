@@ -415,6 +415,7 @@ const Example = ({ setProductSelected }) => {
 			<Box sx={{ display: "flex", gap: "1rem" }}>
 				<Tooltip title='Edit'>
 					<IconButton
+						disabled
 						onClick={() => {
 							setModalOpen(true);
 							setDataSelected(row.original);
@@ -426,7 +427,7 @@ const Example = ({ setProductSelected }) => {
 					</IconButton>
 				</Tooltip>
 				<Tooltip title='Eliminar'>
-					<IconButton sx={{ ml: -3 }} color='error' onClick={() => handleDelete(row)}>
+					<IconButton disabled sx={{ ml: -3 }} color='error' onClick={() => handleDelete(row)}>
 						<DeleteIcon x={{ ml: -3 }} />
 					</IconButton>
 				</Tooltip>

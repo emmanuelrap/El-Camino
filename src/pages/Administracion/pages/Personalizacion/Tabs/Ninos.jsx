@@ -1,16 +1,15 @@
-import React from "react";
-import usePersonalization from "../../../../../hooks/usePersonalization";
-import { useEffect } from "react";
-import { Avatar, Box, Button, Chip, Divider, IconButton, TextField, Tooltip, Typography } from "@mui/material";
+import React, { useState, useEffect } from "react";
+import { Avatar, Box, Button, Chip, Divider, Grid, IconButton, TextField, Tooltip, Typography } from "@mui/material";
 import PreviewIcon from "@mui/icons-material/Preview";
-import { handleImageUpload } from "../../../../../utils/firebase";
+import { handleImageUpload, handleVideoUpload } from "../../../../../utils/firebase";
 import { useAppContext } from "../../../../../context/AppProvider";
-import { useState } from "react";
+import { updatePersonalization } from "../../../../../api/updates";
+import usePersonalization from "../../../../../hooks/usePersonalization";
+import { toast } from "react-toastify";
 
 const Ninos = () => {
 	const { personalizacion, setReload } = usePersonalization("NINOS");
-	const { setIsLoadingApp } = useAppContext();
-
+	const { setIsLoadingApp, isLoadingApp } = useAppContext();
 	const [textos, setTextos] = useState({
 		texto1: "",
 		texto2: "",
@@ -29,6 +28,7 @@ const Ninos = () => {
 		texto15: "",
 		texto16: "",
 	});
+	const [videoURL, setVideoURL] = useState(null);
 
 	useEffect(() => {
 		if (personalizacion) {
@@ -50,6 +50,7 @@ const Ninos = () => {
 				texto15: personalizacion.texto15,
 				texto16: personalizacion.texto16,
 			});
+			setVideoURL(personalizacion.video1);
 		}
 	}, [personalizacion]);
 
@@ -58,26 +59,18 @@ const Ninos = () => {
 	};
 
 	const handleSubmit = async (event) => {
-		event.preventDefault(); // Prevent default form submission behavior
-		setIsLoadingApp(true); // Set loading state to true
+		event.preventDefault();
+		setIsLoadingApp(true);
+		let data = { ...textos, videoURL };
 
-		// Data to be sent
-		let data = { ...textos };
-
-		// try {
-		// 	await updatePersonalization("INICIO", data); // Wait for the updatePersonalization function to complete
-		// 	Swal.fire({
-		// 		icon: "success",
-		// 		title: "¡Éxito!",
-		// 		text: "Se guardaron sus cambios Correctamente",
-		// 		confirmButtonText: "Aceptar",
-		// 	});
-		// } catch (error) {
-		// 	toast.error("No se pudo actualizar los datos, intente de nuevo");
-		// 	console.error("Error al actualizar la personalización:", error);
-		// } finally {
-		// 	setIsLoadingApp(false); // Set loading state to false
-		// }
+		try {
+			await updatePersonalization("NINOS", data);
+		} catch (error) {
+			toast.error("No se pudo actualizar los datos, intente de nuevo");
+			console.error("Error al actualizar la personalización:", error);
+		} finally {
+			setIsLoadingApp(false);
+		}
 	};
 
 	return (
@@ -86,7 +79,7 @@ const Ninos = () => {
 				Personalización de la Página NIÑOS{" "}
 				<IconButton
 					onClick={() => {
-						window.open("/#/involucrate/ninos", "_blank");
+						window.open("/#/se-parte/ninos", "_blank");
 					}}
 				>
 					<Tooltip title='Ir a Niños'>
@@ -95,7 +88,6 @@ const Ninos = () => {
 				</IconButton>
 			</Typography>
 			<form onSubmit={handleSubmit}>
-				{/* ===== SECCION ENCABEZADO ===== */}
 				<Divider sx={{ mb: 1, mt: 5 }}>
 					<Chip label='Encabezado' />
 				</Divider>
@@ -120,14 +112,129 @@ const Ninos = () => {
 							accept='image/*'
 							hidden
 							onChange={(e) => {
-								setIsLoadingApp(true);
-								handleImageUpload(e, personalizacion?.imagen1, "NINOS", setIsLoadingApp, setReload);
+								handleImageUpload(e, personalizacion?.imagen1, "NINOS", "imagen1", setIsLoadingApp, setReload);
 							}}
 						/>
 					</Button>
 				</Box>
+
+				<Divider sx={{ mb: 1, mt: 5 }}>
+					<Chip label='Sección Edades' />
+				</Divider>
+				<Grid container spacing={4} sx={{ marginBottom: 4, px: 2 }}>
+					<Grid item xs={6}>
+						<TextField margin='dense' size='small' label='Título 1' variant='outlined' fullWidth value={textos.texto3} onChange={(e) => handleTextChange(e, "texto3")} required />
+						<TextField margin='dense' size='small' label='Subtítulo 1' variant='outlined' fullWidth value={textos.texto4} onChange={(e) => handleTextChange(e, "texto4")} required />
+						<TextField
+							multiline
+							rows={3}
+							margin='dense'
+							size='small'
+							label='Descripción 1'
+							variant='outlined'
+							fullWidth
+							value={textos.texto5}
+							onChange={(e) => handleTextChange(e, "texto5")}
+							required
+						/>
+					</Grid>
+					<Grid item xs={6}>
+						<TextField margin='dense' size='small' label='Título 2' variant='outlined' fullWidth value={textos.texto6} onChange={(e) => handleTextChange(e, "texto6")} required />
+						<TextField margin='dense' size='small' label='Subtítulo 2' variant='outlined' fullWidth value={textos.texto7} onChange={(e) => handleTextChange(e, "texto7")} required />
+						<TextField
+							multiline
+							rows={3}
+							margin='dense'
+							size='small'
+							label='Descripción 2'
+							variant='outlined'
+							fullWidth
+							value={textos.texto8}
+							onChange={(e) => handleTextChange(e, "texto8")}
+							required
+						/>
+					</Grid>
+				</Grid>
+				<Grid container spacing={4} sx={{ marginBottom: 4, px: 2 }}>
+					<Grid item xs={6}>
+						<TextField margin='dense' size='small' label='Título 3' variant='outlined' fullWidth value={textos.texto9} onChange={(e) => handleTextChange(e, "texto9")} required />
+						<TextField margin='dense' size='small' label='Subtítulo 3' variant='outlined' fullWidth value={textos.texto10} onChange={(e) => handleTextChange(e, "texto10")} required />
+						<TextField
+							multiline
+							rows={3}
+							margin='dense'
+							size='small'
+							label='Descripción 3'
+							variant='outlined'
+							fullWidth
+							value={textos.texto11}
+							onChange={(e) => handleTextChange(e, "texto11")}
+							required
+						/>
+					</Grid>
+					<Grid item xs={6}>
+						<TextField margin='dense' size='small' label='Título 4' variant='outlined' fullWidth value={textos.texto12} onChange={(e) => handleTextChange(e, "texto12")} required />
+						<TextField margin='dense' size='small' label='Subtítulo 4' variant='outlined' fullWidth value={textos.texto13} onChange={(e) => handleTextChange(e, "texto13")} required />
+						<TextField
+							margin='dense'
+							size='small'
+							multiline
+							rows={3}
+							label='Descripción 4'
+							variant='outlined'
+							fullWidth
+							value={textos.texto14}
+							onChange={(e) => handleTextChange(e, "texto14")}
+							required
+						/>
+					</Grid>
+				</Grid>
+
+				<Divider sx={{ mb: 1, mt: 5 }}>
+					<Chip label='Video' />
+				</Divider>
+				<Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 2 }}>
+					{videoURL && (
+						<video controls width='400'>
+							<source src={videoURL} type='video/mp4' />
+							Your browser does not support the video tag.
+						</video>
+					)}
+					<Button variant='contained' component='label' sx={{ marginTop: 2 }}>
+						Subir Video
+						<input type='file' accept='video/*' hidden onChange={(e) => handleVideoUpload(e, personalizacion?.video1, "NINOS", "video1", setIsLoadingApp, setReload)} />
+					</Button>
+				</Box>
+
+				<Divider sx={{ mb: 1, mt: 5 }}>
+					<Chip label='Texto Video' />
+				</Divider>
+				<Grid container spacing={4} sx={{ marginBottom: 4, px: 2 }}>
+					<Grid item xs={6}>
+						<TextField margin='dense' size='small' label='Texto Video 1' variant='outlined' fullWidth value={textos.texto15} onChange={(e) => handleTextChange(e, "texto15")} required />
+					</Grid>
+					<Grid item xs={6}>
+						<TextField
+							multiline
+							rows={3}
+							margin='dense'
+							size='small'
+							label='Texto Video 2'
+							variant='outlined'
+							fullWidth
+							value={textos.texto16}
+							onChange={(e) => handleTextChange(e, "texto16")}
+							required
+						/>
+					</Grid>
+				</Grid>
+				<Divider sx={{ mb: 2, mt: 5 }}>
+					<Chip label='Guardar' />
+				</Divider>
+				<Button sx={{ py: 2 }} variant='contained' color='primary' type='submit' fullWidth disabled={isLoadingApp}>
+					{isLoadingApp ? "Guardando..." : "Guardar Cambios"}
+				</Button>
 			</form>
-			;
 		</Box>
 	);
 };

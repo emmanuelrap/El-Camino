@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import AutoPlayLocalVideoCentro from "../../components/containers/AutoPlayLocalVideoCentro";
 import { Box, Stack, Typography } from "@mui/material";
 import { motion } from "framer-motion";
@@ -8,13 +8,20 @@ import Seccion3 from "./secciones/Seccion3";
 import Seccion4 from "./secciones/Seccion4";
 import Footer from "../../components/molecules/Footer";
 import ContenedorGiratorio from "../../components/containers/ContenedorGiratorio";
-import { useEffect } from "react";
-import { getPersonalizationByID } from "../../api/gets";
 import usePersonalization from "../../hooks/usePersonalization";
+import { useParams } from "react-router-dom";
+import { useAppContext } from "../../context/AppProvider";
+import { scrollToTop } from "../../utils/screen";
 
-const Home = () => {
-	const { personalizacion, reload, setReload } = usePersonalization("INICIO");
-	//ANIMACIONES
+const Home = ({ isInDesktop }) => {
+	const { handleLoadPage, isFirstLoadingApp } = useAppContext();
+	const { personalizacion } = usePersonalization("INICIO");
+	const { restOfUrl } = useParams();
+
+	// Refs para las secciones
+	const seccion2Ref = useRef(null);
+
+	// ANIMACIONES
 	const [ref1, inView1] = useInView({ threshold: 0.3 });
 	const [ref2, inView2] = useInView({ threshold: 0.3 });
 	const [ref3, inView3] = useInView({ threshold: 0.3 });
@@ -36,98 +43,110 @@ const Home = () => {
 		visible: { opacity: 1, y: 0, transition: { duration: 1.5 } },
 	};
 
+	useEffect(() => {
+		if (restOfUrl === "horarios") {
+			if (seccion2Ref.current) {
+				const scrollToPosition = 1600;
+
+				window.scrollTo({
+					top: scrollToPosition,
+					behavior: "smooth",
+				});
+			}
+		}
+	}, [restOfUrl]);
+
+	useEffect(() => {
+		if (!isFirstLoadingApp) handleLoadPage();
+		scrollToTop();
+	}, []);
+
 	return (
 		<Box sx={{ background: "#000" }}>
-			{/* Sección VIDEO */}
-			{/* <Box
-				sx={{
-					height: "100vh",
-					position: "relative",
-					zIndex: 1,
-				}}
-			>
-				<AutoPlayLocalVideoCentro videoSrc={"/videos/video.mp4"} />
-
-			
-				<Box sx={{ position: "absolute", bottom: 50, left: 80, color: "#fff", zIndex: 2 }}>
-					<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={textVariants2}>
-						<Typography variant='h2'>Bienvenido a Casa</Typography>
-					</motion.div>
-				</Box>
-			</Box> */}
-
-			<Box
-				sx={{
-					height: "100vh",
-					position: "relative",
-					zIndex: 1,
-				}}
-			>
+			{/* SECCION VIDEO O IMAGEN */}
+			{personalizacion?.selected === "video" ? (
 				<Box
 					sx={{
-						position: "relative",
-						alignItems: "center",
 						height: "100vh",
-						px: { xs: 2, md: 5 },
-						backgroundImage: `url(${personalizacion?.imagen1})`, // Reemplaza esta URL con la de tu imagen
-						backgroundSize: "cover",
-						backgroundPosition: "center",
-						backgroundRepeat: "no-repeat",
-						overflow: "hidden",
+						position: "relative",
+						zIndex: 1,
+					}}
+				>
+					<AutoPlayLocalVideoCentro videoSrc={personalizacion?.video1} />
+				</Box>
+			) : (
+				<Box
+					sx={{
+						height: "100vh",
+						position: "relative",
+						zIndex: 1,
 					}}
 				>
 					<Box
-						position='absolute'
-						top='0'
-						left='0'
-						width='100%'
-						height='100%'
 						sx={{
-							background: "rgba(0, 0, 0, 0.2)",
-							zIndex: 1,
+							position: "relative",
+							alignItems: "center",
+							height: "100vh",
+							px: { xs: 2, md: 5 },
+							backgroundImage: `url(${personalizacion?.imagen1})`, // Reemplaza esta URL con la de tu imagen
+							backgroundSize: "cover",
+							backgroundPosition: "center",
+							backgroundRepeat: "no-repeat",
+							overflow: "hidden",
 						}}
-					/>
+					>
+						<Box
+							position='absolute'
+							top='0'
+							left='0'
+							width='100%'
+							height='100%'
+							sx={{
+								background: "rgba(0, 0, 0, 0.2)",
+								zIndex: 1,
+							}}
+						/>
 
-					<Stack direction='column' justifyContent='center' alignItems='center' sx={{ height: "100%", position: "relative", zIndex: 2, mt: "5%" }}>
-						<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants1}>
-							<Typography
-								variant='h3'
-								sx={{
-									color: "white",
-									textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)",
-									textAlign: "center",
-								}}
-							>
-								{personalizacion?.texto1}
-							</Typography>
-						</motion.div>
-						<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={textVariants2}>
-							<Typography
-								sx={{
-									color: "white",
-									fontWeight: "bold",
-									textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)",
-									fontSize: "10rem",
-									textAlign: "center",
-								}}
-							>
-								{personalizacion?.texto2}
-							</Typography>
-						</motion.div>
-					</Stack>
-					{/* IMAGEN GIRATORIA */}
-					<ContenedorGiratorio
-						imageUrl='https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fapp%2Fcirculo_vector_2.png?alt=media&token=c54e6cef-7631-490d-8f41-84d982715bb5'
-						top='30%'
-						left='-180px'
-						width={350}
-						height={350}
-					/>
+						<Stack direction='column' justifyContent='center' alignItems='center' sx={{ height: "100%", position: "relative", zIndex: 2, mt: "5%" }}>
+							<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants1}>
+								<Typography
+									variant='h3'
+									sx={{
+										color: "white",
+										textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)",
+										textAlign: "center",
+									}}
+								>
+									{personalizacion?.texto1}
+								</Typography>
+							</motion.div>
+							<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={textVariants2}>
+								<Typography
+									sx={{
+										color: "#eee",
+										fontWeight: "bold",
+										textShadow: "2px 2px 4px rgba(0, 0, 0, 0.7)",
+										fontSize: "9rem",
+										textAlign: "center",
+									}}
+								>
+									{personalizacion?.texto2}
+								</Typography>
+							</motion.div>
+						</Stack>
+						{/* IMAGEN GIRATORIA */}
+						<ContenedorGiratorio
+							imageUrl='https://firebasestorage.googleapis.com/v0/b/el-camino-db48b.appspot.com/o/images%2Fapp%2Fcirculo_vector_2.png?alt=media&token=c54e6cef-7631-490d-8f41-84d982715bb5'
+							top='30%'
+							left='-160px'
+							width={300}
+							height={300}
+						/>
+					</Box>
 				</Box>
-			</Box>
+			)}
 
 			{/* SECCION 1 */}
-
 			<Box
 				sx={{
 					position: "relative",
@@ -138,7 +157,7 @@ const Home = () => {
 				<Box sx={{ maxWidth: 1200, m: "auto", py: 8 }}>
 					<Stack direction={"column"} sx={{ mx: "auto", textAlign: "center", maxWidth: 800 }}>
 						<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={textVariants1}>
-							<Typography sx={{ pt: 5, pb: 5 }}>{personalizacion?.texto3}</Typography>
+							<Typography sx={{ pt: 5, pb: 5, fontSize: "1.1rem", color: "#E2b753" }}>{personalizacion?.texto3}</Typography>
 						</motion.div>
 						<motion.div ref={ref4} initial='hidden' animate={inView4 ? "visible" : "hidden"} variants={textVariants2}>
 							<Typography sx={{ pb: 5 }}>{personalizacion?.texto4}</Typography>
@@ -149,9 +168,11 @@ const Home = () => {
 					</Stack>
 				</Box>
 				{/* 4 Imagenes */}
-				<Seccion2 personalizacion={personalizacion} />
+				<Box ref={seccion2Ref}>
+					<Seccion2 personalizacion={personalizacion} />
+				</Box>
 				{/* HORARIOS */}
-				<Seccion3 personalizacion={personalizacion} />
+				<Seccion3 personalizacion={personalizacion} isInDesktop={true} />
 				{/* CEDEs */}
 				<Seccion4 personalizacion={personalizacion} />
 			</Box>
