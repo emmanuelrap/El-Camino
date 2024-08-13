@@ -109,6 +109,7 @@ function App() {
 			},
 			button: {
 				fontFamily: "Century Gothic",
+				fontWeight: "bold",
 				letterSpacing: 0.5,
 				textTransform: "uppercase",
 			},

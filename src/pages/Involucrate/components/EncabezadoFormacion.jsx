@@ -31,8 +31,8 @@ const EncabezadoFormacion = ({ personalizacion }) => {
 
 			<Box
 				position='absolute'
-				top='70%'
-				left='40%'
+				bottom='5%'
+				right='3%'
 				transform='translate(-50%, -50%)'
 				textAlign='center'
 				sx={{
@@ -45,7 +45,7 @@ const EncabezadoFormacion = ({ personalizacion }) => {
 			>
 				{" "}
 				<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants}>
-					<Typography variant='h2' component='h1' sx={{ fontWeight: "bold" }}>
+					<Typography variant='h2' component='h1' sx={{ fontWeight: "bold", color: "#eee" }}>
 						{personalizacion?.texto1}
 					</Typography>
 					<Typography sx={{ letterSpacing: 5 }} variant='h5'>

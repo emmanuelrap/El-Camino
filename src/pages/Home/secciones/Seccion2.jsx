@@ -154,7 +154,7 @@ const Seccion2 = ({ personalizacion }) => {
 					text: "Como iglesia creemos que hay espacio para todos, y por ello brindamos grupos específicos, para atender cada necesidad y a cada generación.",
 					textButton: "Más información",
 					image: personalizacion?.imagen4,
-					url: "#/se-parte/ninos",
+					url: "#/se-parte/formacion",
 				},
 				{
 					title: "CONTÁCTANOS",

@@ -37,7 +37,7 @@ export default function FloatingButton({ handleClickFloatingButton }) {
 	};
 
 	return (
-		<Box sx={{ position: "fixed", bottom: "15px", right: "15px" }}>
+		<Box sx={{ position: "fixed", bottom: "100px", right: "30px" }}>
 			<Stack direction={"column"}>
 				{showScrollButton && (
 					<StyledFab aria-label='whatsapp' onClick={handleClickWhats} sx={{ width: 50, height: 50 }}>

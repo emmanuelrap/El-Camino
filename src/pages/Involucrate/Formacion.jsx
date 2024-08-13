@@ -9,7 +9,7 @@ import EncabezadoFormacion from "./components/EncabezadoFormacion";
 
 const Nosotros = () => {
 	const { handleLoadPage } = useAppContext();
-	const { personalizacion, setReload } = usePersonalization("NOSOTROS");
+	const { personalizacion, setReload } = usePersonalization("FORMACION");
 	const [ref1, inView1] = useInView({
 		triggerOnce: false,
 		threshold: 0.2,
@@ -23,6 +23,10 @@ const Nosotros = () => {
 		threshold: 0.2,
 	});
 	const [ref4, inView4] = useInView({
+		triggerOnce: false,
+		threshold: 0.2,
+	});
+	const [ref5, inView5] = useInView({
 		triggerOnce: false,
 		threshold: 0.2,
 	});
@@ -132,6 +136,61 @@ const Nosotros = () => {
 							<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={imageVariantsEntradaDerecha}>
 								<motion.img
 									src={personalizacion?.imagen4}
+									alt='Retrato'
+									style={{
+										width: "100%",
+										height: 280,
+										borderRadius: "6px",
+										boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+									}}
+								/>
+							</motion.div>
+						</Box>
+					</Stack>
+					{/* Seccion 4 */}
+					<Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ alignItems: "center" }}>
+						<Box flex={5}>
+							<motion.div ref={ref4} initial='hidden' animate={inView4 ? "visible" : "hidden"} variants={imageVariantsEntradaIzquierda}>
+								<motion.img
+									src={personalizacion?.imagen4}
+									alt='Retrato'
+									style={{
+										width: "100%",
+										borderRadius: "8px",
+										boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+										height: 280,
+									}}
+								/>
+							</motion.div>
+						</Box>
+						<Box flex={7}>
+							<motion.div ref={ref4} initial='hidden' animate={inView4 ? "visible" : "hidden"} variants={textVariants}>
+								<Typography variant='h4' sx={{ fontWeight: "bold", mb: 3, textAlign: "center" }}>
+									{personalizacion?.texto9}
+								</Typography>
+								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderRight: 5, px: 3 }}>
+									{personalizacion?.texto10}
+								</Typography>
+							</motion.div>
+						</Box>
+					</Stack>
+
+					{/* Seccion 5 */}
+					<Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ alignItems: "center", pb: 5 }}>
+						<Box flex={7}>
+							<motion.div ref={ref5} initial='hidden' animate={inView5 ? "visible" : "hidden"} variants={textVariants}>
+								<Typography variant='h4' sx={{ fontWeight: "bold", mb: 3, textAlign: "center" }}>
+									{personalizacion?.texto11}
+								</Typography>
+								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderLeft: 5, px: 3 }}>
+									{personalizacion?.texto12}
+								</Typography>
+							</motion.div>
+						</Box>
+						<Box flex={5}>
+							<motion.div ref={ref5} initial='hidden' animate={inView5 ? "visible" : "hidden"} variants={imageVariantsEntradaDerecha}>
+								<motion.img
+									src={personalizacion?.imagen6}
 									alt='Retrato'
 									style={{
 										width: "100%",

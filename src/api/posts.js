@@ -28,6 +28,20 @@ export function postPurchase(data) {
   });
 }
 
+export function postDonation(data) {
+  console.log("[ejecución] postDonation()", data)
+  return new Promise((resolve, reject) => {
+    axios.post(import.meta.env.VITE_DONATIONS_URL, data)
+      .then((response) => {
+        resolve(response); 
+      })
+      .catch((error) => {
+        console.error("Error en postDonation():", error);
+        reject(error); 
+      });
+  });
+}
+
 export function postSessionStripe(data) {
   console.log("[ejecución] postSessionStripe()", data)
   return new Promise((resolve, reject) => {
@@ -41,6 +55,21 @@ export function postSessionStripe(data) {
       });
   });
 }
+
+export function postSessionStripeDonation(data) {
+  console.log("[ejecución] postSessionStripeDonation()", data)
+  return new Promise((resolve, reject) => {
+    axios.post(import.meta.env.VITE_SESSION_STRIPE_DONATIONS_URL, data)
+      .then((response) => {
+        resolve(response); 
+      })
+      .catch((error) => {
+        console.error("Error en postSessionStripeDonation():", error);
+        reject(error); 
+      });
+  });
+}
+
 
 export function postUser(data) {
   console.log("[ejecución] postUser()", data)

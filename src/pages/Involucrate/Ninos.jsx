@@ -1,4 +1,4 @@
-import { Avatar, Box, Grid, Typography } from "@mui/material";
+import { Avatar, Box, Grid, IconButton, Link, Stack, Tooltip, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
@@ -6,6 +6,7 @@ import ContenedorVideo from "../../components/containers/ContenedorVideo";
 import { scrollToTop } from "../../utils/screen";
 import usePersonalization from "../../hooks/usePersonalization";
 import { useAppContext } from "../../context/AppProvider";
+import FacebookIcon from "@mui/icons-material/Facebook";
 
 const Ninos = () => {
 	const { handleLoadPage } = useAppContext();
@@ -100,17 +101,6 @@ const Ninos = () => {
 				}}
 			/>
 			<img src='/icons/ninos/kingdom_icon_23.png' style={{ width: "200px", height: "auto", position: "absolute", top: "5vh", right: "5vh" }} />
-			<Box
-				position='absolute'
-				top='0'
-				left='0'
-				width='100%'
-				height='100%'
-				sx={{
-					background: "rgba(0, 0, 0, 0.1)",
-					zIndex: 1,
-				}}
-			/>
 
 			{/* Contenido con texto */}
 			<Box
@@ -253,7 +243,7 @@ const Ninos = () => {
 					}}
 				/>
 				<Box
-					// cosa azul   MED-DER
+					//  foco   MED-DER
 					component='img'
 					src='/icons/ninos/kingdom_icon(11).png'
 					sx={{
@@ -281,16 +271,16 @@ const Ninos = () => {
 					}}
 				/>
 
-				{/* //flecha bnegra */}
+				{/* asterisco azul */}
 				<Box
 					component='img'
 					src='/icons/ninos/kingdom_icon(17).png'
 					sx={{
 						position: "absolute",
-						top: "260vh",
+						top: "285vh",
 						right: "10vh",
 						width: "auto", // ajusta el tamaño según sea necesario
-						height: "25vh",
+						height: "18vh",
 						rotate: `${rotation + 180}deg`,
 						zIndex: 2,
 					}}
@@ -302,10 +292,10 @@ const Ninos = () => {
 					src='/icons/ninos/kingdom_icon(27).png'
 					sx={{
 						position: "absolute",
-						top: "235vh",
+						top: "260vh",
 						right: "-20vh",
 						width: "auto", // ajusta el tamaño según sea necesario
-						height: "100vh",
+						height: "90vh",
 						rotate: "23.5deg",
 						zIndex: 2,
 					}}
@@ -319,7 +309,7 @@ const Ninos = () => {
 						top: "170vh",
 						left: "3vh",
 						width: "auto", // ajusta el tamaño según sea necesario
-						height: "30vh",
+						height: "25vh",
 						rotate: `${rotation2 - 20}deg`,
 						zIndex: 2,
 					}}
@@ -330,10 +320,10 @@ const Ninos = () => {
 					src='/icons/ninos/kingdom_icon(6).png'
 					sx={{
 						position: "absolute",
-						top: "235vh",
+						top: "250vh",
 						left: "-40vh",
 						width: "auto", // ajusta el tamaño según sea necesario
-						height: "80vh",
+						height: "75vh",
 						rotate: "80deg",
 						zIndex: 2,
 					}}
@@ -345,10 +335,10 @@ const Ninos = () => {
 					src='/icons/ninos/kingdom_icon(10).png'
 					sx={{
 						position: "absolute",
-						top: "270vh",
+						top: "300vh",
 						left: "50vh",
 						width: "auto", // ajusta el tamaño según sea necesario
-						height: "35vh",
+						height: "30vh",
 						rotate: "20deg",
 						zIndex: 2,
 					}}
@@ -360,7 +350,7 @@ const Ninos = () => {
 					src='/icons/ninos/kingdom_icon(2).png'
 					sx={{
 						position: "absolute",
-						top: "260vh",
+						top: "290vh",
 						left: "73vh",
 						width: "auto", // ajusta el tamaño según sea necesario
 						height: "18vh",
@@ -430,7 +420,7 @@ const Ninos = () => {
 				/>
 
 				<Box
-					// cosa azul   ARR-IZQ
+					// mancha azul   ARR-IZQ
 					component='img'
 					src='/icons/ninos/kingdom_icon(5).png'
 					sx={{
@@ -478,15 +468,47 @@ const Ninos = () => {
 			{/* ------ Devocional ------- */}
 			<Grid container spacing={2} alignItems='center' sx={{ pt: 5, pb: 20, backgroundColor: "#fff", color: "#111" }}>
 				<Grid item xs={2} />
-				<Grid item xs={4}>
+				<Grid item xs={4} sx={{ textAlign: "center" }}>
 					<motion.div ref={ref6} initial='hidden' animate={inView6 ? "visible" : "hidden"} variants={textVariants}>
 						<Typography variant='h4' textAlign={"left"}>
 							<strong>{personalizacion?.texto15}</strong>
 						</Typography>
 						<br />
-						<Typography variant='h4' align='center' textAlign={"left"} sx={{ fontSize: "1.4rem", fontFamily: "Abyssinica SI" }}>
+						<Typography align='center' textAlign={"left"} sx={{ fontSize: "1.3rem", lineHeight: 1.2 }}>
 							{personalizacion?.texto16}
 						</Typography>
+						<br />
+						<Tooltip title='Visitar página de Facebook' arrow>
+							<Stack
+								direction='row'
+								alignItems='center'
+								spacing={1} // Espacio entre el texto y el icono
+								sx={{
+									"&:hover": {
+										opacity: 0.8, // Añade un efecto al pasar el mouse
+										transition: "opacity 0.3s ease",
+									},
+								}}
+							>
+								<Typography variant='body1' sx={{ fontWeight: "bold", fontSize: "1.2rem", color: "#545254", rotate: rotation == 0 ? "-3deg" : "3deg" }}>
+									Síguenos en
+								</Typography>
+								<Link href='https://www.facebook.com/share/vkhGrkHL5Uq6YURe/?mibextid=LQQJ4d' target='_blank' rel='noopener noreferrer' underline='none'>
+									<IconButton
+										sx={{
+											bgcolor: rotation == 0 ? "#44f313" : "#ce1ec6", // Color de fondo de Facebook
+											"&:hover": {
+												bgcolor: "#f1f16c", // Color de fondo al pasar el mouse
+											},
+											color: rotation == 0 ? "#6878ef" : "white",
+											p: 1, // Relleno interno
+										}}
+									>
+										<FacebookIcon sx={{ fontSize: "2rem" }} />
+									</IconButton>
+								</Link>
+							</Stack>
+						</Tooltip>
 					</motion.div>
 				</Grid>
 

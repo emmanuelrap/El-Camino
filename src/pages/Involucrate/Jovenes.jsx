@@ -1,8 +1,9 @@
-import { Box, Grid, Typography } from "@mui/material";
+import { Box, Grid, IconButton, Link, Tooltip, Typography } from "@mui/material";
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-
+import FacebookIcon from "@mui/icons-material/Facebook";
+import InstagramIcon from "@mui/icons-material/Instagram";
 import portadaGps from "/images/se-parte/jovenes/portada_gps.png";
 
 import logoGps from "/images/se-parte/jovenes/logo_gps.png";
@@ -119,7 +120,7 @@ const Jovenes = () => {
 				>
 					<Grid container>
 						<Grid item xs={7}></Grid>
-						<Grid item xs={4}>
+						<Grid item xs={4} sx={{ textAlign: "center", mb: 0 }}>
 							<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={textVariants2}>
 								<Typography
 									variant='h5'
@@ -133,6 +134,30 @@ const Jovenes = () => {
 								>
 									{personalizacion?.texto1}
 								</Typography>
+								<Tooltip title='Visitar página de Facebook'>
+									<Link
+										href='https://www.facebook.com/share/Xj98FAEEQiRe1Jwc/?mibextid=LQQJ4d'
+										target='_blank'
+										rel='noopener noreferrer' // Asegura la seguridad y evita problemas de referencia
+										underline='none' // Opcional: quita el subrayado del link
+									>
+										<IconButton sx={{ mt: 2 }}>
+											<FacebookIcon sx={{ fontSize: "2rem", mx: "auto" }} />
+										</IconButton>
+									</Link>
+								</Tooltip>
+								<Tooltip title='Visitar página de Instagram'>
+									<Link
+										href='https://www.instagram.com/teensgps?igsh=bHk5cHdpdnpjM3E='
+										target='_blank'
+										rel='noopener noreferrer' // Asegura la seguridad y evita problemas de referencia
+										underline='none' // Opcional: quita el subrayado del link
+									>
+										<IconButton sx={{ mt: 2 }}>
+											<InstagramIcon sx={{ fontSize: "2rem", mx: "auto" }} />
+										</IconButton>
+									</Link>
+								</Tooltip>
 							</motion.div>
 						</Grid>
 					</Grid>
@@ -155,7 +180,7 @@ const Jovenes = () => {
 				>
 					<Grid container>
 						<Grid item xs={1}></Grid>
-						<Grid item xs={4}>
+						<Grid item xs={4} sx={{ textAlign: "center", mb: -10 }}>
 							<motion.div ref={ref4} initial='hidden' animate={inView4 ? "visible" : "hidden"} variants={textVariants2}>
 								<Typography
 									variant='h5'
@@ -170,6 +195,30 @@ const Jovenes = () => {
 								>
 									{personalizacion?.texto2}
 								</Typography>
+								<Tooltip title='Visitar página de Facebook'>
+									<Link
+										href='https://www.facebook.com/share/aqJV9FvbqyUpTnDb/?mibextid=LQQJ4d'
+										target='_blank'
+										rel='noopener noreferrer' // Asegura la seguridad y evita problemas de referencia
+										underline='none' // Opcional: quita el subrayado del link
+									>
+										<IconButton sx={{ mt: 2 }}>
+											<FacebookIcon sx={{ fontSize: "2rem", mx: "auto" }} />
+										</IconButton>
+									</Link>
+								</Tooltip>
+								<Tooltip title='Visitar página de Instagram'>
+									<Link
+										href='https://www.instagram.com/caminogps?igsh=ZHF5bG9kYmx6OGpq'
+										target='_blank'
+										rel='noopener noreferrer' // Asegura la seguridad y evita problemas de referencia
+										underline='none' // Opcional: quita el subrayado del link
+									>
+										<IconButton sx={{ mt: 2 }}>
+											<InstagramIcon sx={{ fontSize: "2rem", mx: "auto" }} />
+										</IconButton>
+									</Link>
+								</Tooltip>
 							</motion.div>{" "}
 						</Grid>
 					</Grid>

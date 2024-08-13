@@ -98,16 +98,16 @@ const Nosotros = () => {
 						</Button>
 					</Box>
 
-					<TextField margin='dense' size='small' label='Titulo ' variant='outlined' fullWidth value={textos.texto1} onChange={(e) => handleTextChange(e, "texto1")} required />
-					<TextField margin='dense' size='small' label='Subtitulo' variant='outlined' fullWidth value={textos.texto2} onChange={(e) => handleTextChange(e, "texto2")} required />
+					<TextField margin='dense' size='small' label='Titulo ' variant='outlined' fullWidth value={textos.texto1} onChange={(e) => handleTextChange(e, "texto1")} />
+					<TextField margin='dense' size='small' label='Subtitulo' variant='outlined' fullWidth value={textos.texto2} onChange={(e) => handleTextChange(e, "texto2")} />
 				</Box>
 
 				<Divider sx={{ mb: 1, mt: 5 }}>
 					<Chip label='1er Sección  ' />
 				</Divider>
 				<Box sx={{ marginBottom: 2 }}>
-					<TextField margin='dense' size='small' label='Titulo' variant='outlined' fullWidth value={textos.texto3} onChange={(e) => handleTextChange(e, "texto3")} required />
-					<TextField multiline rows={3} margin='dense' size='small' label='Descripción' variant='outlined' fullWidth value={textos.texto4} onChange={(e) => handleTextChange(e, "texto4")} required />
+					<TextField margin='dense' size='small' label='Titulo' variant='outlined' fullWidth value={textos.texto3} onChange={(e) => handleTextChange(e, "texto3")} />
+					<TextField multiline rows={3} margin='dense' size='small' label='Descripción' variant='outlined' fullWidth value={textos.texto4} onChange={(e) => handleTextChange(e, "texto4")} />
 					<Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 2 }}>
 						{personalizacion?.imagen2 ? (
 							<Box sx={{ display: "flex", justifyContent: "center", marginTop: 2 }}>
@@ -136,8 +136,8 @@ const Nosotros = () => {
 					<Chip label='2da Sección  ' />
 				</Divider>
 				<Box sx={{ marginBottom: 2 }}>
-					<TextField margin='dense' size='small' label='Titulo' variant='outlined' fullWidth value={textos.texto5} onChange={(e) => handleTextChange(e, "texto5")} required />
-					<TextField multiline rows={3} margin='dense' size='small' label='Descripción' variant='outlined' fullWidth value={textos.texto6} onChange={(e) => handleTextChange(e, "texto6")} required />
+					<TextField margin='dense' size='small' label='Titulo' variant='outlined' fullWidth value={textos.texto5} onChange={(e) => handleTextChange(e, "texto5")} />
+					<TextField multiline rows={3} margin='dense' size='small' label='Descripción' variant='outlined' fullWidth value={textos.texto6} onChange={(e) => handleTextChange(e, "texto6")} />
 					<Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 2 }}>
 						{personalizacion?.imagen3 ? (
 							<Box sx={{ display: "flex", justifyContent: "center", marginTop: 2 }}>
@@ -166,8 +166,8 @@ const Nosotros = () => {
 					<Chip label='3er Sección  ' />
 				</Divider>
 				<Box sx={{ marginBottom: 2 }}>
-					<TextField margin='dense' size='small' label='Titulo' variant='outlined' fullWidth value={textos.texto7} onChange={(e) => handleTextChange(e, "texto7")} required />
-					<TextField multiline rows={3} margin='dense' size='small' label='Descripción' variant='outlined' fullWidth value={textos.texto8} onChange={(e) => handleTextChange(e, "texto8")} required />
+					<TextField margin='dense' size='small' label='Titulo' variant='outlined' fullWidth value={textos.texto7} onChange={(e) => handleTextChange(e, "texto7")} />
+					<TextField multiline rows={3} margin='dense' size='small' label='Descripción' variant='outlined' fullWidth value={textos.texto8} onChange={(e) => handleTextChange(e, "texto8")} />
 					<Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 2 }}>
 						{personalizacion?.imagen4 ? (
 							<Box sx={{ display: "flex", justifyContent: "center", marginTop: 2 }}>

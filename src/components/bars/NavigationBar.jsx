@@ -41,7 +41,7 @@ const PAGES_CLIENTE = [
 	{ title: "Mensajes", url: "/mensajes" },
 	{ title: "Dar", url: "/dar" },
 	{ title: "Nosotros", url: "/nosotros" },
-	{ title: "Ayuda", url: "/contacto" },
+	{ title: "Ayuda", url: "/ayuda" },
 ];
 
 function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {

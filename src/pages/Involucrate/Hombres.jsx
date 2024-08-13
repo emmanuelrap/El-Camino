@@ -1,40 +1,27 @@
-import { Avatar, Box, Grid, Icon, IconButton, Stack, Typography } from "@mui/material";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import { Box, Grid, Modal, Stack, Typography } from "@mui/material";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import usePersonalization from "../../hooks/usePersonalization";
-import ChurchIcon from "@mui/icons-material/Church";
-import PhoneIcon from "@mui/icons-material/Phone";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
-import HomeIcon from "@mui/icons-material/Home";
 import { scrollToTop } from "../../utils/screen";
 import { useAppContext } from "../../context/AppProvider";
 
+// Imágenes de ejemplo para la galería
+const galleryImages = [
+	"https://via.placeholder.com/300x200",
+	"https://via.placeholder.com/300x200",
+	"https://via.placeholder.com/300x200",
+	"https://via.placeholder.com/300x200",
+	"https://via.placeholder.com/300x200",
+];
+
 const Hombres = () => {
-	const { personalizacion, setReload } = usePersonalization("MUJERES");
+	const { personalizacion, setReload } = usePersonalization("HOMBRES");
 	const { handleLoadPage } = useAppContext();
-	const [ref1, inView1] = useInView({
-		threshold: 0.05, // que gorcentaje del elemento debe estar en pantalla para aplicar su vizualización
-	});
-	const [ref2, inView2] = useInView({
-		threshold: 0.05, // que gorcentaje del elemento debe estar en pantalla para aplicar su vizualización
-	});
-
-	const [ref3, inView3] = useInView({
-		threshold: 0.05, // que gorcentaje del elemento debe estar en pantalla para aplicar su vizualización
-	});
-	const [ref4, inView4] = useInView({
-		triggerOnce: false,
-		threshold: 0.05, // que gorcentaje del elemento debe estar en pantalla para aplicar su vizualización
-	});
-	const [ref5, inView5] = useInView({
-		threshold: 0.05, // que gorcentaje del elemento debe estar en pantalla para aplicar su vizualización
-	});
-
-	const textVariants = {
-		hidden: { opacity: 0, y: 50 },
-		visible: { opacity: 1, y: 0, transition: { duration: 1.5 } },
-	};
+	const [ref1, inView1] = useInView({ threshold: 0.05 });
+	const [ref2, inView2] = useInView({ threshold: 0.05 });
+	const [selectedImage, setSelectedImage] = useState(null);
+	const [modalOpen, setModalOpen] = useState(false);
 
 	const imageVariantsEntradaIzquierda = {
 		hidden: { opacity: 0, x: -50 },
@@ -51,124 +38,32 @@ const Hombres = () => {
 		scrollToTop();
 	}, []);
 
-	// Función para renderizar pares de elementos
-	const renderSedes = () => {
-		return personalizacion?.sedes.map((sede, index) => {
-			// Se asegura que los elementos se muestren en pares
-			if (index % 2 === 0) {
-				const nextSede = personalizacion?.sedes[index + 1];
-				return (
-					<Grid container key={index} spacing={1} sx={{ mb: 10 }}>
-						<Grid item xs={12} md={6}>
-							<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={imageVariantsEntradaIzquierda}>
-								<Stack
-									direction='column'
-									spacing={1}
-									alignItems='center'
-									sx={{
-										width: "100%",
-										maxWidth: 400,
-										mx: "auto",
-										textAlign: "center",
-									}}
-								>
-									<IconButton
-										sx={{
-											width: 100,
-											height: 100,
-											border: "2px solid #666",
-											borderRadius: "50%",
-											p: 1,
-											backgroundColor: "#fb8786",
-											"&:hover": {
-												backgroundColor: "#e85b5a  ",
-											},
-										}}
-									>
-										<HomeIcon sx={{ width: 45, height: 45, color: "white" }} />
-									</IconButton>
-									<Typography variant='h6' sx={{ fontWeight: "bold", mb: 1, py: 1.5 }}>
-										{sede.nombre}
-									</Typography>
-									<Typography variant='body1' sx={{ color: "text.secondary", mb: 1 }}>
-										{sede.direccion}
-									</Typography>
-									<Typography variant='body1' sx={{ color: "text.secondary", mb: 1 }}>
-										<AccessTimeIcon sx={{ fontSize: 18, mb: -0.4, mr: 0.4 }} />
-										{sede.horario} &nbsp;&nbsp;&nbsp;&nbsp; <PhoneIcon sx={{ fontSize: 16, mb: -0.4, mr: 0.4 }} />
-										{sede.celular}
-									</Typography>
-								</Stack>
-							</motion.div>
-						</Grid>
-						{nextSede && (
-							<Grid item xs={12} md={6}>
-								<motion.div ref={ref4} initial='hidden' animate={inView4 ? "visible" : "hidden"} variants={imageVariantsEntradaDerecha}>
-									<Stack
-										direction='column'
-										spacing={1}
-										alignItems='center'
-										sx={{
-											width: "100%",
-											maxWidth: 400,
-											mx: "auto",
-											textAlign: "center",
-										}}
-									>
-										<IconButton
-											sx={{
-												width: 100,
-												height: 100,
-												border: "2px solid #666",
-												borderRadius: "50%",
-												p: 1,
-												backgroundColor: "#fb8786 ",
-												"&:hover": {
-													backgroundColor: "#e85b5a ",
-												},
-											}}
-										>
-											<HomeIcon sx={{ width: 45, height: 45, color: "white" }} />
-										</IconButton>
-										<Typography variant='h6' sx={{ fontWeight: "bold", mb: 1, py: 1.5 }}>
-											{nextSede.nombre}
-										</Typography>
-										<Typography variant='body1' sx={{ color: "text.secondary", mb: 1 }}>
-											{nextSede.direccion}
-										</Typography>
-										<Typography variant='body1' sx={{ color: "text.secondary", mb: 1 }}>
-											<AccessTimeIcon sx={{ fontSize: 18, mb: -0.4, mr: 0.4 }} />
-											{nextSede.horario} &nbsp;&nbsp;&nbsp;&nbsp; <PhoneIcon sx={{ fontSize: 16, mb: -0.4, mr: 0.4 }} />
-											{nextSede.celular}
-										</Typography>
-									</Stack>
-								</motion.div>
-							</Grid>
-						)}
-					</Grid>
-				);
-			}
-			return null;
-		});
+	const handleOpenModal = (image) => {
+		setSelectedImage(image);
+		setModalOpen(true);
+	};
+
+	const handleCloseModal = () => {
+		setModalOpen(false);
+		setSelectedImage(null);
 	};
 
 	return (
 		<Box sx={{ overflow: "hidden", position: "relative", background: "white", zIndex: 1 }}>
-			<img src={personalizacion?.imagen1} style={{ width: "100%", height: "130vh" }} />
+			<img src={personalizacion?.imagen1} style={{ width: "100%", height: "125vh" }} />
 			<Stack
 				sx={{
 					width: "100%",
-					height: "350px",
+					height: "450px",
 					backgroundColor: "#fff",
-
-					justifyContent: "center", // Centra el contenido horizontalmente
-					alignItems: "center", // Centra el contenido verticalmente
+					justifyContent: "center",
+					alignItems: "center",
 					textAlign: "center",
 					zIndex: 1,
 				}}
 			>
 				<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={imageVariantsEntradaIzquierda}>
-					<Typography variant='h4' sx={{ color: "#333", fontWeight: "bold", mb: 5, width: 700 }}>
+					<Typography variant='h4' sx={{ color: "#333", fontWeight: "bold", mb: 8, width: 700 }}>
 						{personalizacion?.texto1}
 					</Typography>
 				</motion.div>
@@ -183,9 +78,7 @@ const Hombres = () => {
 			<Box
 				sx={{
 					width: "100%",
-
-					//backgroundImage: `url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2ZNV42QVRSFomO9_c4pe9ZOTuz86m9B85lA&s')`,
-					backgroundColor: "#fafaf6 ",
+					backgroundColor: "#fafaf6",
 					backgroundSize: "cover",
 					backgroundPosition: "left",
 					pb: 10,
@@ -193,15 +86,85 @@ const Hombres = () => {
 					zIndex: 1,
 				}}
 			>
-				<Grid container sx={{ maxWidth: 1000, mx: "auto" }}>
-					<Grid item xs={12}>
-						<Typography variant='h3' sx={{ textAlign: "center", pt: 10, pb: 5 }}>
-							SEDES
-						</Typography>
-					</Grid>
-					{renderSedes()}
+				<Typography variant='h3' sx={{ mx: "auto", textAlign: "center", py: 5 }}>
+					GALERÍA
+				</Typography>
+				<Grid container spacing={3} sx={{ maxWidth: 1000, mx: "auto" }}>
+					{personalizacion?.galeria?.map((src, index) => (
+						<Grid item xs={12} sm={6} md={4} key={index}>
+							<motion.div initial={{ opacity: 1, scale: 1 }} whileHover={{ scale: 1.05 }} transition={{ duration: 0.3 }} onClick={() => handleOpenModal(src)} sx={{ cursor: "pointer" }}>
+								<Box
+									component='img'
+									src={src}
+									alt={`Gallery Image ${index + 1}`}
+									sx={{
+										width: "100%",
+										height: 250,
+										borderRadius: 2,
+										boxShadow: 3,
+										transition: "transform 0.3s ease",
+										objectFit: "cover",
+									}}
+								/>
+							</motion.div>
+						</Grid>
+					))}
 				</Grid>
 			</Box>
+
+			{/* Modal for displaying the full-size image */}
+			<Modal
+				open={modalOpen}
+				onClose={handleCloseModal}
+				sx={{
+					display: "flex",
+					alignItems: "center",
+					justifyContent: "center",
+				}}
+			>
+				<Box
+					sx={{
+						position: "relative",
+						maxWidth: "90%",
+						maxHeight: "90%",
+						backgroundColor: "#fff",
+						borderRadius: 2,
+						boxShadow: 3,
+						overflow: "hidden",
+						p: 1,
+					}}
+				>
+					<Box
+						component='img'
+						src={selectedImage}
+						alt='Selected'
+						sx={{
+							width: "auto",
+							height: "auto", // Ajusta la altura para mantener la proporción de la imagen
+							maxWidth: "100%",
+							maxHeight: "100%",
+							display: "block",
+							objectFit: "contain", // Asegura que la imagen sea visible completamente
+						}}
+					/>
+					<Typography
+						onClick={handleCloseModal}
+						sx={{
+							position: "absolute",
+							top: 0,
+							right: 15,
+							fontSize: 40, // Aumenta el tamaño del icono
+							cursor: "pointer",
+							color: "#000",
+							"&:hover": {
+								color: "#f00",
+							},
+						}}
+					>
+						&times;
+					</Typography>
+				</Box>
+			</Modal>
 		</Box>
 	);
 };

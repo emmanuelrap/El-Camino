@@ -31,24 +31,23 @@ const Encabezado = ({ personalizacion }) => {
 
 			<Box
 				position='absolute'
-				top='70%'
-				left='40%'
+				bottom='5%'
+				right='3%'
 				transform='translate(-50%, -50%)'
 				textAlign='center'
 				sx={{
 					color: "white",
 					backgroundColor: "rgba(0, 0, 0, 0.6)",
-					padding: 1,
+					padding: 2,
 					borderRadius: 4,
 					zIndex: 2,
 				}}
 			>
-				{" "}
 				<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants}>
-					<Typography variant='h2' component='h1' sx={{ fontWeight: "bold" }}>
+					<Typography variant='h3' component='h1' sx={{ fontWeight: "bold", color: "#EEE" }}>
 						{personalizacion?.texto1}
 					</Typography>
-					<Typography sx={{ letterSpacing: 5 }} variant='h5'>
+					<Typography sx={{ letterSpacing: 5, color: "#ccc" }} variant='h5'>
 						{personalizacion?.texto2}
 					</Typography>{" "}
 				</motion.div>

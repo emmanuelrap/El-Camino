@@ -72,7 +72,7 @@ function AppRoutes({ isInDesktop, isFullscreen, enterFullscreen, exitFullscreen 
 					<Route path='/se-parte/matrimonios' element={<Matrimonios />} />
 					<Route path='/se-parte/mujeres' element={<Mujeres />} />
 					<Route path='/se-parte/hombres' element={<Hombres />} />
-					<Route path='/contacto' element={<Contacto />} />
+					<Route path='/ayuda' element={<Contacto />} />
 					<Route path='/tickets/:restOfUrl' element={<Ticket />} />
 					<Route path='/administracion/asistentes' element={<TablaAsistentesEvento />} />
 					<Route path='/administracion' element={<Administracion setShowFooter={setShowFooter} />} />
