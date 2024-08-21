@@ -37,7 +37,7 @@ const Eventos = () => {
 						<Avatar src='' alt='Imagen seleccionada' sx={{ width: 400, height: 200, borderRadius: 2 }} />
 					</Box>
 				)}
-				<Button variant='contained' component='label' sx={{ marginTop: 2 }}>
+				<Button variant='outlined' component='label' sx={{ marginTop: 2 }}>
 					Subir Imagen Principal
 					<input
 						type='file'

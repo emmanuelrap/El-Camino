@@ -101,15 +101,6 @@ const Seccion4 = ({ personalizacion }) => {
 				backgroundColor: "rgba(0, 0, 0, 0.8)",
 			},
 		},
-		gridItem: {
-			position: "relative",
-			display: "flex",
-			alignItems: "flex-end",
-			justifyContent: "center",
-			borderLeft: 1,
-			borderColor: "#CCC",
-			height: "100%",
-		},
 	};
 
 	const handleMouseEnter = (index, image) => {
@@ -138,7 +129,14 @@ const Seccion4 = ({ personalizacion }) => {
 					ubicacion: "https://maps.google.com/?q=Avenida+Puebla+32,+Cp+56400+Los+Reyes+Acaquilpan,+Estado+de+México,+Mexico,+56400",
 				},
 			].map((item, index) => (
-				<Grid item xs={6} sx={styles.gridItem} key={index} onMouseEnter={() => handleMouseEnter(index, item.image)} onMouseLeave={handleMouseLeave}>
+				<Grid
+					item
+					xs={6}
+					sx={{ position: "relative", display: "flex", alignItems: "flex-end", justifyContent: "center", borderLeft: index == 0 ? 0 : 1, borderColor: "#CCC", height: "100%" }}
+					key={index}
+					onMouseEnter={() => handleMouseEnter(index, item.image)}
+					onMouseLeave={handleMouseLeave}
+				>
 					<Typography
 						sx={{
 							...styles.text,

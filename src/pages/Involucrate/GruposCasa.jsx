@@ -24,13 +24,13 @@ const GruposCasa = () => {
 	});
 
 	const textVariants = {
-		hidden: { opacity: 0, y: 40 },
+		hidden: { opacity: 0, y: 25 },
 		visible: { opacity: 1, y: 0, transition: { duration: 1 } },
 	};
 
 	const textVariants2 = {
 		hidden: { opacity: 0, y: 80 },
-		visible: { opacity: 1, y: 0, transition: { duration: 2 } },
+		visible: { opacity: 1, y: 0, transition: { duration: 1.5 } },
 	};
 
 	useEffect(() => {
@@ -55,7 +55,8 @@ const GruposCasa = () => {
 					<Box
 						sx={{
 							width: "100%",
-							height: "100vh",
+							height: "120vh",
+							objectFit: "cover",
 							background: "#fff",
 							backgroundSize: "cover",
 							backgroundPosition: "left",

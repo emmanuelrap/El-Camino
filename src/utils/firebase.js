@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import { v4 as genID } from "uuid";
 import { toSentenceCase } from "./strings";
 
+// 1 Imagen
 export const handleImageUpload = async (e, urlImage,idDocumento,propertyToUpdate, setIsLoadingApp, setReload) => {
      console.log("[ejecución] handleImageUpload()",urlImage,idDocumento,propertyToUpdate)
   try {
@@ -27,6 +28,20 @@ export const handleImageUpload = async (e, urlImage,idDocumento,propertyToUpdate
   }
 };
 
+// ARRAY de imagenes
+export const handleImagesUpload = async (file, urlImage,idDocumento,propertyToUpdate, setIsLoadingApp,setReload) => {
+  try {
+    const archivo = file;
+    setIsLoadingApp(false);
+    await handleSubirImagenes(archivo, urlImage,idDocumento,propertyToUpdate, setIsLoadingApp,setReload);
+  } catch (generalError) {
+    toast.error("Ha ocurrido un error durante el proceso de carga de imagen.");
+    setIsLoadingApp(false);
+    console.error("Error general en handleImageUpload:", generalError);
+  }
+};
+
+// 1 Imagen
 export const handleSubirImagen = async (file, urlImage,idDocumento,propertyToUpdate, setIsLoadingApp, setReload) => {
     console.log("handleImageUpload()")
   try {
@@ -49,7 +64,33 @@ export const handleSubirImagen = async (file, urlImage,idDocumento,propertyToUpd
   }
 };
 
+
+// ARRAY de imagenes
+export const handleSubirImagenes = async (file, urlImage,idDocumento,propertyToUpdate, setIsLoadingApp,setReload) => {
+    console.log("handleImageUpload()")
+  try {
+    const dataImgUp = await uploadImageFirestore(file,idDocumento);
+    const newUrl = dataImgUp.url;
+    const body={
+     // url: urlImage, // URL a buscar en el documento
+      newData: newUrl, // Nueva url para reemplazar
+      idDocumento:idDocumento,
+      propertyToUpdate:propertyToUpdate
+    }
+    await axios.patch(import.meta.env.VITE_PERSONALIZATIONS_URL + "-add-image", body);
+
+    toast.success("Imagen Guardada.");
+  } catch (error) {
+    toast.error("Error al subir Archivo.");
+    console.error(error);
+  } finally {
+    setIsLoadingApp(false); // Oculta el indicador de carga
+    setReload((prev) => !prev);
+  }
+};
+
 export const uploadImageFirestore = async (file,idDocumento) => {
+  console.log("[ejecucion] uploadImageFirestore")
   try {
    const folder=await toSentenceCase(idDocumento);
     const id = genID();

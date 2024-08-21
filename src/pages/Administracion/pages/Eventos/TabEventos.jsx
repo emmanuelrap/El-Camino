@@ -180,6 +180,15 @@ const Example = ({ setProductSelected }) => {
 				size: 50,
 			},
 			{
+				accessorKey: "additionalInfo.order",
+				header: "Secuencia",
+				muiEditTextFieldProps: {
+					required: true,
+				},
+				size: 50,
+			},
+
+			{
 				accessorKey: "startDate",
 				header: "Fecha",
 				size: 50,
@@ -567,6 +576,13 @@ const Example = ({ setProductSelected }) => {
 								type='number'
 								value={formData.additionalInfo.columns}
 								onChange={(e) => setFormData({ ...formData, additionalInfo: { ...formData.additionalInfo, columns: e.target.value } })}
+								sx={{ ml: 0.5 }}
+							/>
+							<TextField
+								label='Secuencia'
+								type='number'
+								value={formData.additionalInfo.order}
+								onChange={(e) => setFormData({ ...formData, additionalInfo: { ...formData.additionalInfo, order: e.target.value } })}
 								sx={{ ml: 0.5 }}
 							/>
 						</Stack>

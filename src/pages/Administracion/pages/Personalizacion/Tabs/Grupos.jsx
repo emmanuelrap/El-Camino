@@ -78,7 +78,7 @@ const Grupos = () => {
 							<Avatar src='' alt='Imagen seleccionada' sx={{ width: 400, height: 150, borderRadius: 1 }} />
 						</Box>
 					)}
-					<Button variant='contained' component='label' sx={{ marginTop: 2, mx: "auto" }}>
+					<Button variant='outlined' component='label' sx={{ marginTop: 2, mx: "auto" }}>
 						Subir Imagen Principal
 						<input
 							type='file'

@@ -116,7 +116,8 @@ const Dar = () => {
 				sx={{
 					position: "relative",
 					alignItems: "center",
-					height: "100vh",
+					height: "120vh",
+					objectFit: "cover",
 					px: { xs: 2, md: 5 },
 					overflow: "hidden",
 					"&::before": {
@@ -159,16 +160,17 @@ const Dar = () => {
 					</motion.div>
 				</Stack>
 			</Box>
+			{/* FORMULARIO E IMAGENES */}
 			<Grid container sx={{ textAlign: "center", background: "#fafaf6 ", pb: 10, pt: 5 }}>
 				<Grid xs={6} sx={{ mx: "auto", mt: 5, pl: 8 }}>
 					<Paper elevation={0} sx={{ p: 3 }}>
 						<Paper sx={{ p: 3 }}>
 							<Box>
-								<Typography variant='h5'>Tus donaciones nos ayudan a seguir </Typography>
+								<Typography variant='h5'>{personalizacion?.texto3} </Typography>
 							</Box>
 							<Divider sx={{ my: 3 }} />
 							<Stack direction={"column"}>
-								<Typography>Selecciona primero el monto de tu ofrenda o diezmo, en la siguiente sección podrás elegir en qué deseas que se utilice.</Typography>
+								<Typography>{personalizacion?.texto4}</Typography>
 								<TextField
 									inputRef={textFieldRef}
 									label='Cantidad a donar'
@@ -266,24 +268,7 @@ const Dar = () => {
 										</Button>
 									</Grid>
 								</Grid>
-								{/* <Box sx={{ my: 2 }}>
-									<FormControlLabel
-										control={
-											<Checkbox
-												checked={isRecurrentPay}
-												onChange={(e) => setIsRecurrentPay(e.target.checked)}
-												color='primary' // Puedes cambiar el color si lo deseas
-											/>
-										}
-										label='Donar mensualmente'
-									/>
 
-									{isRecurrentPay && (
-										<Typography variant='body2' sx={{ mb: 2 }}>
-											La cantidad seleccionada se pagará mensualmente
-										</Typography>
-									)}
-								</Box> */}
 								<Button variant='contained' sx={{ py: 2, mb: 4, width: "70%", mx: "auto", mt: 5 }} onClick={handleContinuar}>
 									Continuar <ArrowForwardIosIcon sx={{ fontSize: "1rem", ml: 1 }} />
 								</Button>
@@ -297,9 +282,9 @@ const Dar = () => {
 					</Paper>
 				</Grid>
 				<Grid xs={6} sx={{ pt: 15, px: 5 }}>
-					<Avatar src='https://lacorriente.com/wp-content/uploads/2021/11/misioneros.jpg' sx={{ borderRadius: 5, width: 400, height: 300, mx: "auto" }} />
-					<Avatar src='https://soledaddurazo.com/storage/2022/01/istock-1126440349.jpg' sx={{ borderRadius: 5, width: 300, height: 300, mt: -8 }} />
-					<Avatar src='https://omp.es/wp-content/uploads/2022/09/misioneros01-1024x480.jpg' sx={{ borderRadius: 5, width: 300, height: 200, mx: "auto", mt: -8 }} />
+					{personalizacion?.galeria[0] && <Avatar src={personalizacion?.galeria[0]} sx={{ borderRadius: 5, width: 400, height: 300, mx: "auto" }} />}
+					{personalizacion?.galeria[1] && <Avatar src={personalizacion?.galeria[1]} sx={{ borderRadius: 5, width: 300, height: 300, mt: -8 }} />}
+					{personalizacion?.galeria[2] && <Avatar src={personalizacion?.galeria[2]} sx={{ borderRadius: 5, width: 300, height: 200, mx: "auto", mt: -8 }} />}
 				</Grid>
 			</Grid>
 			<Grid container>
@@ -355,9 +340,9 @@ const Dar = () => {
 			<Stack direction={"row"} sx={{ background: "#fff  ", alignItems: "center", justifyContent: "center", height: "80vh" }}>
 				<Typography variant='h2' sx={{ maxWidth: 500, textAlign: "center", color: "#888" }}>
 					<strong>
-						<span style={{ color: "#555" }}> {personalizacion?.texto3}</span>
+						<span style={{ color: "#555" }}> {personalizacion?.texto5}</span>
 					</strong>{" "}
-					{personalizacion?.texto4}
+					{personalizacion?.texto6}
 				</Typography>
 				<Avatar src='/images/gracias/gracias-mano.png' sx={{ width: 200, height: "AUTO", borderRadius: 0, ml: 5 }} />
 			</Stack>

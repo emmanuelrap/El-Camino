@@ -166,11 +166,11 @@ function App() {
 				<FirstLoader showBackdrop={isFirstLoadingApp} />
 				<FirstLoaderTabs showBackdrop={isFirstLoadingTabsApp} />
 
-				<>
+				{/* <>
 					{showFloatingButtons && (
 						<FloatingButton isFullscreen={isFullscreen} exitFullscreen={exitFullscreen} enterFullscreen={enterFullscreen} handleClickFloatingButton={handleClickFloatingButton} />
 					)}
-				</>
+				</> */}
 			</Box>
 		</ThemeProvider>
 	);

@@ -6,6 +6,7 @@ import PreviewIcon from "@mui/icons-material/Preview";
 import { updatePersonalization } from "../../../../../api/updates";
 import { handleImageUpload } from "../../../../../utils/firebase";
 import { toast } from "react-toastify";
+import ImagesUploader from "../../../../../components/atoms/ImagesUploader";
 
 const Nosotros = () => {
 	const { personalizacion, setReload } = usePersonalization("NOSOTROS");
@@ -19,6 +20,9 @@ const Nosotros = () => {
 		texto6: "",
 		texto7: "",
 		texto8: "",
+		texto9: "",
+		texto10: "",
+		texto11: "",
 	});
 
 	useEffect(() => {
@@ -32,6 +36,9 @@ const Nosotros = () => {
 				texto6: personalizacion.texto6,
 				texto7: personalizacion.texto7,
 				texto8: personalizacion.texto8,
+				texto9: personalizacion.texto9,
+				texto10: personalizacion.texto10,
+				texto11: personalizacion.texto11,
 			});
 		}
 	}, [personalizacion]);
@@ -108,88 +115,29 @@ const Nosotros = () => {
 				<Box sx={{ marginBottom: 2 }}>
 					<TextField margin='dense' size='small' label='Titulo' variant='outlined' fullWidth value={textos.texto3} onChange={(e) => handleTextChange(e, "texto3")} />
 					<TextField multiline rows={3} margin='dense' size='small' label='Descripción' variant='outlined' fullWidth value={textos.texto4} onChange={(e) => handleTextChange(e, "texto4")} />
-					<Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 2 }}>
-						{personalizacion?.imagen2 ? (
-							<Box sx={{ display: "flex", justifyContent: "center", marginTop: 2 }}>
-								<Avatar src={personalizacion?.imagen2} alt='Imagen seleccionada' sx={{ width: 400, height: 150, borderRadius: 1 }} />
-							</Box>
-						) : (
-							<Box sx={{ display: "flex", justifyContent: "center", marginTop: 2 }}>
-								<Avatar src='' alt='Imagen seleccionada' sx={{ width: 400, height: 150, borderRadius: 1 }} />
-							</Box>
-						)}
-						<Button variant='contained' component='label' sx={{ marginTop: 2 }}>
-							Subir Imagen
-							<input
-								type='file'
-								accept='image/*'
-								hidden
-								onChange={(e) => {
-									handleImageUpload(e, personalizacion?.imagen2, "NOSOTROS", "imagen2", setIsLoadingApp, setReload);
-								}}
-							/>
-						</Button>
-					</Box>
+					<TextField multiline rows={3} margin='dense' size='small' label='Descripción' variant='outlined' fullWidth value={textos.texto5} onChange={(e) => handleTextChange(e, "texto5")} />
+
+					<ImagesUploader idDocumento={"NOSOTROS"} propertyToUpdate={"imagen2"} arrayImages={personalizacion?.imagen2} setReload={setReload} />
 				</Box>
 
 				<Divider sx={{ mb: 1, mt: 5 }}>
 					<Chip label='2da Sección  ' />
 				</Divider>
 				<Box sx={{ marginBottom: 2 }}>
-					<TextField margin='dense' size='small' label='Titulo' variant='outlined' fullWidth value={textos.texto5} onChange={(e) => handleTextChange(e, "texto5")} />
-					<TextField multiline rows={3} margin='dense' size='small' label='Descripción' variant='outlined' fullWidth value={textos.texto6} onChange={(e) => handleTextChange(e, "texto6")} />
-					<Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 2 }}>
-						{personalizacion?.imagen3 ? (
-							<Box sx={{ display: "flex", justifyContent: "center", marginTop: 2 }}>
-								<Avatar src={personalizacion?.imagen3} alt='Imagen seleccionada' sx={{ width: 400, height: 150, borderRadius: 1 }} />
-							</Box>
-						) : (
-							<Box sx={{ display: "flex", justifyContent: "center", marginTop: 2 }}>
-								<Avatar src='' alt='Imagen seleccionada' sx={{ width: 400, height: 150, borderRadius: 1 }} />
-							</Box>
-						)}
-						<Button variant='contained' component='label' sx={{ marginTop: 2 }}>
-							Subir Imagen
-							<input
-								type='file'
-								accept='image/*'
-								hidden
-								onChange={(e) => {
-									handleImageUpload(e, personalizacion?.imagen3, "NOSOTROS", "imagen3", setIsLoadingApp, setReload);
-								}}
-							/>
-						</Button>
-					</Box>
+					<TextField margin='dense' size='small' label='Titulo' variant='outlined' fullWidth value={textos.texto6} onChange={(e) => handleTextChange(e, "texto6")} />
+					<TextField multiline rows={3} margin='dense' size='small' label='Descripción' variant='outlined' fullWidth value={textos.texto7} onChange={(e) => handleTextChange(e, "texto7")} />
+					<TextField multiline rows={3} margin='dense' size='small' label='Descripción' variant='outlined' fullWidth value={textos.texto8} onChange={(e) => handleTextChange(e, "texto8")} />
+					<ImagesUploader idDocumento={"NOSOTROS"} propertyToUpdate={"imagen3"} arrayImages={personalizacion?.imagen3} setReload={setReload} />
 				</Box>
 
 				<Divider sx={{ mb: 1, mt: 5 }}>
 					<Chip label='3er Sección  ' />
 				</Divider>
 				<Box sx={{ marginBottom: 2 }}>
-					<TextField margin='dense' size='small' label='Titulo' variant='outlined' fullWidth value={textos.texto7} onChange={(e) => handleTextChange(e, "texto7")} />
-					<TextField multiline rows={3} margin='dense' size='small' label='Descripción' variant='outlined' fullWidth value={textos.texto8} onChange={(e) => handleTextChange(e, "texto8")} />
-					<Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 2 }}>
-						{personalizacion?.imagen4 ? (
-							<Box sx={{ display: "flex", justifyContent: "center", marginTop: 2 }}>
-								<Avatar src={personalizacion?.imagen4} alt='Imagen seleccionada' sx={{ width: 400, height: 150, borderRadius: 1 }} />
-							</Box>
-						) : (
-							<Box sx={{ display: "flex", justifyContent: "center", marginTop: 2 }}>
-								<Avatar src='' alt='Imagen seleccionada' sx={{ width: 400, height: 150, borderRadius: 1 }} />
-							</Box>
-						)}
-						<Button variant='contained' component='label' sx={{ marginTop: 2 }}>
-							Subir Imagen
-							<input
-								type='file'
-								accept='image/*'
-								hidden
-								onChange={(e) => {
-									handleImageUpload(e, personalizacion?.imagen4, "NOSOTROS", "imagen4", setIsLoadingApp, setReload);
-								}}
-							/>
-						</Button>
-					</Box>
+					<TextField margin='dense' size='small' label='Titulo' variant='outlined' fullWidth value={textos.texto9} onChange={(e) => handleTextChange(e, "texto9")} />
+					<TextField multiline rows={3} margin='dense' size='small' label='Descripción' variant='outlined' fullWidth value={textos.texto10} onChange={(e) => handleTextChange(e, "texto10")} />
+					<TextField multiline rows={3} margin='dense' size='small' label='Descripción' variant='outlined' fullWidth value={textos.texto11} onChange={(e) => handleTextChange(e, "texto11")} />
+					<ImagesUploader idDocumento={"NOSOTROS"} propertyToUpdate={"imagen4"} arrayImages={personalizacion?.imagen4} setReload={setReload} />
 				</Box>
 				<Divider sx={{ mb: 2, mt: 5 }}>
 					<Chip label='Guardar' />

@@ -156,7 +156,7 @@ const Ayuda = () => (
 				</Typography>
 			</a>
 			<a
-				href='https://www.google.com/maps/d/embed?mid=1LuIppjjcTyJJyeX1YT0qC3zgrjzSyBuU'
+				href='https://www.google.com/maps?q=Campaña+del+Ébano+1817,+U.H.+Vicente+Guerrero,+Iztapalapa,+09200+Ciudad+de+México,+CDMX'
 				style={{ textDecoration: "none" }}
 				sx={{
 					"&:hover": {
@@ -166,7 +166,7 @@ const Ayuda = () => (
 				}}
 			>
 				<Typography variant='body1' sx={{ color: "#ffffff", lineHeight: 2.5 }}>
-					Ubicaciones
+					Ubicación
 				</Typography>
 			</a>
 			<a href='/#/dar' style={{ textDecoration: "none" }}>
@@ -175,22 +175,22 @@ const Ayuda = () => (
 				</Typography>
 			</a>
 
-			<a href='/#/administracion' style={{ textDecoration: "none" }}>
+			{/* <a href='/#/administracion' style={{ textDecoration: "none" }}>
 				<Typography onClick={() => scrollToTop()} variant='body1' sx={{ color: "#ffffff", lineHeight: 2.5 }}>
 					Login
 				</Typography>
-			</a>
+			</a> */}
 		</Stack>
 	</Box>
 );
 
-const ContactPage = ({ isInDesktop }) => {
+const ContactPage = () => {
 	return (
 		<Box sx={{ background: "#000", pt: 20, mb: { xs: -3.5, sm: 0 } }}>
 			<Box sx={{ textAlign: "center", position: "relative" }}>
 				<img src='/icons/el-camino-logo2.png' height={"80px"} alt='Animazing Logo' />
 				<br /> <br />
-				<Grid container sx={{ maxWidth: 1200, m: "auto", justifyContent: "space-between", pl: "13%" }}>
+				<Grid container sx={{ maxWidth: 1200, m: "auto", justifyContent: "space-between", pl: "16%" }}>
 					{/* Columna 1: Categorías */}
 					<Grid item xs={12} sm={4}>
 						<Contacto />
@@ -205,10 +205,10 @@ const ContactPage = ({ isInDesktop }) => {
 					</Grid>
 				</Grid>
 			</Box>
-			<Box sx={{ backgroundColor: "#021024", textAlign: "center", py: 1, width: "100%", mt: 5 }}>
-				<Typography variant='body2' sx={{ color: "white", fontWeight: "bold", lineHeight: 2.5 }}>
+			<Box sx={{ backgroundColor: "#021024", textAlign: "left", py: 1, width: "100%", mt: 3 }}>
+				<Typography variant='body2' sx={{ color: "white", fontWeight: "bold", lineHeight: 2 }}>
 					&copy; {new Date().getFullYear()}{" "}
-					<a href='https://www.garmon.com.mx' style={{ color: "white", fontWeight: "bold", lineHeight: 2.5 }}>
+					<a href='https://www.garmon.com.mx' style={{ color: "white", fontWeight: "bold", lineHeight: 2 }}>
 						Garmon Solutions
 					</a>
 				</Typography>

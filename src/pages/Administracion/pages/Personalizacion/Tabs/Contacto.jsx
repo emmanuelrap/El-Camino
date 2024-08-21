@@ -6,6 +6,7 @@ import PreviewIcon from "@mui/icons-material/Preview";
 import { updatePersonalization } from "../../../../../api/updates";
 import { handleImageUpload } from "../../../../../utils/firebase";
 import { toast } from "react-toastify";
+import ImagesUploader from "../../../../../components/atoms/ImagesUploader";
 
 const Contacto = () => {
 	const { personalizacion, setReload } = usePersonalization("CONTACTO");
@@ -13,6 +14,8 @@ const Contacto = () => {
 	const [textos, setTextos] = useState({
 		texto1: "",
 		texto2: "",
+		texto3: "",
+		texto4: "",
 	});
 
 	useEffect(() => {
@@ -20,6 +23,8 @@ const Contacto = () => {
 			setTextos({
 				texto1: personalizacion.texto1,
 				texto2: personalizacion.texto2,
+				texto3: personalizacion.texto3,
+				texto4: personalizacion.texto4,
 			});
 		}
 	}, [personalizacion]);
@@ -91,9 +96,20 @@ const Contacto = () => {
 					<Chip label='Formulario ' />
 				</Divider>
 				<Box sx={{ marginBottom: 2 }}>
-					<TextField margin='dense' size='small' label='Subtítulo' variant='outlined' fullWidth value={textos.texto1} onChange={(e) => handleTextChange(e, "texto1")} required />
-					<TextField margin='dense' size='small' label='Título' variant='outlined' fullWidth value={textos.texto2} onChange={(e) => handleTextChange(e, "texto2")} required />
+					<TextField margin='dense' size='small' label='Título Seccion' variant='outlined' fullWidth value={textos.texto1} onChange={(e) => handleTextChange(e, "texto1")} />
+					<TextField margin='dense' size='small' label='Título Párrafo' variant='outlined' fullWidth value={textos.texto2} onChange={(e) => handleTextChange(e, "texto2")} />
+					<TextField margin='dense' size='small' label='Subtítulo Párrafo' variant='outlined' fullWidth value={textos.texto3} onChange={(e) => handleTextChange(e, "texto3")} />
 				</Box>
+
+				{/* ==== FOTOS ==== */}
+				<ImagesUploader idDocumento={"CONTACTO"} propertyToUpdate={"galeria"} arrayImages={personalizacion?.galeria} setReload={setReload} maxLength={3} />
+
+				{/* ==== SECCION 2 ==== */}
+				<Divider sx={{ mb: 2, mt: 5 }}>
+					<Chip label='Seccion 2' />
+				</Divider>
+
+				<TextField margin='dense' size='small' label='Subtítulo Párrafo' variant='outlined' fullWidth value={textos.texto4} onChange={(e) => handleTextChange(e, "texto4")} />
 				<Divider sx={{ mb: 2, mt: 5 }}>
 					<Chip label='Guardar' />
 				</Divider>

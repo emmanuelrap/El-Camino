@@ -10,7 +10,7 @@ const scrollbarStyles = `
   /* Estilo del scrollbar */
   ::-webkit-scrollbar {
     width: 6px; 
-    background-color: #1f1f1f;
+    background-color: #fff;
   }
 
   ::-webkit-scrollbar:horizontal {
@@ -20,7 +20,7 @@ const scrollbarStyles = `
 
   /* Estilo del thumb (la parte que puedes arrastrar) */
   ::-webkit-scrollbar-thumb {
-    background-color: #fff;  /* Color del thumb */
+    background-color: #E2b753;  /* Color del thumb */
     border-radius: 8px; /* Radio de borde del thumb */
   }
 

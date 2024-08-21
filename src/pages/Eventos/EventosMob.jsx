@@ -46,14 +46,14 @@ const EventosMob = () => {
 			{/* BANNER */}
 			<Box
 				sx={{
-					height: "35vh",
+					height: "40vh",
 					overflow: "hidden",
 					position: "relative",
 					zIndex: 1,
 					background: "#FFF",
 				}}
 			>
-				<img src={personalizacion?.imagen1} style={{ width: "100%" }} />
+				<img src={personalizacion?.imagen1} style={{ width: "100%", height: "40vh", objectFit: "cover" }} />
 			</Box>
 			<Box
 				position='absolute'

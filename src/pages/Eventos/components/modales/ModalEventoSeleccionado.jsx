@@ -30,7 +30,7 @@ import PersonIcon from "@mui/icons-material/Person";
 import { useAppContext } from "../../../../context/AppProvider";
 
 const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEvent }) => {
-	const { setIsLoadingApp } = useAppContext();
+	const { setIsLoadingApp, isInDesktop } = useAppContext();
 	const navigate = useNavigate();
 	const [cantidadBoletos, setCantidadBoletos] = useState(1);
 	const [otroCantidad, setOtroCantidad] = useState(false);
@@ -216,7 +216,7 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 					alignItems: "center",
 					background: "#002e82",
 					color: "white",
-					height: 50,
+					height: 70,
 				}}
 			>
 				<h3>{selectedEvent?.title}</h3>
@@ -231,17 +231,17 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 						color: (theme) => theme.palette.grey[500],
 					}}
 				>
-					<CloseIcon sx={{ fontSize: 35 }} />
+					<CloseIcon sx={{ fontSize: 40 }} />
 				</IconButton>
 			</DialogTitle>
 			<DialogContent sx={{ mt: 1 }}>
 				<Tabs value={tabIndex} onChange={(event, newValue) => setTabIndex(newValue)} sx={{ mb: 1, mt: -1 }}>
-					<Tab label='Detalles del Evento' />
+					<Tab label='Detalles ' />
 					{selectedEvent?.info_event?.price && <Tab label='Comprar Boletos' />}
 				</Tabs>
 				{tabIndex === 0 && (
-					<Box sx={{ display: "flex", flexDirection: "row" }}>
-						<Box sx={{ flex: "1.5", paddingRight: 1 }}>
+					<Box sx={{ display: "flex", flexDirection: isInDesktop ? "row" : "column" }}>
+						<Box sx={{ flex: "1.5", paddingRight: isInDesktop ? 1 : 0 }}>
 							<img
 								src={selectedEvent?.image.url}
 								alt={selectedEvent?.title}
@@ -255,7 +255,7 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 						<Box
 							sx={{
 								flex: "1",
-								paddingLeft: 2,
+								paddingLeft: isInDesktop ? 2 : 0,
 								display: "flex",
 								flexDirection: "column",
 							}}
@@ -296,7 +296,7 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 								</Tooltip>
 								<Divider sx={{ my: 2 }} />
 								{selectedEvent?.info_event.price !== 0 && (
-									<Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+									<Box sx={{ display: "flex", flexDirection: "row" }}>
 										<FormControl sx={{ width: 120 }}>
 											<TextField
 												label='Cantidad'
@@ -311,7 +311,7 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 											/>
 										</FormControl>
 
-										<Button variant='contained' color='primary' sx={{ width: "75%" }} onClick={handleContinuar}>
+										<Button variant='contained' color='primary' sx={{ width: "75%", ml: 1 }} onClick={handleContinuar}>
 											Continuar
 										</Button>
 									</Box>
@@ -325,10 +325,11 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 						sx={{
 							display: "flex",
 							flexDirection: "column",
-							gap: 1,
+							gap: isInDesktop ? 1 : 0,
 							maxWidth: 500,
 							m: "auto",
-							p: 3,
+							px: isInDesktop ? 3 : 2,
+							py: 2,
 							borderRadius: 2,
 							boxShadow: 3,
 							backgroundColor: "#f5f5f5",
@@ -337,55 +338,53 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 						<Divider sx={{ mb: 1 }}>
 							<Chip label='Datos de la Compra' />
 						</Divider>
-						<Paper elevation={2} sx={{ padding: 2 }}>
+
+						<TextField
+							size='small'
+							fullWidth
+							label='Nombre Completo'
+							name='nombre'
+							value={mainCostumer}
+							onChange={(e) => {
+								const filteredValue = e.target.value.replace(/[0-9]/g, "");
+								setMainCostumer(filteredValue);
+							}}
+							variant='outlined'
+							sx={{ mb: isInDesktop ? 0 : 1 }}
+						/>
+						<Stack direction={isInDesktop ? "row" : "column"} spacing={1}>
 							<TextField
 								size='small'
 								fullWidth
-								label='Nombre Completo'
-								name='nombre'
-								value={mainCostumer}
+								label='Teléfono (10 dígitos)'
+								name='telefono'
+								value={telephoneMainCostumer}
 								onChange={(e) => {
-									const filteredValue = e.target.value.replace(/[0-9]/g, "");
-									setMainCostumer(filteredValue);
+									if (e.target.value.length <= 10) {
+										const filteredValue = e.target.value.replace(/[^0-9]/g, "");
+										setTelephoneMainCostumer(filteredValue);
+									}
 								}}
 								variant='outlined'
-								sx={{ mb: 1 }}
 							/>
-							<Stack direction='row' spacing={1}>
-								<TextField
-									size='small'
-									fullWidth
-									label='Teléfono (10 dígitos)'
-									name='telefono'
-									value={telephoneMainCostumer}
-									onChange={(e) => {
-										if (e.target.value.length <= 10) {
-											const filteredValue = e.target.value.replace(/[^0-9]/g, "");
-											setTelephoneMainCostumer(filteredValue);
-										}
-									}}
-									variant='outlined'
-								/>
-								<TextField size='small' fullWidth label='Correo Electrónico' name='correo' value={emailMainCostumer} onChange={(e) => setEmailMainCostumer(e.target.value)} variant='outlined' />
-							</Stack>
-						</Paper>
+							<TextField size='small' fullWidth label='Correo Electrónico' name='correo' value={emailMainCostumer} onChange={(e) => setEmailMainCostumer(e.target.value)} variant='outlined' />
+						</Stack>
+
 						<br />
 						<Divider sx={{ mb: 1 }}>
 							<Chip label='Datos de los Asistentes' />
 						</Divider>
 						{/* Mapeo de los inputs para cada boleto */}
 						{formData.map((ticket, index) => (
-							<Box key={index} sx={{ flexGrow: 1, paddingX: 3, mb: 1 }}>
-								<Paper elevation={2} sx={{ padding: 2 }}>
-									<Typography gutterBottom sx={{ fontWeight: "bold" }}>
-										Boleto #{index + 1}
-									</Typography>
-									<TextField size='small' fullWidth label='Nombre Completo' name='nombre' value={ticket.nombre} onChange={(e) => handleInputChange(index, e)} variant='outlined' sx={{ mb: 1 }} />
-									<Stack direction='row' spacing={1}>
-										<TextField size='small' fullWidth label='Teléfono (10 dígitos)' name='telefono' value={ticket.telefono} onChange={(e) => handleInputChange(index, e)} variant='outlined' />
-										<TextField size='small' fullWidth label='Correo Electrónico' name='correo' value={ticket.correo} onChange={(e) => handleInputChange(index, e)} variant='outlined' />
-									</Stack>
-								</Paper>
+							<Box key={index} sx={{ flexGrow: 1, mb: 1 }}>
+								<Typography gutterBottom sx={{ fontWeight: "bold" }}>
+									Boleto #{index + 1}
+								</Typography>
+								<TextField size='small' fullWidth label='Nombre Completo' name='nombre' value={ticket.nombre} onChange={(e) => handleInputChange(index, e)} variant='outlined' sx={{ mb: 1 }} />
+								<Stack direction={isInDesktop ? "row" : "column"} spacing={1}>
+									<TextField size='small' fullWidth label='Teléfono (10 dígitos)' name='telefono' value={ticket.telefono} onChange={(e) => handleInputChange(index, e)} variant='outlined' />
+									<TextField size='small' fullWidth label='Correo Electrónico' name='correo' value={ticket.correo} onChange={(e) => handleInputChange(index, e)} variant='outlined' />
+								</Stack>
 							</Box>
 						))}
 						<Divider sx={{ mb: 1, mt: 3 }}>
@@ -400,7 +399,7 @@ const ModalEventoSeleccionado = ({ setImageModalOpen, imageModalOpen, selectedEv
 						<Typography variant='body1' gutterBottom sx={{ mt: -1 }}>
 							Total a Pagar:<strong> ${totalAPagar}</strong>
 						</Typography>
-						<Divider sx={{ mb: 1 }}>
+						<Divider sx={{ my: 2 }}>
 							<Chip label='Método de pago' />
 						</Divider>
 						<Stack direction={"column"} gap={1}>

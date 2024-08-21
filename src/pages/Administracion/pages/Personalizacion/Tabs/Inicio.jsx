@@ -172,7 +172,7 @@ const Inicio = () => {
 									<Avatar src='' alt='Imagen seleccionada' sx={{ width: 350, height: 175, borderRadius: 1 }} />
 								</Box>
 							)}
-							<Button variant='contained' component='label' sx={{ marginTop: 2 }}>
+							<Button variant='outlined' component='label' sx={{ marginTop: 2 }}>
 								Subir Imagen Principal
 								<input
 									type='file'

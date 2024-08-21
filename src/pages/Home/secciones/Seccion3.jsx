@@ -18,7 +18,7 @@ const Seccion3 = ({ personalizacion, isInDesktop }) => {
 	const [ref4, inView4] = useInView({ threshold: 0.2 });
 
 	const textVariants = {
-		hidden: { opacity: 0, y: 50 },
+		hidden: { opacity: 0, y: 25 },
 		visible: { opacity: 1, y: 0, transition: { duration: 1 } },
 	};
 
@@ -36,7 +36,7 @@ const Seccion3 = ({ personalizacion, isInDesktop }) => {
 		<Box sx={{ flexGrow: 1, p: 2, maxWidth: "100%", m: "auto", pb: isInDesktop ? 10 : 2, pt: isInDesktop ? 10 : 2 }}>
 			{isInDesktop ? (
 				<Grid container justifyContent='center' alignItems='center'>
-					<Grid item xs={12} md={3}>
+					<Grid item xs={12} md={4}>
 						<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={textVariants}>
 							<Box
 								sx={{
@@ -61,7 +61,7 @@ const Seccion3 = ({ personalizacion, isInDesktop }) => {
 								}}
 							>
 								<Typography sx={{ mb: 2, fontWeight: "bold", textTransform: "uppercase" }} variant='h4' component='div' gutterBottom>
-									Horarios
+									Acompáñanos
 								</Typography>
 								{horarios?.map((horario, index) => (
 									<Box key={index} sx={{ mb: 2 }}>
@@ -134,7 +134,7 @@ const Seccion3 = ({ personalizacion, isInDesktop }) => {
 								}}
 							>
 								<Typography sx={{ mb: 2, fontWeight: "bold", textTransform: "uppercase" }} variant='h6' component='div' gutterBottom>
-									Horarios
+									Acompáñanos
 								</Typography>
 								{horarios?.map((horario, index) => (
 									<Box key={index} sx={{ mb: 1 }}>

@@ -2,7 +2,7 @@ import { Box } from "@mui/material";
 import React from "react";
 import { useInView } from "react-intersection-observer";
 
-const EncabezadoGruposCasa = ({ personalizacion }) => {
+const EncabezadoGruposCasa = ({ personalizacion, isInDesktop = true }) => {
 	const [ref1, inView1] = useInView({
 		triggerOnce: false,
 		threshold: 0.3,
@@ -13,7 +13,7 @@ const EncabezadoGruposCasa = ({ personalizacion }) => {
 			<img
 				src={personalizacion?.imagen1}
 				style={{
-					height: "130vh",
+					height: isInDesktop ? "130vh" : "40vh",
 					width: "100%",
 					objectFit: "cover", // Ajusta el zoom y mantiene la imagen cubriendo el contenedor
 					objectPosition: "center", // Enfoca en la parte superior

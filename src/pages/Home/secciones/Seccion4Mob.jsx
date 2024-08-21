@@ -13,7 +13,7 @@ const Seccion4Mob = ({ personalizacion }) => {
 	const [ref4, inView4] = useInView({ threshold: 0.2 });
 
 	const textVariants = {
-		hidden: { opacity: 0, y: 50 },
+		hidden: { opacity: 0, y: 25 },
 		visible: { opacity: 1, y: 0, transition: { duration: 1 } },
 	};
 
@@ -28,7 +28,7 @@ const Seccion4Mob = ({ personalizacion }) => {
 	};
 
 	return (
-		<Box sx={{ pb: 2, mx: 2, pt: 5 }}>
+		<Box sx={{ pb: 5, mx: 2, pt: 5, clipPath: "polygon(0 0, 100% 0, 100% 97.5%, 0 100%)" }}>
 			<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={imageVariantsEntradaDerecha}>
 				<Stack
 					direction='column'
@@ -43,8 +43,8 @@ const Seccion4Mob = ({ personalizacion }) => {
 				>
 					<IconButton
 						sx={{
-							width: 90,
-							height: 90,
+							width: 80,
+							height: 80,
 							border: "1px solid #999",
 							borderRadius: "50%",
 							p: 1,
@@ -95,15 +95,15 @@ const Seccion4Mob = ({ personalizacion }) => {
 				>
 					<IconButton
 						sx={{
-							width: 90,
-							height: 90,
+							width: 80,
+							height: 80,
 							border: "1px solid #999",
 							borderRadius: "50%",
 							p: 1,
 							backgroundColor: "#E2b753",
 						}}
 					>
-						<ChurchIcon sx={{ width: 40, height: 45, color: "white" }} />
+						<ChurchIcon sx={{ width: 40, height: 40, color: "white" }} />
 					</IconButton>
 					<Typography variant='h6' sx={{ fontWeight: "bold", mb: 1, py: 1.5, color: "#555" }}>
 						LOS REYES, ESTADO DE MÉXICO

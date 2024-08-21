@@ -51,10 +51,10 @@ const Seccion2 = ({ personalizacion }) => {
 	const styles = {
 		container: {
 			backgroundImage: imagesLoaded ? `url(${imagenFondo})` : `url(placeholder-image-url)`,
-			backgroundSize: "100% 110%", // Ajusta el zoom
+			backgroundSize: "100% 130%", // Ajusta el zoom
 			backgroundPosition: "top center", // Enfoca la parte superior
 			width: "100%",
-			height: "600px",
+			height: "650px",
 			display: "grid",
 			gridTemplateColumns: "1fr 1fr 1fr 1fr",
 			gap: "10px",
@@ -158,9 +158,9 @@ const Seccion2 = ({ personalizacion }) => {
 				},
 				{
 					title: "CONTÁCTANOS",
-					text: "Queremos estar cerca de ti y acompañarte en tu caminar con Dios. ¡Escríbenos cómo podemos ayudarte!",
-					textButton: "Comienza aquí",
-					url: "#/contacto",
+					text: "Queremos estar cerca de ti y acompañarte en tu caminar con Dios ¡Escríbenos cómo podemos ayudarte!",
+					textButton: "Acercarme más",
+					url: "#/ayuda",
 					image: personalizacion?.imagen5,
 				},
 			].map((item, index) => (

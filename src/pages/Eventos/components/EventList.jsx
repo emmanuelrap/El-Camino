@@ -1,15 +1,14 @@
 import * as React from "react";
 import ImageList from "@mui/material/ImageList";
 import ImageListItem from "@mui/material/ImageListItem";
-import { Box, Typography, Button, Dialog, DialogContent, DialogActions } from "@mui/material";
+import { Box, Typography, Button } from "@mui/material";
 import ModalEventoSeleccionado from "./modales/ModalEventoSeleccionado";
 import { useAppContext } from "../../../context/AppProvider";
 
 const EventList = ({ events }) => {
-	const { windowWidth, showFloatingButtons, setShowFloatingButtons, setIsLoadingApp, isInDesktop } = useAppContext();
+	const { isInDesktop } = useAppContext();
 	const [imageModalOpen, setImageModalOpen] = React.useState(false);
 	const [selectedEvent, setSelectedEvent] = React.useState(null);
-
 	const [hoveredItem, setHoveredItem] = React.useState(null);
 
 	const styles = {
@@ -79,17 +78,21 @@ const EventList = ({ events }) => {
 		setImageModalOpen(true);
 	};
 
+	// Ordenar eventos por item.additionalInfo.order
+	const sortedEvents = [...events].sort((a, b) => (a.additionalInfo?.order || 0) - (b.additionalInfo?.order || 0));
+
 	return (
 		<Box
 			sx={{
-				overflow: "hidden",
+				overflowX: "hidden",
 				position: "relative",
 				background: "white",
 				zIndex: 1,
+				boxSizing: "border-box",
 			}}
 		>
-			<ImageList variant='quilted' cols={3} rowHeight={120} sx={{ mx: isInDesktop ? 2 : 1, py: isInDesktop ? 2 : 1 }}>
-				{events.map((item, index) => (
+			<ImageList variant='quilted' cols={4} rowHeight={isInDesktop ? 250 : 80} sx={{ mx: isInDesktop ? 2 : 1, py: isInDesktop ? 2 : 1 }}>
+				{sortedEvents.map((item, index) => (
 					<ImageListItem
 						key={item._id}
 						cols={item.additionalInfo.columns || 1}

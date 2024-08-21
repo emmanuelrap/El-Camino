@@ -171,6 +171,7 @@ export function getPersonalizationByID(id) {
     axios.get(import.meta.env.VITE_PERSONALIZATION_URL+"/"+id)
       .then((response) => {
         const data = response.data;
+        console.log("datadata",data)
         if (!data.success) {
           console.error("No se pudo realizar correctamente la petición getPersonalizationByID():", data.error);
           reject(data); // Rechaza la promesa con la respuesta si no fue exitosa

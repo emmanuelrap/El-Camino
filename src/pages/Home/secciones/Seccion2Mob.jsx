@@ -113,13 +113,13 @@ const Seccion2 = ({ personalizacion }) => {
 			backgroundSize: "100% 120%", // Ajusta el zoom
 			backgroundPosition: "top center", // Enfoca la parte superior
 			width: "100%",
-			height: "300px",
+			height: "250px",
 			display: "grid",
 			gridTemplateColumns: "1fr 1fr 1fr", // Cambiado a 3 columnas
 			gap: "5px",
 			padding: "5px",
 			transition: "background-image 0.3s ease-out",
-			clipPath: "polygon(0 10%, 100% 0%, 100% 100%, 0 100%)",
+			clipPath: "polygon(0 0, 100% 10%, 100% 100%, 0 100%)",
 			position: "relative",
 			textShadow: "2px 2px 4px rgba(0, 0, 0, 0.3)",
 			marginBottom: "40px",

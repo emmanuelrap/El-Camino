@@ -47,7 +47,7 @@ const Jovenes = () => {
 			opacity: 1,
 			scale: [0.5, 1.3, 1],
 			rotate: [0, 15, -15, 0],
-			transition: { duration: 2, ease: "easeInOut" },
+			transition: { duration: 1.5, ease: "easeInOut" },
 		},
 	};
 

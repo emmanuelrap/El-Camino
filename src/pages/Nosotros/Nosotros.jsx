@@ -1,4 +1,4 @@
-import { Box, Stack, Typography, Paper } from "@mui/material";
+import { Box, Stack, Typography, Paper, Avatar } from "@mui/material";
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
@@ -6,10 +6,12 @@ import Encabezado from "./components/Encabezado";
 import { scrollToTop } from "../../utils/screen";
 import usePersonalization from "../../hooks/usePersonalization";
 import { useAppContext } from "../../context/AppProvider";
+import SliderImagesContainer from "../../components/containers/SliderImagesContainer";
 
 const Nosotros = () => {
 	const { handleLoadPage } = useAppContext();
 	const { personalizacion, setReload } = usePersonalization("NOSOTROS");
+
 	const [ref1, inView1] = useInView({
 		triggerOnce: false,
 		threshold: 0.2,
@@ -28,7 +30,7 @@ const Nosotros = () => {
 	});
 
 	const textVariants = {
-		hidden: { opacity: 0, y: 20 },
+		hidden: { opacity: 0, y: 25 },
 		visible: { opacity: 1, y: 0, transition: { duration: 1 } },
 	};
 
@@ -70,20 +72,14 @@ const Nosotros = () => {
 								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderLeft: 5, px: 3 }}>
 									{personalizacion?.texto4}
 								</Typography>
+								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderLeft: 5, px: 3, fontStyle: "italic", pt: 1 }}>
+									{personalizacion?.texto5}
+								</Typography>
 							</motion.div>
 						</Box>
 						<Box flex={5}>
 							<motion.div ref={ref1} initial='hidden' animate={inView1 ? "visible" : "hidden"} variants={imageVariantsEntradaDerecha}>
-								<motion.img
-									src={personalizacion?.imagen2}
-									alt='Retrato'
-									style={{
-										width: "100%",
-										borderRadius: "6px",
-										boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
-										height: 280,
-									}}
-								/>
+								<SliderImagesContainer duration={3500} images={personalizacion?.imagen2} height={280} width={400} />
 							</motion.div>
 						</Box>
 					</Stack>
@@ -92,25 +88,19 @@ const Nosotros = () => {
 					<Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ alignItems: "center" }}>
 						<Box flex={5}>
 							<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={imageVariantsEntradaIzquierda}>
-								<motion.img
-									src={personalizacion?.imagen3}
-									alt='Retrato'
-									style={{
-										width: "100%",
-										borderRadius: "8px",
-										boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
-										height: 280,
-									}}
-								/>
+								<SliderImagesContainer duration={3500} images={personalizacion?.imagen3} height={280} width={400} />
 							</motion.div>
 						</Box>
 						<Box flex={7}>
 							<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={textVariants}>
 								<Typography variant='h4' sx={{ fontWeight: "bold", mb: 3, textAlign: "center" }}>
-									{personalizacion?.texto5}
+									{personalizacion?.texto6}
 								</Typography>
 								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderRight: 5, px: 3 }}>
-									{personalizacion?.texto6}
+									{personalizacion?.texto7}
+								</Typography>
+								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderRight: 5, px: 3, fontStyle: "italic", pt: 1 }}>
+									{personalizacion?.texto8}
 								</Typography>
 							</motion.div>
 						</Box>
@@ -121,25 +111,19 @@ const Nosotros = () => {
 						<Box flex={7}>
 							<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={textVariants}>
 								<Typography variant='h4' sx={{ fontWeight: "bold", mb: 3, textAlign: "center" }}>
-									{personalizacion?.texto7}
+									{personalizacion?.texto9}
 								</Typography>
 								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderLeft: 5, px: 3 }}>
-									{personalizacion?.texto8}
+									{personalizacion?.texto10}
+								</Typography>
+								<Typography variant='body1' sx={{ fontSize: 18, textAlign: "justify", borderLeft: 5, px: 3, fontStyle: "italic", pt: 1 }}>
+									{personalizacion?.texto11}
 								</Typography>
 							</motion.div>
 						</Box>
 						<Box flex={5}>
 							<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={imageVariantsEntradaDerecha}>
-								<motion.img
-									src={personalizacion?.imagen4}
-									alt='Retrato'
-									style={{
-										width: "100%",
-										height: 280,
-										borderRadius: "6px",
-										boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
-									}}
-								/>
+								<SliderImagesContainer duration={3500} images={personalizacion?.imagen4} height={280} width={400} />
 							</motion.div>
 						</Box>
 					</Stack>

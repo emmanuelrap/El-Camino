@@ -14,8 +14,15 @@ import usePersonalization from "../../hooks/usePersonalization";
 import Seccion2Mob from "./secciones/Seccion2Mob";
 import Seccion4Mob from "./secciones/Seccion4Mob";
 
+import { useAppContext } from "../../context/AppProvider";
+import { useParams } from "react-router-dom";
+import { useRef } from "react";
+
 const HomeMob = () => {
 	const { personalizacion, reload, setReload } = usePersonalization("INICIO");
+	const { handleLoadPage, isFirstLoadingApp } = useAppContext();
+	const { restOfUrl } = useParams();
+	const seccion2Ref = useRef(null);
 	//ANIMACIONES
 	const [ref1, inView1] = useInView({ threshold: 0.2 });
 	const [ref2, inView2] = useInView({ threshold: 0.2 });
@@ -37,6 +44,23 @@ const HomeMob = () => {
 		hidden: { opacity: 0, y: 100 },
 		visible: { opacity: 1, y: 0, transition: { duration: 1.5 } },
 	};
+
+	useEffect(() => {
+		if (restOfUrl === "horarios") {
+			if (seccion2Ref.current) {
+				const scrollToPosition = 600;
+
+				window.scrollTo({
+					top: scrollToPosition,
+					behavior: "smooth",
+				});
+			}
+		}
+	}, [restOfUrl]);
+
+	useEffect(() => {
+		if (!isFirstLoadingApp) handleLoadPage();
+	}, []);
 
 	return (
 		<Box sx={{ background: "#000" }}>
@@ -113,6 +137,7 @@ const HomeMob = () => {
 					position: "relative",
 					zIndex: 1,
 					background: "white",
+					clipPath: "polygon(0 0, 100% 0, 100% 97.5%, 0 100%)",
 				}}
 			>
 				<Box sx={{ maxWidth: 1200, m: "auto", py: 5 }}>
@@ -124,13 +149,15 @@ const HomeMob = () => {
 							<Typography sx={{ pb: 2, fontSize: "0.9rem" }}>{personalizacion?.texto4}</Typography>
 						</motion.div>
 						<motion.div ref={ref5} initial='hidden' animate={inView5 ? "visible" : "hidden"} variants={textVariants3}>
-							<Typography sx={{ fontFamily: "Distant Stroke", fontSize: "1.9rem", fontWeight: "bold", color: "#333" }}>{personalizacion?.texto5}</Typography>
+							<Typography sx={{ fontFamily: "Distant Stroke", fontSize: "1.7rem", fontWeight: "bold", color: "#333" }}>{personalizacion?.texto5}</Typography>
 						</motion.div>
 					</Stack>
 				</Box>
 				{/* 4 Imagenes */}
 				<br />
-				<Seccion2Mob personalizacion={personalizacion} />
+				<Box ref={seccion2Ref}>
+					<Seccion2Mob personalizacion={personalizacion} />
+				</Box>
 				{/* HORARIOS */}
 				<Seccion3 personalizacion={personalizacion} isInDesktop={false} />
 				{/* CEDEs */}

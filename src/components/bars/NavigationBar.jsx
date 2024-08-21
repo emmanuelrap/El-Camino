@@ -45,7 +45,7 @@ const PAGES_CLIENTE = [
 ];
 
 function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
-	const { flagTransparent, sessionDataStorage, windowWidth, searchText } = useAppContext();
+	const { flagTransparent, sessionDataStorage, windowWidth, searchText, isInDesktop } = useAppContext();
 	const navigate = useNavigate();
 	const [anchorElNav, setAnchorElNav] = useState(null);
 	const [anchorElUser, setAnchorElUser] = useState(null);
@@ -121,27 +121,25 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 			<Container sx={{ position: "relative" }}>
 				<Toolbar disableGutters sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
 					<Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" }, position: "relative" }}>
-						{/* Avatar alineado a la izquierda */}
+						{/* TAMAÑO Avatar alineado a la izquierda */}
 						{windowWidth <= 768 && (
 							<Avatar
 								src={"/icons/logologo.png"}
 								onClick={() => handleClickPage("/")}
 								style={{ cursor: "pointer" }}
 								sx={{
-									width: 60,
-									height: 30,
+									width: 65,
+									height: 28,
 									position: "absolute",
-									top: 10,
+									top: 20,
 									left: 10,
 									borderRadius: 0,
 									zIndex: 2,
 								}}
 							/>
 						)}
-						{/* <Typography sx={{ ml: 3, mt: 1, fontSize: "1.2rem" }}>
-									<strong> EL CAMINO</strong>
-								</Typography> */}
-						{/* Menú alineado a la derecha */}
+
+						{/* TAMAÑO Menú alineado a la derecha */}
 						<IconButton
 							size='large'
 							aria-label='menu'
@@ -151,19 +149,19 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 							color='inherit'
 							sx={{
 								position: "absolute",
-								top: 10,
-								right: 10,
+								top: 5,
+								right: 0,
 								zIndex: 1,
 							}}
 						>
-							<MenuIcon sx={{ color: "white", width: 30, height: 30 }} />
+							<MenuIcon sx={{ color: "white", width: 35, height: 35 }} />
 						</IconButton>
 						<Menu id='menu-appbar' anchorEl={anchorElNav} open={Boolean(anchorElNav)} onClose={handleCloseNavMenu} sx={{ mt: "0px" }}>
 							{PAGES_CLIENTE.map((page) =>
 								page.subpages ? (
 									<Box key={page.title} sx={{ position: "relative" }}>
 										<MenuItem onClick={handleOpenMinisteriosMenu}>
-											<Typography textAlign='center' sx={{ color: "#fff" }}>
+											<Typography textAlign='center' sx={{ color: "#000" }}>
 												{page.title}
 											</Typography>
 											<ArrowDropDownIcon sx={{ ml: 0.5 }} />
@@ -172,7 +170,7 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 											<Box sx={{ background: "rgba(0, 0, 0, 0.15)" }}>
 												{page.subpages.map((subpage) => (
 													<MenuItem sx={{ my: -0.5 }} key={subpage.title} onClick={() => handleClickPage(subpage.url)}>
-														<Typography sx={{ ml: 2, color: "#fff" }} textAlign='center'>
+														<Typography sx={{ ml: 2, color: "#000" }} textAlign='center'>
 															{subpage.title}
 														</Typography>
 													</MenuItem>
@@ -182,7 +180,7 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 									</Box>
 								) : (
 									<MenuItem sx={{ my: -0.5 }} key={page.title} onClick={() => handleClickPage(page.url)}>
-										<Typography textAlign='center' sx={{ color: "#fff" }}>
+										<Typography textAlign='center' sx={{ color: "#000" }}>
 											{page.title}
 										</Typography>
 									</MenuItem>
@@ -240,6 +238,7 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 													fontSize: "1.1rem",
 													textTransform: "uppercase",
 													color: "#fff",
+
 													//fontWeight: "bold",
 												}}
 											>
@@ -284,6 +283,7 @@ function NavigationBar({ setShowNavigationBar, setShowModalRegistro }) {
 										sx={{
 											my: 2,
 											ml: 1.5,
+
 											color: "white",
 											display: "block",
 											transition: "transform 0.2s ease-in-out",

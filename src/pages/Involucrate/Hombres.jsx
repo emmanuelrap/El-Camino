@@ -1,19 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { Box, Grid, Modal, Stack, Typography } from "@mui/material";
+import { Box, Grid, Modal, Pagination, Stack, Typography } from "@mui/material";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import usePersonalization from "../../hooks/usePersonalization";
 import { scrollToTop } from "../../utils/screen";
 import { useAppContext } from "../../context/AppProvider";
-
-// Imágenes de ejemplo para la galería
-const galleryImages = [
-	"https://via.placeholder.com/300x200",
-	"https://via.placeholder.com/300x200",
-	"https://via.placeholder.com/300x200",
-	"https://via.placeholder.com/300x200",
-	"https://via.placeholder.com/300x200",
-];
+import ImageAnt from "../../components/ant/ImageAnt";
 
 const Hombres = () => {
 	const { personalizacion, setReload } = usePersonalization("HOMBRES");
@@ -22,6 +14,16 @@ const Hombres = () => {
 	const [ref2, inView2] = useInView({ threshold: 0.05 });
 	const [selectedImage, setSelectedImage] = useState(null);
 	const [modalOpen, setModalOpen] = useState(false);
+	const [page, setPage] = useState(1);
+	const itemsPerPage = 6;
+
+	const handleChange = (event, value) => {
+		setPage(value);
+	};
+
+	// Calcula el índice inicial y final de los elementos para la página actual
+	const startIndex = (page - 1) * itemsPerPage;
+	const endIndex = startIndex + itemsPerPage;
 
 	const imageVariantsEntradaIzquierda = {
 		hidden: { opacity: 0, x: -50 },
@@ -48,6 +50,15 @@ const Hombres = () => {
 		setSelectedImage(null);
 	};
 
+	// Procesa el texto para separar las partes en negritas
+	const texto2 = personalizacion?.texto2 || "";
+	const partes = texto2.split(/(<b>.*?<\/b>)/g).map((parte, index) => {
+		if (parte.startsWith("<b>") && parte.endsWith("</b>")) {
+			return <strong key={index}>{parte.replace(/<\/?b>/g, "")}</strong>;
+		}
+		return parte;
+	});
+
 	return (
 		<Box sx={{ overflow: "hidden", position: "relative", background: "white", zIndex: 1 }}>
 			<img src={personalizacion?.imagen1} style={{ width: "100%", height: "125vh" }} />
@@ -69,8 +80,8 @@ const Hombres = () => {
 				</motion.div>
 
 				<motion.div ref={ref2} initial='hidden' animate={inView2 ? "visible" : "hidden"} variants={imageVariantsEntradaDerecha}>
-					<Typography variant='h6' sx={{ color: "#555", fontWeight: "bold", width: 800 }}>
-						{personalizacion?.texto2}
+					<Typography variant='h6' sx={{ color: "#555", width: 800 }}>
+						{partes}
 					</Typography>
 				</motion.div>
 			</Stack>
@@ -86,83 +97,39 @@ const Hombres = () => {
 					zIndex: 1,
 				}}
 			>
-				<Typography variant='h3' sx={{ mx: "auto", textAlign: "center", py: 5 }}>
+				<Typography variant='h4' sx={{ mx: "auto", textAlign: "center", fontWeight: "bold", py: 5 }}>
 					GALERÍA
 				</Typography>
-				<Grid container spacing={3} sx={{ maxWidth: 1000, mx: "auto" }}>
-					{personalizacion?.galeria?.map((src, index) => (
-						<Grid item xs={12} sm={6} md={4} key={index}>
-							<motion.div initial={{ opacity: 1, scale: 1 }} whileHover={{ scale: 1.05 }} transition={{ duration: 0.3 }} onClick={() => handleOpenModal(src)} sx={{ cursor: "pointer" }}>
-								<Box
-									component='img'
-									src={src}
-									alt={`Gallery Image ${index + 1}`}
-									sx={{
-										width: "100%",
-										height: 250,
-										borderRadius: 2,
-										boxShadow: 3,
-										transition: "transform 0.3s ease",
-										objectFit: "cover",
-									}}
-								/>
-							</motion.div>
-						</Grid>
-					))}
-				</Grid>
+				<Box>
+					<Grid container spacing={3} sx={{ maxWidth: 1000, mx: "auto" }}>
+						{personalizacion?.galeria?.slice(startIndex, endIndex).map((src, index) => (
+							<Grid item xs={12} sm={6} md={4} key={index}>
+								<motion.div initial={{ opacity: 1, scale: 1 }} whileHover={{ scale: 1.05 }} transition={{ duration: 0.3 }} onClick={() => handleOpenModal(src)} style={{ cursor: "pointer" }}>
+									<ImageAnt image={src} height={250} width={"100%"} />
+								</motion.div>
+							</Grid>
+						))}
+					</Grid>
+
+					<Pagination count={Math.ceil(personalizacion?.galeria?.length / itemsPerPage)} page={page} onChange={handleChange} sx={{ mt: 4, display: "flex", justifyContent: "center" }} />
+				</Box>
 			</Box>
 
-			{/* Modal for displaying the full-size image */}
-			<Modal
-				open={modalOpen}
-				onClose={handleCloseModal}
-				sx={{
-					display: "flex",
-					alignItems: "center",
-					justifyContent: "center",
-				}}
-			>
+			<Modal open={modalOpen} onClose={handleCloseModal}>
 				<Box
 					sx={{
-						position: "relative",
-						maxWidth: "90%",
-						maxHeight: "90%",
-						backgroundColor: "#fff",
-						borderRadius: 2,
-						boxShadow: 3,
-						overflow: "hidden",
-						p: 1,
+						position: "absolute",
+						top: "50%",
+						left: "50%",
+						transform: "translate(-50%, -50%)",
+						width: 400,
+						bgcolor: "background.paper",
+						border: "2px solid #000",
+						boxShadow: 24,
+						p: 4,
 					}}
 				>
-					<Box
-						component='img'
-						src={selectedImage}
-						alt='Selected'
-						sx={{
-							width: "auto",
-							height: "auto", // Ajusta la altura para mantener la proporción de la imagen
-							maxWidth: "100%",
-							maxHeight: "100%",
-							display: "block",
-							objectFit: "contain", // Asegura que la imagen sea visible completamente
-						}}
-					/>
-					<Typography
-						onClick={handleCloseModal}
-						sx={{
-							position: "absolute",
-							top: 0,
-							right: 15,
-							fontSize: 40, // Aumenta el tamaño del icono
-							cursor: "pointer",
-							color: "#000",
-							"&:hover": {
-								color: "#f00",
-							},
-						}}
-					>
-						&times;
-					</Typography>
+					<img src={selectedImage} alt='Selected' style={{ width: "100%" }} />
 				</Box>
 			</Modal>
 		</Box>

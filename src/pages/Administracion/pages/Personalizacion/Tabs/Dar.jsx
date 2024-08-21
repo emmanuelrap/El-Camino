@@ -6,6 +6,8 @@ import PreviewIcon from "@mui/icons-material/Preview";
 import { updatePersonalization } from "../../../../../api/updates";
 import { handleImageUpload } from "../../../../../utils/firebase";
 import { toast } from "react-toastify";
+import ImagesUploader from "../../../../../components/atoms/ImagesUploader";
+import { scrollToTop } from "../../../../../utils/screen";
 
 const Dar = () => {
 	const { personalizacion, setReload } = usePersonalization("DAR");
@@ -15,7 +17,13 @@ const Dar = () => {
 		texto2: "",
 		texto3: "",
 		texto4: "",
+		texto5: "",
+		texto6: "",
 	});
+
+	useEffect(() => {
+		scrollToTop();
+	}, []);
 
 	useEffect(() => {
 		if (personalizacion) {
@@ -24,6 +32,8 @@ const Dar = () => {
 				texto2: personalizacion.texto2,
 				texto3: personalizacion.texto3,
 				texto4: personalizacion.texto4,
+				texto5: personalizacion.texto5,
+				texto6: personalizacion.texto6,
 			});
 		}
 	}, [personalizacion]);
@@ -65,7 +75,6 @@ const Dar = () => {
 				<Divider sx={{ mb: 1, mt: 5 }}>
 					<Chip label='Encabezado' />
 				</Divider>
-
 				<Box sx={{ marginBottom: 2 }}>
 					<Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 2 }}>
 						{personalizacion?.imagen1 ? (
@@ -93,16 +102,22 @@ const Dar = () => {
 					<TextField margin='dense' size='small' label='Título dinámico' variant='outlined' fullWidth value={textos.texto1} onChange={(e) => handleTextChange(e, "texto1")} required />
 					<TextField margin='dense' size='small' label='subtitulo' variant='outlined' fullWidth value={textos.texto2} onChange={(e) => handleTextChange(e, "texto2")} required />
 				</Box>
-
+				{/* ==== SECCION FORMULARIO ==== */}
 				<Divider sx={{ mb: 1, mt: 5 }}>
-					<Chip label='1er Sección  ' />
+					<Chip label=' Formulario ' />
 				</Divider>
 				<Box sx={{ marginBottom: 2 }}>
-					<TextField margin='dense' size='small' label='Texto Imagen 2' variant='outlined' fullWidth value={textos.texto2} onChange={(e) => handleTextChange(e, "texto2")} required />
-					<Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 2 }}>
-						<TextField margin='dense' size='small' label='Texto negritas' variant='outlined' fullWidth value={textos.texto3} onChange={(e) => handleTextChange(e, "texto3")} required />
-						<TextField margin='dense' size='small' label='texto' variant='outlined' fullWidth value={textos.texto4} onChange={(e) => handleTextChange(e, "texto4")} required />
-					</Box>
+					<TextField margin='dense' size='small' label='Texto Imagen 2' variant='outlined' fullWidth value={textos.texto3} onChange={(e) => handleTextChange(e, "texto3")} required />
+					<TextField margin='dense' size='small' label='Texto negritas' variant='outlined' fullWidth value={textos.texto4} onChange={(e) => handleTextChange(e, "texto4")} required />
+					<ImagesUploader idDocumento={"DAR"} propertyToUpdate={"galeria"} arrayImages={personalizacion?.galeria} setReload={setReload} maxLength={3} />
+				</Box>
+				{/* ===== SECCION GRACIAS ===== */}
+				<Divider sx={{ mb: 1, mt: 5 }}>
+					<Chip label=' Sección Gracias ' />
+				</Divider>
+				<Box sx={{ marginBottom: 2 }}>
+					<TextField margin='dense' size='small' label='texto' variant='outlined' fullWidth value={textos.texto5} onChange={(e) => handleTextChange(e, "texto5")} required />
+					<TextField margin='dense' size='small' label='texto' variant='outlined' fullWidth value={textos.texto6} onChange={(e) => handleTextChange(e, "texto6")} required />
 				</Box>
 				<Divider sx={{ mb: 2, mt: 5 }}>
 					<Chip label='Guardar' />

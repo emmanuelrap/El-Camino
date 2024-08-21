@@ -10,13 +10,13 @@ const Encabezado = ({ personalizacion }) => {
 	});
 
 	const textVariants = {
-		hidden: { opacity: 0, y: 50 },
+		hidden: { opacity: 0, y: 25 },
 		visible: { opacity: 1, y: 0, transition: { duration: 1 } },
 	};
 
 	return (
 		<Box position='relative'>
-			<img src={personalizacion?.imagen1} style={{ height: "100vh", width: "100%" }} alt='Nosotros' />
+			<img src={personalizacion?.imagen1} style={{ height: "120vh", width: "100%", objectFit: "cover" }} alt='Nosotros' />
 			<Box
 				position='absolute'
 				top='0'
@@ -31,8 +31,8 @@ const Encabezado = ({ personalizacion }) => {
 
 			<Box
 				position='absolute'
-				bottom='5%'
-				right='3%'
+				bottom='12%'
+				right='5%'
 				transform='translate(-50%, -50%)'
 				textAlign='center'
 				sx={{

@@ -6,8 +6,8 @@ import { toast } from "react-toastify";
 import { useEffect } from "react";
 
 const LoginModal = ({ open, onLoginSuccess, setIsLoadingApp }) => {
-	const [username, setUsername] = useState("admin");
-	const [password, setPassword] = useState("1234");
+	const [username, setUsername] = useState("");
+	const [password, setPassword] = useState("");
 	const [error, setError] = useState("");
 
 	const handleLogin = async () => {
@@ -36,7 +36,7 @@ const LoginModal = ({ open, onLoginSuccess, setIsLoadingApp }) => {
 				{error && <p style={{ color: "red" }}>{error}</p>}
 			</DialogContent>
 			<DialogActions sx={{ mx: 2, mb: 2 }}>
-				<Button sx={{ py: 1.5 }} variant='outlined' onClick={handleLogin} color='primary'>
+				<Button sx={{ py: 1.5 }} variant='outlined' onClick={() => (window.location.href = "iglesiaelcamino.org.mx")} color='primary'>
 					Regresar
 				</Button>
 				<Button sx={{ py: 1.5 }} variant='contained' fullWidth onClick={handleLogin} color='primary'>

@@ -67,7 +67,8 @@ const Home = ({ isInDesktop }) => {
 			{personalizacion?.selected === "video" ? (
 				<Box
 					sx={{
-						height: "100vh",
+						height: "120vh",
+
 						position: "relative",
 						zIndex: 1,
 					}}
@@ -77,7 +78,8 @@ const Home = ({ isInDesktop }) => {
 			) : (
 				<Box
 					sx={{
-						height: "100vh",
+						height: "120vh",
+						objectFit: "cover",
 						position: "relative",
 						zIndex: 1,
 					}}
@@ -86,7 +88,8 @@ const Home = ({ isInDesktop }) => {
 						sx={{
 							position: "relative",
 							alignItems: "center",
-							height: "100vh",
+							height: "120vh",
+							objectFit: "cover",
 							px: { xs: 2, md: 5 },
 							backgroundImage: `url(${personalizacion?.imagen1})`, // Reemplaza esta URL con la de tu imagen
 							backgroundSize: "cover",
@@ -157,13 +160,13 @@ const Home = ({ isInDesktop }) => {
 				<Box sx={{ maxWidth: 1200, m: "auto", py: 8 }}>
 					<Stack direction={"column"} sx={{ mx: "auto", textAlign: "center", maxWidth: 800 }}>
 						<motion.div ref={ref3} initial='hidden' animate={inView3 ? "visible" : "hidden"} variants={textVariants1}>
-							<Typography sx={{ pt: 5, pb: 5, fontSize: "1.1rem", color: "#E2b753" }}>{personalizacion?.texto3}</Typography>
+							<Typography sx={{ pt: 5, pb: 5, fontSize: "1.4rem", color: "#E2b753" }}>{personalizacion?.texto3}</Typography>
 						</motion.div>
 						<motion.div ref={ref4} initial='hidden' animate={inView4 ? "visible" : "hidden"} variants={textVariants2}>
-							<Typography sx={{ pb: 5 }}>{personalizacion?.texto4}</Typography>
+							<Typography sx={{ pb: 5, fontSize: "1.2rem" }}>{personalizacion?.texto4}</Typography>
 						</motion.div>
 						<motion.div ref={ref5} initial='hidden' animate={inView5 ? "visible" : "hidden"} variants={textVariants3}>
-							<Typography sx={{ fontFamily: "Distant Stroke", fontSize: "3rem", fontWeight: "bold", color: "#333" }}>{personalizacion?.texto5}</Typography>
+							<Typography sx={{ fontFamily: "Distant Stroke", fontSize: "2.4rem", fontWeight: "bold", color: "#333" }}>{personalizacion?.texto5}</Typography>
 						</motion.div>
 					</Stack>
 				</Box>
