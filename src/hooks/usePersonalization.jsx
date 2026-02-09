@@ -2,20 +2,23 @@ import { useState, useEffect } from "react";
 import { getPersonalizationByID } from "../api/gets";
 
 const usePersonalization = (id) => {
-	const [personalizacion, setPersonalizacion] = useState(null);
-	const [reload, setReload] = useState(true);
+  const [personalizacion, setPersonalizacion] = useState({
+    selected: "imagen",
+    imagen1: "/images/home/portada.jpg",
+  });
+  const [reload, setReload] = useState(true);
 
-	useEffect(() => {
-		const fetchData = async () => {
-			const personalizacion = await getPersonalizationByID(id);
-			console.log("id", id);
-			console.log("personalizacion", personalizacion);
-			setPersonalizacion(personalizacion);
-		};
-		fetchData();
-	}, [id, reload]);
+  useEffect(() => {
+    const fetchData = async () => {
+      const personalizacion = await getPersonalizationByID(id);
+      console.log("id", id);
+      console.log("personalizacion", personalizacion);
+      setPersonalizacion(personalizacion);
+    };
+    fetchData();
+  }, [id, reload]);
 
-	return { personalizacion, setReload };
+  return { personalizacion, setReload };
 };
 
 export default usePersonalization;

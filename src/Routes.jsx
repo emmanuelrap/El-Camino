@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { HashRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Home from "./pages/Home/Home";
 
 import NavigationBar from "./components/bars/NavigationBar";
@@ -10,7 +10,6 @@ import Eventos from "./pages/Eventos/Eventos";
 import Nosotros from "./pages/Nosotros/Nosotros";
 
 import Dar from "./pages/Dar/Dar";
-import Mensajes from "./pages/Mensajes/Mensajes";
 
 import Administracion from "./pages/Administracion/Administracion";
 import TablaAsistentesEvento from "./pages/Administracion/pages/Eventos/TablaAsistentesEvento";
@@ -41,79 +40,143 @@ import FooterMob from "./components/molecules/FooterMob";
 import NosotrosMob from "./pages/Nosotros/NosotrosMob";
 import DarMob from "./pages/Dar/DarMob";
 
-function AppRoutes({ isInDesktop, isFullscreen, enterFullscreen, exitFullscreen }) {
-	const { handleLoadPage, isFirstLoadingTabsApp } = useAppContext();
-	const [showNavigationBar, setShowNavigationBar] = useState(true);
-	const [showFooter, setShowFooter] = useState(true);
+function AppRoutes({
+  isInDesktop,
+  isFullscreen,
+  enterFullscreen,
+  exitFullscreen,
+}) {
+  const { isFirstLoadingTabsApp } = useAppContext();
+  const [showNavigationBar, setShowNavigationBar] = useState(true);
+  const [showFooter, setShowFooter] = useState(true);
 
-	return (
-		<>
-			{showNavigationBar && <NavigationBar setShowNavigationBar={setShowNavigationBar} />}
-			<Box sx={{ margin: "auto" }}>
-				<AllModalsComponent />
+  return (
+    <>
+      {showNavigationBar && (
+        <NavigationBar setShowNavigationBar={setShowNavigationBar} />
+      )}
+      <Box sx={{ margin: "auto" }}>
+        <AllModalsComponent />
 
-				<Routes>
-					{/* <Route path="/provocarError" element={<ComponentWithError />} /> */}
-					{/* Este se ejecuta para saber si dice /horarios y desplazarce */}
-					<Route
-						path='/:restOfUrl'
-						element={
-							isInDesktop ? (
-								<Home isFullscreen={isFullscreen} exitFullscreen={exitFullscreen} enterFullscreen={enterFullscreen} setShowFooter={setShowFooter} />
-							) : (
-								<HomeMob isFullscreen={isFullscreen} exitFullscreen={exitFullscreen} enterFullscreen={enterFullscreen} setShowFooter={setShowFooter} />
-							)
-						}
-					/>
-					<Route
-						path='/'
-						element={
-							isInDesktop ? (
-								<Home isFullscreen={isFullscreen} exitFullscreen={exitFullscreen} enterFullscreen={enterFullscreen} setShowFooter={setShowFooter} />
-							) : (
-								<HomeMob isFullscreen={isFullscreen} exitFullscreen={exitFullscreen} enterFullscreen={enterFullscreen} setShowFooter={setShowFooter} />
-							)
-						}
-					/>
-					<Route path='/eventos' element={isInDesktop ? <Eventos /> : <EventosMob />} />
+        <Routes>
+          {/* <Route path="/provocarError" element={<ComponentWithError />} /> */}
+          {/* Este se ejecuta para saber si dice /horarios y desplazarce */}
+          <Route
+            path="/:restOfUrl"
+            element={
+              isInDesktop ? (
+                <Home
+                  isFullscreen={isFullscreen}
+                  exitFullscreen={exitFullscreen}
+                  enterFullscreen={enterFullscreen}
+                  setShowFooter={setShowFooter}
+                />
+              ) : (
+                <HomeMob
+                  isFullscreen={isFullscreen}
+                  exitFullscreen={exitFullscreen}
+                  enterFullscreen={enterFullscreen}
+                  setShowFooter={setShowFooter}
+                />
+              )
+            }
+          />
+          <Route
+            path="/"
+            element={
+              isInDesktop ? (
+                <Home
+                  isFullscreen={isFullscreen}
+                  exitFullscreen={exitFullscreen}
+                  enterFullscreen={enterFullscreen}
+                  setShowFooter={setShowFooter}
+                />
+              ) : (
+                <HomeMob
+                  isFullscreen={isFullscreen}
+                  exitFullscreen={exitFullscreen}
+                  enterFullscreen={enterFullscreen}
+                  setShowFooter={setShowFooter}
+                />
+              )
+            }
+          />
+          {/* <Route
+            path="/eventos"
+            element={isInDesktop ? <Eventos /> : <EventosMob />}
+          /> */}
 
-					<Route path='/nosotros' element={isInDesktop ? <Nosotros /> : <NosotrosMob />} />
-					<Route path='/dar' element={isInDesktop ? <Dar /> : <DarMob />} />
-					<Route path='/ayuda' element={isInDesktop ? <Contacto /> : <ContactoMob />} />
+          <Route
+            path="/nosotros"
+            element={isInDesktop ? <Nosotros /> : <NosotrosMob />}
+          />
+          <Route path="/dar" element={isInDesktop ? <Dar /> : <DarMob />} />
+          <Route
+            path="/ayuda"
+            element={isInDesktop ? <Contacto /> : <ContactoMob />}
+          />
 
-					<Route path='/se-parte/formacion' element={isInDesktop ? <Formacion /> : <FormacionMob />} />
-					<Route path='/se-parte/ninos' element={isInDesktop ? <Ninos /> : <NinosMob />} />
-					<Route path='/se-parte/jovenes' element={isInDesktop ? <Jovenes /> : <JovenesMob />} />
-					<Route path='/se-parte/grupos-casa' element={isInDesktop ? <GruposCasa /> : <GruposCasaMob />} />
-					<Route path='/se-parte/matrimonios' element={isInDesktop ? <Matrimonios /> : <MatrimoniosMob />} />
-					<Route path='/se-parte/mujeres' element={isInDesktop ? <Mujeres /> : <MujeresMob />} />
-					<Route path='/se-parte/hombres' element={isInDesktop ? <Hombres /> : <HombresMob />} />
+          <Route
+            path="/se-parte/formacion"
+            element={isInDesktop ? <Formacion /> : <FormacionMob />}
+          />
+          <Route
+            path="/se-parte/ninos"
+            element={isInDesktop ? <Ninos /> : <NinosMob />}
+          />
+          <Route
+            path="/se-parte/jovenes"
+            element={isInDesktop ? <Jovenes /> : <JovenesMob />}
+          />
+          <Route
+            path="/se-parte/grupos-casa"
+            element={isInDesktop ? <GruposCasa /> : <GruposCasaMob />}
+          />
+          <Route
+            path="/se-parte/matrimonios"
+            element={isInDesktop ? <Matrimonios /> : <MatrimoniosMob />}
+          />
+          <Route
+            path="/se-parte/mujeres"
+            element={isInDesktop ? <Mujeres /> : <MujeresMob />}
+          />
+          <Route
+            path="/se-parte/hombres"
+            element={isInDesktop ? <Hombres /> : <HombresMob />}
+          />
 
-					<Route path='/tickets/:restOfUrl' element={<Ticket />} />
-					<Route path='/administracion/asistentes' element={<TablaAsistentesEvento />} />
-					<Route path='/administracion' element={<Administracion setShowFooter={setShowFooter} />} />
-					{/* {windowWidth < 800 ? <Route path='/buscar/*' element={<TiendaBuscarMob />} /> : <Route path='/buscar/*' element={<TiendaBuscar />} />} */}
-				</Routes>
+          <Route path="/tickets/:restOfUrl" element={<Ticket />} />
+          <Route
+            path="/administracion/asistentes"
+            element={<TablaAsistentesEvento />}
+          />
+          <Route
+            path="/administracion"
+            element={<Administracion setShowFooter={setShowFooter} />}
+          />
+        </Routes>
 
-				<Box sx={{ height: 500 }}> {/* CAJA INVISIBLE PARA PODER VER EL FOOTER */}</Box>
-				{/* Footer */}
+        <Box sx={{ height: 500 }}>
+          {/* CAJA INVISIBLE PARA PODER VER EL FOOTER */}
+        </Box>
+        {/* Footer */}
 
-				{showFooter && !isFirstLoadingTabsApp && (
-					<Box
-						sx={{
-							position: "fixed",
-							bottom: 0,
-							left: 0,
-							zIndex: 0,
-							width: "100%",
-						}}
-					>
-						{isInDesktop ? <Footer /> : <FooterMob />}
-					</Box>
-				)}
-			</Box>
-		</>
-	);
+        {showFooter && !isFirstLoadingTabsApp && (
+          <Box
+            sx={{
+              position: "fixed",
+              bottom: 0,
+              left: 0,
+              zIndex: 0,
+              width: "100%",
+            }}
+          >
+            {isInDesktop ? <Footer /> : <FooterMob />}
+          </Box>
+        )}
+      </Box>
+    </>
+  );
 }
 
 export default AppRoutes;
